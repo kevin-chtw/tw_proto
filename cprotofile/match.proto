@@ -155,6 +155,7 @@ message StartClientAck {
 }
 
 message SignupAck {
+  int32 signed_players = 1; // 本场比赛当前已报名人数
 }
 
 message SignupRemindAck {

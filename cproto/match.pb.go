@@ -1415,6 +1415,7 @@ func (x *StartClientAck) GetObserveToken() string {
 
 type SignupAck struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	SignedPlayers int32                  `protobuf:"varint,1,opt,name=signed_players,json=signedPlayers,proto3" json:"signed_players,omitempty"` // 本场比赛当前已报名人数
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1447,6 +1448,13 @@ func (x *SignupAck) ProtoReflect() protoreflect.Message {
 // Deprecated: Use SignupAck.ProtoReflect.Descriptor instead.
 func (*SignupAck) Descriptor() ([]byte, []int) {
 	return file_match_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *SignupAck) GetSignedPlayers() int32 {
+	if x != nil {
+		return x.SignedPlayers
+	}
+	return 0
 }
 
 type SignupRemindAck struct {
@@ -2491,8 +2499,9 @@ const file_match_proto_rawDesc = "" +
 	" \x01(\x0e2\x12.cproto.ClientRoleR\x04role\x12\x1d\n" +
 	"\n" +
 	"follow_uid\x18\v \x01(\tR\tfollowUid\x12#\n" +
-	"\robserve_token\x18\f \x01(\tR\fobserveToken\"\v\n" +
-	"\tSignupAck\"0\n" +
+	"\robserve_token\x18\f \x01(\tR\fobserveToken\"2\n" +
+	"\tSignupAck\x12%\n" +
+	"\x0esigned_players\x18\x01 \x01(\x05R\rsignedPlayers\"0\n" +
 	"\x0fSignupRemindAck\x12\x1d\n" +
 	"\n" +
 	"remain_sec\x18\x01 \x01(\x05R\tremainSec\"$\n" +
