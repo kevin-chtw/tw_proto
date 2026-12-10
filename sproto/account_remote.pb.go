@@ -7,13 +7,12 @@
 package sproto
 
 import (
-	reflect "reflect"
-	sync "sync"
-	unsafe "unsafe"
-
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	anypb "google.golang.org/protobuf/types/known/anypb"
+	reflect "reflect"
+	sync "sync"
+	unsafe "unsafe"
 )
 
 const (
@@ -2474,6 +2473,95 @@ func (x *SetLiveAiAck) GetLiveAi() bool {
 	return false
 }
 
+// 运营后台：物理删除账号服内该真人账号的全部相关记录
+type DeleteAccountReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Uid           string                 `protobuf:"bytes,1,opt,name=uid,proto3" json:"uid,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteAccountReq) Reset() {
+	*x = DeleteAccountReq{}
+	mi := &file_account_remote_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteAccountReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteAccountReq) ProtoMessage() {}
+
+func (x *DeleteAccountReq) ProtoReflect() protoreflect.Message {
+	mi := &file_account_remote_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteAccountReq.ProtoReflect.Descriptor instead.
+func (*DeleteAccountReq) Descriptor() ([]byte, []int) {
+	return file_account_remote_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *DeleteAccountReq) GetUid() string {
+	if x != nil {
+		return x.Uid
+	}
+	return ""
+}
+
+type DeleteAccountAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Uid           string                 `protobuf:"bytes,1,opt,name=uid,proto3" json:"uid,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteAccountAck) Reset() {
+	*x = DeleteAccountAck{}
+	mi := &file_account_remote_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteAccountAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteAccountAck) ProtoMessage() {}
+
+func (x *DeleteAccountAck) ProtoReflect() protoreflect.Message {
+	mi := &file_account_remote_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteAccountAck.ProtoReflect.Descriptor instead.
+func (*DeleteAccountAck) Descriptor() ([]byte, []int) {
+	return file_account_remote_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *DeleteAccountAck) GetUid() string {
+	if x != nil {
+		return x.Uid
+	}
+	return ""
+}
+
 type AssignDiyOrgReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Uid           string                 `protobuf:"bytes,1,opt,name=uid,proto3" json:"uid,omitempty"`
@@ -2484,7 +2572,7 @@ type AssignDiyOrgReq struct {
 
 func (x *AssignDiyOrgReq) Reset() {
 	*x = AssignDiyOrgReq{}
-	mi := &file_account_remote_proto_msgTypes[42]
+	mi := &file_account_remote_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2496,7 +2584,7 @@ func (x *AssignDiyOrgReq) String() string {
 func (*AssignDiyOrgReq) ProtoMessage() {}
 
 func (x *AssignDiyOrgReq) ProtoReflect() protoreflect.Message {
-	mi := &file_account_remote_proto_msgTypes[42]
+	mi := &file_account_remote_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2509,7 +2597,7 @@ func (x *AssignDiyOrgReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignDiyOrgReq.ProtoReflect.Descriptor instead.
 func (*AssignDiyOrgReq) Descriptor() ([]byte, []int) {
-	return file_account_remote_proto_rawDescGZIP(), []int{42}
+	return file_account_remote_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *AssignDiyOrgReq) GetUid() string {
@@ -2537,7 +2625,7 @@ type AssignDiyOrgAck struct {
 
 func (x *AssignDiyOrgAck) Reset() {
 	*x = AssignDiyOrgAck{}
-	mi := &file_account_remote_proto_msgTypes[43]
+	mi := &file_account_remote_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2549,7 +2637,7 @@ func (x *AssignDiyOrgAck) String() string {
 func (*AssignDiyOrgAck) ProtoMessage() {}
 
 func (x *AssignDiyOrgAck) ProtoReflect() protoreflect.Message {
-	mi := &file_account_remote_proto_msgTypes[43]
+	mi := &file_account_remote_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2562,7 +2650,7 @@ func (x *AssignDiyOrgAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignDiyOrgAck.ProtoReflect.Descriptor instead.
 func (*AssignDiyOrgAck) Descriptor() ([]byte, []int) {
-	return file_account_remote_proto_rawDescGZIP(), []int{43}
+	return file_account_remote_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *AssignDiyOrgAck) GetUid() string {
@@ -2596,7 +2684,7 @@ type ReleaseDiyOrgReq struct {
 
 func (x *ReleaseDiyOrgReq) Reset() {
 	*x = ReleaseDiyOrgReq{}
-	mi := &file_account_remote_proto_msgTypes[44]
+	mi := &file_account_remote_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2608,7 +2696,7 @@ func (x *ReleaseDiyOrgReq) String() string {
 func (*ReleaseDiyOrgReq) ProtoMessage() {}
 
 func (x *ReleaseDiyOrgReq) ProtoReflect() protoreflect.Message {
-	mi := &file_account_remote_proto_msgTypes[44]
+	mi := &file_account_remote_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2621,7 +2709,7 @@ func (x *ReleaseDiyOrgReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseDiyOrgReq.ProtoReflect.Descriptor instead.
 func (*ReleaseDiyOrgReq) Descriptor() ([]byte, []int) {
-	return file_account_remote_proto_rawDescGZIP(), []int{44}
+	return file_account_remote_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *ReleaseDiyOrgReq) GetUid() string {
@@ -2649,7 +2737,7 @@ type ReleaseDiyOrgAck struct {
 
 func (x *ReleaseDiyOrgAck) Reset() {
 	*x = ReleaseDiyOrgAck{}
-	mi := &file_account_remote_proto_msgTypes[45]
+	mi := &file_account_remote_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2661,7 +2749,7 @@ func (x *ReleaseDiyOrgAck) String() string {
 func (*ReleaseDiyOrgAck) ProtoMessage() {}
 
 func (x *ReleaseDiyOrgAck) ProtoReflect() protoreflect.Message {
-	mi := &file_account_remote_proto_msgTypes[45]
+	mi := &file_account_remote_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2674,7 +2762,7 @@ func (x *ReleaseDiyOrgAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseDiyOrgAck.ProtoReflect.Descriptor instead.
 func (*ReleaseDiyOrgAck) Descriptor() ([]byte, []int) {
-	return file_account_remote_proto_rawDescGZIP(), []int{45}
+	return file_account_remote_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ReleaseDiyOrgAck) GetUid() string {
@@ -2708,7 +2796,7 @@ type LuckZeroPush struct {
 
 func (x *LuckZeroPush) Reset() {
 	*x = LuckZeroPush{}
-	mi := &file_account_remote_proto_msgTypes[46]
+	mi := &file_account_remote_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2720,7 +2808,7 @@ func (x *LuckZeroPush) String() string {
 func (*LuckZeroPush) ProtoMessage() {}
 
 func (x *LuckZeroPush) ProtoReflect() protoreflect.Message {
-	mi := &file_account_remote_proto_msgTypes[46]
+	mi := &file_account_remote_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2733,7 +2821,7 @@ func (x *LuckZeroPush) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LuckZeroPush.ProtoReflect.Descriptor instead.
 func (*LuckZeroPush) Descriptor() ([]byte, []int) {
-	return file_account_remote_proto_rawDescGZIP(), []int{46}
+	return file_account_remote_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *LuckZeroPush) GetData() []byte {
@@ -2752,7 +2840,7 @@ type DdzEquipStateReq struct {
 
 func (x *DdzEquipStateReq) Reset() {
 	*x = DdzEquipStateReq{}
-	mi := &file_account_remote_proto_msgTypes[47]
+	mi := &file_account_remote_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2764,7 +2852,7 @@ func (x *DdzEquipStateReq) String() string {
 func (*DdzEquipStateReq) ProtoMessage() {}
 
 func (x *DdzEquipStateReq) ProtoReflect() protoreflect.Message {
-	mi := &file_account_remote_proto_msgTypes[47]
+	mi := &file_account_remote_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2777,7 +2865,7 @@ func (x *DdzEquipStateReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DdzEquipStateReq.ProtoReflect.Descriptor instead.
 func (*DdzEquipStateReq) Descriptor() ([]byte, []int) {
-	return file_account_remote_proto_rawDescGZIP(), []int{47}
+	return file_account_remote_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *DdzEquipStateReq) GetUid() string {
@@ -2798,7 +2886,7 @@ type DdzEquipStateAck struct {
 
 func (x *DdzEquipStateAck) Reset() {
 	*x = DdzEquipStateAck{}
-	mi := &file_account_remote_proto_msgTypes[48]
+	mi := &file_account_remote_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2810,7 +2898,7 @@ func (x *DdzEquipStateAck) String() string {
 func (*DdzEquipStateAck) ProtoMessage() {}
 
 func (x *DdzEquipStateAck) ProtoReflect() protoreflect.Message {
-	mi := &file_account_remote_proto_msgTypes[48]
+	mi := &file_account_remote_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2823,7 +2911,7 @@ func (x *DdzEquipStateAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DdzEquipStateAck.ProtoReflect.Descriptor instead.
 func (*DdzEquipStateAck) Descriptor() ([]byte, []int) {
-	return file_account_remote_proto_rawDescGZIP(), []int{48}
+	return file_account_remote_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *DdzEquipStateAck) GetTier() int32 {
@@ -2861,7 +2949,7 @@ type DdzAwardReq struct {
 
 func (x *DdzAwardReq) Reset() {
 	*x = DdzAwardReq{}
-	mi := &file_account_remote_proto_msgTypes[49]
+	mi := &file_account_remote_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2873,7 +2961,7 @@ func (x *DdzAwardReq) String() string {
 func (*DdzAwardReq) ProtoMessage() {}
 
 func (x *DdzAwardReq) ProtoReflect() protoreflect.Message {
-	mi := &file_account_remote_proto_msgTypes[49]
+	mi := &file_account_remote_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2886,7 +2974,7 @@ func (x *DdzAwardReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DdzAwardReq.ProtoReflect.Descriptor instead.
 func (*DdzAwardReq) Descriptor() ([]byte, []int) {
-	return file_account_remote_proto_rawDescGZIP(), []int{49}
+	return file_account_remote_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *DdzAwardReq) GetUid() string {
@@ -2943,7 +3031,7 @@ type DdzAwardAck struct {
 
 func (x *DdzAwardAck) Reset() {
 	*x = DdzAwardAck{}
-	mi := &file_account_remote_proto_msgTypes[50]
+	mi := &file_account_remote_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2955,7 +3043,7 @@ func (x *DdzAwardAck) String() string {
 func (*DdzAwardAck) ProtoMessage() {}
 
 func (x *DdzAwardAck) ProtoReflect() protoreflect.Message {
-	mi := &file_account_remote_proto_msgTypes[50]
+	mi := &file_account_remote_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2968,7 +3056,7 @@ func (x *DdzAwardAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DdzAwardAck.ProtoReflect.Descriptor instead.
 func (*DdzAwardAck) Descriptor() ([]byte, []int) {
-	return file_account_remote_proto_rawDescGZIP(), []int{50}
+	return file_account_remote_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *DdzAwardAck) GetUid() string {
@@ -3201,7 +3289,11 @@ const file_account_remote_proto_rawDesc = "" +
 	"\alive_ai\x18\x02 \x01(\bR\x06liveAi\"9\n" +
 	"\fSetLiveAiAck\x12\x10\n" +
 	"\x03uid\x18\x01 \x01(\tR\x03uid\x12\x17\n" +
-	"\alive_ai\x18\x02 \x01(\bR\x06liveAi\":\n" +
+	"\alive_ai\x18\x02 \x01(\bR\x06liveAi\"$\n" +
+	"\x10DeleteAccountReq\x12\x10\n" +
+	"\x03uid\x18\x01 \x01(\tR\x03uid\"$\n" +
+	"\x10DeleteAccountAck\x12\x10\n" +
+	"\x03uid\x18\x01 \x01(\tR\x03uid\":\n" +
 	"\x0fAssignDiyOrgReq\x12\x10\n" +
 	"\x03uid\x18\x01 \x01(\tR\x03uid\x12\x15\n" +
 	"\x06org_id\x18\x02 \x01(\rR\x05orgId\"R\n" +
@@ -3259,7 +3351,7 @@ func file_account_remote_proto_rawDescGZIP() []byte {
 	return file_account_remote_proto_rawDescData
 }
 
-var file_account_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 61)
+var file_account_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 63)
 var file_account_remote_proto_goTypes = []any{
 	(*AccountReq)(nil),           // 0: sproto.AccountReq
 	(*AccountAck)(nil),           // 1: sproto.AccountAck
@@ -3303,44 +3395,46 @@ var file_account_remote_proto_goTypes = []any{
 	(*CoinBillAdminListAck)(nil), // 39: sproto.CoinBillAdminListAck
 	(*SetLiveAiReq)(nil),         // 40: sproto.SetLiveAiReq
 	(*SetLiveAiAck)(nil),         // 41: sproto.SetLiveAiAck
-	(*AssignDiyOrgReq)(nil),      // 42: sproto.AssignDiyOrgReq
-	(*AssignDiyOrgAck)(nil),      // 43: sproto.AssignDiyOrgAck
-	(*ReleaseDiyOrgReq)(nil),     // 44: sproto.ReleaseDiyOrgReq
-	(*ReleaseDiyOrgAck)(nil),     // 45: sproto.ReleaseDiyOrgAck
-	(*LuckZeroPush)(nil),         // 46: sproto.LuckZeroPush
-	(*DdzEquipStateReq)(nil),     // 47: sproto.DdzEquipStateReq
-	(*DdzEquipStateAck)(nil),     // 48: sproto.DdzEquipStateAck
-	(*DdzAwardReq)(nil),          // 49: sproto.DdzAwardReq
-	(*DdzAwardAck)(nil),          // 50: sproto.DdzAwardAck
-	nil,                          // 51: sproto.PlayerInfoAck.ItemsEntry
-	nil,                          // 52: sproto.PlayerInfoAck.EquippedEntry
-	nil,                          // 53: sproto.ChangeItemsReq.ItemsEntry
-	nil,                          // 54: sproto.ChangeItemsAck.ItemsEntry
-	nil,                          // 55: sproto.FeeChangeReq.FeeEntry
-	nil,                          // 56: sproto.FeeChangeAck.ItemsEntry
-	nil,                          // 57: sproto.PhysOrdAdminRow.ItemsEntry
-	nil,                          // 58: sproto.VirtOrdAdminRow.ItemsEntry
-	nil,                          // 59: sproto.DdzAwardReq.ItemsEntry
-	nil,                          // 60: sproto.DdzAwardAck.BalancesEntry
-	(*anypb.Any)(nil),            // 61: google.protobuf.Any
+	(*DeleteAccountReq)(nil),     // 42: sproto.DeleteAccountReq
+	(*DeleteAccountAck)(nil),     // 43: sproto.DeleteAccountAck
+	(*AssignDiyOrgReq)(nil),      // 44: sproto.AssignDiyOrgReq
+	(*AssignDiyOrgAck)(nil),      // 45: sproto.AssignDiyOrgAck
+	(*ReleaseDiyOrgReq)(nil),     // 46: sproto.ReleaseDiyOrgReq
+	(*ReleaseDiyOrgAck)(nil),     // 47: sproto.ReleaseDiyOrgAck
+	(*LuckZeroPush)(nil),         // 48: sproto.LuckZeroPush
+	(*DdzEquipStateReq)(nil),     // 49: sproto.DdzEquipStateReq
+	(*DdzEquipStateAck)(nil),     // 50: sproto.DdzEquipStateAck
+	(*DdzAwardReq)(nil),          // 51: sproto.DdzAwardReq
+	(*DdzAwardAck)(nil),          // 52: sproto.DdzAwardAck
+	nil,                          // 53: sproto.PlayerInfoAck.ItemsEntry
+	nil,                          // 54: sproto.PlayerInfoAck.EquippedEntry
+	nil,                          // 55: sproto.ChangeItemsReq.ItemsEntry
+	nil,                          // 56: sproto.ChangeItemsAck.ItemsEntry
+	nil,                          // 57: sproto.FeeChangeReq.FeeEntry
+	nil,                          // 58: sproto.FeeChangeAck.ItemsEntry
+	nil,                          // 59: sproto.PhysOrdAdminRow.ItemsEntry
+	nil,                          // 60: sproto.VirtOrdAdminRow.ItemsEntry
+	nil,                          // 61: sproto.DdzAwardReq.ItemsEntry
+	nil,                          // 62: sproto.DdzAwardAck.BalancesEntry
+	(*anypb.Any)(nil),            // 63: google.protobuf.Any
 }
 var file_account_remote_proto_depIdxs = []int32{
-	61, // 0: sproto.AccountReq.req:type_name -> google.protobuf.Any
-	61, // 1: sproto.AccountAck.ack:type_name -> google.protobuf.Any
+	63, // 0: sproto.AccountReq.req:type_name -> google.protobuf.Any
+	63, // 1: sproto.AccountAck.ack:type_name -> google.protobuf.Any
 	5,  // 2: sproto.GetBotsAck.bots:type_name -> sproto.BotLease
-	51, // 3: sproto.PlayerInfoAck.items:type_name -> sproto.PlayerInfoAck.ItemsEntry
-	52, // 4: sproto.PlayerInfoAck.equipped:type_name -> sproto.PlayerInfoAck.EquippedEntry
-	53, // 5: sproto.ChangeItemsReq.items:type_name -> sproto.ChangeItemsReq.ItemsEntry
-	54, // 6: sproto.ChangeItemsAck.items:type_name -> sproto.ChangeItemsAck.ItemsEntry
-	55, // 7: sproto.FeeChangeReq.fee:type_name -> sproto.FeeChangeReq.FeeEntry
-	56, // 8: sproto.FeeChangeAck.items:type_name -> sproto.FeeChangeAck.ItemsEntry
-	57, // 9: sproto.PhysOrdAdminRow.items:type_name -> sproto.PhysOrdAdminRow.ItemsEntry
+	53, // 3: sproto.PlayerInfoAck.items:type_name -> sproto.PlayerInfoAck.ItemsEntry
+	54, // 4: sproto.PlayerInfoAck.equipped:type_name -> sproto.PlayerInfoAck.EquippedEntry
+	55, // 5: sproto.ChangeItemsReq.items:type_name -> sproto.ChangeItemsReq.ItemsEntry
+	56, // 6: sproto.ChangeItemsAck.items:type_name -> sproto.ChangeItemsAck.ItemsEntry
+	57, // 7: sproto.FeeChangeReq.fee:type_name -> sproto.FeeChangeReq.FeeEntry
+	58, // 8: sproto.FeeChangeAck.items:type_name -> sproto.FeeChangeAck.ItemsEntry
+	59, // 9: sproto.PhysOrdAdminRow.items:type_name -> sproto.PhysOrdAdminRow.ItemsEntry
 	30, // 10: sproto.PhysOrdAdminListAck.rows:type_name -> sproto.PhysOrdAdminRow
-	58, // 11: sproto.VirtOrdAdminRow.items:type_name -> sproto.VirtOrdAdminRow.ItemsEntry
+	60, // 11: sproto.VirtOrdAdminRow.items:type_name -> sproto.VirtOrdAdminRow.ItemsEntry
 	33, // 12: sproto.VirtOrdAdminListAck.rows:type_name -> sproto.VirtOrdAdminRow
 	38, // 13: sproto.CoinBillAdminListAck.rows:type_name -> sproto.CoinBillAdminRow
-	59, // 14: sproto.DdzAwardReq.items:type_name -> sproto.DdzAwardReq.ItemsEntry
-	60, // 15: sproto.DdzAwardAck.balances:type_name -> sproto.DdzAwardAck.BalancesEntry
+	61, // 14: sproto.DdzAwardReq.items:type_name -> sproto.DdzAwardReq.ItemsEntry
+	62, // 15: sproto.DdzAwardAck.balances:type_name -> sproto.DdzAwardAck.BalancesEntry
 	16, // [16:16] is the sub-list for method output_type
 	16, // [16:16] is the sub-list for method input_type
 	16, // [16:16] is the sub-list for extension type_name
@@ -3359,7 +3453,7 @@ func file_account_remote_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_account_remote_proto_rawDesc), len(file_account_remote_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   61,
+			NumMessages:   63,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

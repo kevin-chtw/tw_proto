@@ -257,6 +257,15 @@ message SetLiveAiAck {
   bool live_ai = 2;
 }
 
+// 运营后台：物理删除账号服内该真人账号的全部相关记录
+message DeleteAccountReq {
+  string uid = 1;
+}
+
+message DeleteAccountAck {
+  string uid = 1;
+}
+
 message AssignDiyOrgReq {
   string uid = 1;
   uint32 org_id = 2;
