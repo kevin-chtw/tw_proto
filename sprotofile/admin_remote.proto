@@ -405,3 +405,24 @@ message DiySigningRow {
   string entry_mode = 8;
   string creator_uid = 9;
 }
+
+// ScheduleReport service (admin.schedulereport.*).
+message ScheduleSettleReportReq {
+  int32 match_id = 1;
+  string match_name = 2;
+  string game_type = 3;
+  int64 tourney_id = 4;
+  string group_name = 5;
+  int64 start_unix = 6;
+  string uid = 7;
+  string nickname = 8;
+  bool bot = 9;
+  int32 rank = 10;
+  int32 result = 11;
+  int64 score = 12;
+  map<int32, int64> rewards = 13;
+}
+
+message ScheduleSettleReportAck {
+  string err = 1;
+}

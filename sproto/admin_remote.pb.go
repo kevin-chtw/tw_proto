@@ -7,12 +7,11 @@
 package sproto
 
 import (
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
-
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -4355,6 +4354,191 @@ func (x *DiySigningRow) GetCreatorUid() string {
 	return ""
 }
 
+// ScheduleReport service (admin.schedulereport.*).
+type ScheduleSettleReportReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MatchId       int32                  `protobuf:"varint,1,opt,name=match_id,json=matchId,proto3" json:"match_id,omitempty"`
+	MatchName     string                 `protobuf:"bytes,2,opt,name=match_name,json=matchName,proto3" json:"match_name,omitempty"`
+	GameType      string                 `protobuf:"bytes,3,opt,name=game_type,json=gameType,proto3" json:"game_type,omitempty"`
+	TourneyId     int64                  `protobuf:"varint,4,opt,name=tourney_id,json=tourneyId,proto3" json:"tourney_id,omitempty"`
+	GroupName     string                 `protobuf:"bytes,5,opt,name=group_name,json=groupName,proto3" json:"group_name,omitempty"`
+	StartUnix     int64                  `protobuf:"varint,6,opt,name=start_unix,json=startUnix,proto3" json:"start_unix,omitempty"`
+	Uid           string                 `protobuf:"bytes,7,opt,name=uid,proto3" json:"uid,omitempty"`
+	Nickname      string                 `protobuf:"bytes,8,opt,name=nickname,proto3" json:"nickname,omitempty"`
+	Bot           bool                   `protobuf:"varint,9,opt,name=bot,proto3" json:"bot,omitempty"`
+	Rank          int32                  `protobuf:"varint,10,opt,name=rank,proto3" json:"rank,omitempty"`
+	Result        int32                  `protobuf:"varint,11,opt,name=result,proto3" json:"result,omitempty"`
+	Score         int64                  `protobuf:"varint,12,opt,name=score,proto3" json:"score,omitempty"`
+	Rewards       map[int32]int64        `protobuf:"bytes,13,rep,name=rewards,proto3" json:"rewards,omitempty" protobuf_key:"varint,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScheduleSettleReportReq) Reset() {
+	*x = ScheduleSettleReportReq{}
+	mi := &file_admin_remote_proto_msgTypes[82]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScheduleSettleReportReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScheduleSettleReportReq) ProtoMessage() {}
+
+func (x *ScheduleSettleReportReq) ProtoReflect() protoreflect.Message {
+	mi := &file_admin_remote_proto_msgTypes[82]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScheduleSettleReportReq.ProtoReflect.Descriptor instead.
+func (*ScheduleSettleReportReq) Descriptor() ([]byte, []int) {
+	return file_admin_remote_proto_rawDescGZIP(), []int{82}
+}
+
+func (x *ScheduleSettleReportReq) GetMatchId() int32 {
+	if x != nil {
+		return x.MatchId
+	}
+	return 0
+}
+
+func (x *ScheduleSettleReportReq) GetMatchName() string {
+	if x != nil {
+		return x.MatchName
+	}
+	return ""
+}
+
+func (x *ScheduleSettleReportReq) GetGameType() string {
+	if x != nil {
+		return x.GameType
+	}
+	return ""
+}
+
+func (x *ScheduleSettleReportReq) GetTourneyId() int64 {
+	if x != nil {
+		return x.TourneyId
+	}
+	return 0
+}
+
+func (x *ScheduleSettleReportReq) GetGroupName() string {
+	if x != nil {
+		return x.GroupName
+	}
+	return ""
+}
+
+func (x *ScheduleSettleReportReq) GetStartUnix() int64 {
+	if x != nil {
+		return x.StartUnix
+	}
+	return 0
+}
+
+func (x *ScheduleSettleReportReq) GetUid() string {
+	if x != nil {
+		return x.Uid
+	}
+	return ""
+}
+
+func (x *ScheduleSettleReportReq) GetNickname() string {
+	if x != nil {
+		return x.Nickname
+	}
+	return ""
+}
+
+func (x *ScheduleSettleReportReq) GetBot() bool {
+	if x != nil {
+		return x.Bot
+	}
+	return false
+}
+
+func (x *ScheduleSettleReportReq) GetRank() int32 {
+	if x != nil {
+		return x.Rank
+	}
+	return 0
+}
+
+func (x *ScheduleSettleReportReq) GetResult() int32 {
+	if x != nil {
+		return x.Result
+	}
+	return 0
+}
+
+func (x *ScheduleSettleReportReq) GetScore() int64 {
+	if x != nil {
+		return x.Score
+	}
+	return 0
+}
+
+func (x *ScheduleSettleReportReq) GetRewards() map[int32]int64 {
+	if x != nil {
+		return x.Rewards
+	}
+	return nil
+}
+
+type ScheduleSettleReportAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Err           string                 `protobuf:"bytes,1,opt,name=err,proto3" json:"err,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScheduleSettleReportAck) Reset() {
+	*x = ScheduleSettleReportAck{}
+	mi := &file_admin_remote_proto_msgTypes[83]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScheduleSettleReportAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScheduleSettleReportAck) ProtoMessage() {}
+
+func (x *ScheduleSettleReportAck) ProtoReflect() protoreflect.Message {
+	mi := &file_admin_remote_proto_msgTypes[83]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScheduleSettleReportAck.ProtoReflect.Descriptor instead.
+func (*ScheduleSettleReportAck) Descriptor() ([]byte, []int) {
+	return file_admin_remote_proto_rawDescGZIP(), []int{83}
+}
+
+func (x *ScheduleSettleReportAck) GetErr() string {
+	if x != nil {
+		return x.Err
+	}
+	return ""
+}
+
 var File_admin_remote_proto protoreflect.FileDescriptor
 
 const file_admin_remote_proto_rawDesc = "" +
@@ -4647,7 +4831,31 @@ const file_admin_remote_proto_rawDesc = "" +
 	"\n" +
 	"entry_mode\x18\b \x01(\tR\tentryMode\x12\x1f\n" +
 	"\vcreator_uid\x18\t \x01(\tR\n" +
-	"creatorUidB\vZ\t../sprotob\x06proto3"
+	"creatorUid\"\xd3\x03\n" +
+	"\x17ScheduleSettleReportReq\x12\x19\n" +
+	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\x12\x1d\n" +
+	"\n" +
+	"match_name\x18\x02 \x01(\tR\tmatchName\x12\x1b\n" +
+	"\tgame_type\x18\x03 \x01(\tR\bgameType\x12\x1d\n" +
+	"\n" +
+	"tourney_id\x18\x04 \x01(\x03R\ttourneyId\x12\x1d\n" +
+	"\n" +
+	"group_name\x18\x05 \x01(\tR\tgroupName\x12\x1d\n" +
+	"\n" +
+	"start_unix\x18\x06 \x01(\x03R\tstartUnix\x12\x10\n" +
+	"\x03uid\x18\a \x01(\tR\x03uid\x12\x1a\n" +
+	"\bnickname\x18\b \x01(\tR\bnickname\x12\x10\n" +
+	"\x03bot\x18\t \x01(\bR\x03bot\x12\x12\n" +
+	"\x04rank\x18\n" +
+	" \x01(\x05R\x04rank\x12\x16\n" +
+	"\x06result\x18\v \x01(\x05R\x06result\x12\x14\n" +
+	"\x05score\x18\f \x01(\x03R\x05score\x12F\n" +
+	"\arewards\x18\r \x03(\v2,.sproto.ScheduleSettleReportReq.RewardsEntryR\arewards\x1a:\n" +
+	"\fRewardsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01\"+\n" +
+	"\x17ScheduleSettleReportAck\x12\x10\n" +
+	"\x03err\x18\x01 \x01(\tR\x03errB\vZ\t../sprotob\x06proto3"
 
 var (
 	file_admin_remote_proto_rawDescOnce sync.Once
@@ -4661,91 +4869,94 @@ func file_admin_remote_proto_rawDescGZIP() []byte {
 	return file_admin_remote_proto_rawDescData
 }
 
-var file_admin_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 83)
+var file_admin_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 86)
 var file_admin_remote_proto_goTypes = []any{
-	(*MatchCfgVersionReq)(nil),    // 0: sproto.MatchCfgVersionReq
-	(*MatchCfgVersionAck)(nil),    // 1: sproto.MatchCfgVersionAck
-	(*MatchCfgRow)(nil),           // 2: sproto.MatchCfgRow
-	(*MatchCfgListReq)(nil),       // 3: sproto.MatchCfgListReq
-	(*MatchCfgListAck)(nil),       // 4: sproto.MatchCfgListAck
-	(*MatchCfgGetReq)(nil),        // 5: sproto.MatchCfgGetReq
-	(*MatchCfgGetAck)(nil),        // 6: sproto.MatchCfgGetAck
-	(*SignCfgVersionReq)(nil),     // 7: sproto.SignCfgVersionReq
-	(*SignCfgVersionAck)(nil),     // 8: sproto.SignCfgVersionAck
-	(*SignCfgRow)(nil),            // 9: sproto.SignCfgRow
-	(*SignCfgListReq)(nil),        // 10: sproto.SignCfgListReq
-	(*SignCfgListAck)(nil),        // 11: sproto.SignCfgListAck
-	(*SignCfgGetReq)(nil),         // 12: sproto.SignCfgGetReq
-	(*SignCfgGetAck)(nil),         // 13: sproto.SignCfgGetAck
-	(*SignBindVersionReq)(nil),    // 14: sproto.SignBindVersionReq
-	(*SignBindVersionAck)(nil),    // 15: sproto.SignBindVersionAck
-	(*SignBindRow)(nil),           // 16: sproto.SignBindRow
-	(*SignBindListReq)(nil),       // 17: sproto.SignBindListReq
-	(*SignBindListAck)(nil),       // 18: sproto.SignBindListAck
-	(*SignBindGetReq)(nil),        // 19: sproto.SignBindGetReq
-	(*SignBindGetAck)(nil),        // 20: sproto.SignBindGetAck
-	(*BonusCfgVersionReq)(nil),    // 21: sproto.BonusCfgVersionReq
-	(*BonusCfgVersionAck)(nil),    // 22: sproto.BonusCfgVersionAck
-	(*BonusCfgRow)(nil),           // 23: sproto.BonusCfgRow
-	(*BonusCfgListReq)(nil),       // 24: sproto.BonusCfgListReq
-	(*BonusCfgListAck)(nil),       // 25: sproto.BonusCfgListAck
-	(*BonusCfgGetReq)(nil),        // 26: sproto.BonusCfgGetReq
-	(*BonusCfgGetAck)(nil),        // 27: sproto.BonusCfgGetAck
-	(*BonusBindVersionReq)(nil),   // 28: sproto.BonusBindVersionReq
-	(*BonusBindVersionAck)(nil),   // 29: sproto.BonusBindVersionAck
-	(*BonusBindRow)(nil),          // 30: sproto.BonusBindRow
-	(*BonusBindListReq)(nil),      // 31: sproto.BonusBindListReq
-	(*BonusBindListAck)(nil),      // 32: sproto.BonusBindListAck
-	(*BonusBindGetReq)(nil),       // 33: sproto.BonusBindGetReq
-	(*BonusBindGetAck)(nil),       // 34: sproto.BonusBindGetAck
-	(*DecoCfgVersionReq)(nil),     // 35: sproto.DecoCfgVersionReq
-	(*DecoCfgVersionAck)(nil),     // 36: sproto.DecoCfgVersionAck
-	(*DecoCfgRow)(nil),            // 37: sproto.DecoCfgRow
-	(*DecoCfgListReq)(nil),        // 38: sproto.DecoCfgListReq
-	(*DecoCfgListAck)(nil),        // 39: sproto.DecoCfgListAck
-	(*DecoCfgGetReq)(nil),         // 40: sproto.DecoCfgGetReq
-	(*DecoCfgGetAck)(nil),         // 41: sproto.DecoCfgGetAck
-	(*ItemCfgVersionReq)(nil),     // 42: sproto.ItemCfgVersionReq
-	(*ItemCfgVersionAck)(nil),     // 43: sproto.ItemCfgVersionAck
-	(*ItemDefRow)(nil),            // 44: sproto.ItemDefRow
-	(*ItemCfgListReq)(nil),        // 45: sproto.ItemCfgListReq
-	(*ItemCfgListAck)(nil),        // 46: sproto.ItemCfgListAck
-	(*ItemCfgGetReq)(nil),         // 47: sproto.ItemCfgGetReq
-	(*ItemCfgGetAck)(nil),         // 48: sproto.ItemCfgGetAck
-	(*DiyPlayerInfo)(nil),         // 49: sproto.DiyPlayerInfo
-	(*DiySignupReportReq)(nil),    // 50: sproto.DiySignupReportReq
-	(*DiySignupReportAck)(nil),    // 51: sproto.DiySignupReportAck
-	(*DiySignoutReportReq)(nil),   // 52: sproto.DiySignoutReportReq
-	(*DiySignoutReportAck)(nil),   // 53: sproto.DiySignoutReportAck
-	(*DiyResultsReportReq)(nil),   // 54: sproto.DiyResultsReportReq
-	(*DiyResultsReportAck)(nil),   // 55: sproto.DiyResultsReportAck
-	(*DiyStatusReportReq)(nil),    // 56: sproto.DiyStatusReportReq
-	(*DiyStatusReportAck)(nil),    // 57: sproto.DiyStatusReportAck
-	(*ActivityCfgRow)(nil),        // 58: sproto.ActivityCfgRow
-	(*ActivityCfgVersionReq)(nil), // 59: sproto.ActivityCfgVersionReq
-	(*ActivityCfgVersionAck)(nil), // 60: sproto.ActivityCfgVersionAck
-	(*ActivityCfgListReq)(nil),    // 61: sproto.ActivityCfgListReq
-	(*ActivityCfgListAck)(nil),    // 62: sproto.ActivityCfgListAck
-	(*ActivityCfgGetReq)(nil),     // 63: sproto.ActivityCfgGetReq
-	(*ActivityCfgGetAck)(nil),     // 64: sproto.ActivityCfgGetAck
-	(*ChannelCfgVersionReq)(nil),  // 65: sproto.ChannelCfgVersionReq
-	(*ChannelCfgVersionAck)(nil),  // 66: sproto.ChannelCfgVersionAck
-	(*ChannelCfgRow)(nil),         // 67: sproto.ChannelCfgRow
-	(*ChannelCfgListReq)(nil),     // 68: sproto.ChannelCfgListReq
-	(*ChannelCfgListAck)(nil),     // 69: sproto.ChannelCfgListAck
-	(*NoticeCfgVersionReq)(nil),   // 70: sproto.NoticeCfgVersionReq
-	(*NoticeCfgVersionAck)(nil),   // 71: sproto.NoticeCfgVersionAck
-	(*NoticeCfgListReq)(nil),      // 72: sproto.NoticeCfgListReq
-	(*NoticeCfgListAck)(nil),      // 73: sproto.NoticeCfgListAck
-	(*NoticeCfgRow)(nil),          // 74: sproto.NoticeCfgRow
-	(*WechatMinigameGetReq)(nil),  // 75: sproto.WechatMinigameGetReq
-	(*WechatMinigameGetAck)(nil),  // 76: sproto.WechatMinigameGetAck
-	(*ObserveConfigGetReq)(nil),   // 77: sproto.ObserveConfigGetReq
-	(*ObserveConfigGetAck)(nil),   // 78: sproto.ObserveConfigGetAck
-	(*DiySigningListReq)(nil),     // 79: sproto.DiySigningListReq
-	(*DiySigningListAck)(nil),     // 80: sproto.DiySigningListAck
-	(*DiySigningRow)(nil),         // 81: sproto.DiySigningRow
-	nil,                           // 82: sproto.ChannelCfgRow.EntriesEntry
+	(*MatchCfgVersionReq)(nil),      // 0: sproto.MatchCfgVersionReq
+	(*MatchCfgVersionAck)(nil),      // 1: sproto.MatchCfgVersionAck
+	(*MatchCfgRow)(nil),             // 2: sproto.MatchCfgRow
+	(*MatchCfgListReq)(nil),         // 3: sproto.MatchCfgListReq
+	(*MatchCfgListAck)(nil),         // 4: sproto.MatchCfgListAck
+	(*MatchCfgGetReq)(nil),          // 5: sproto.MatchCfgGetReq
+	(*MatchCfgGetAck)(nil),          // 6: sproto.MatchCfgGetAck
+	(*SignCfgVersionReq)(nil),       // 7: sproto.SignCfgVersionReq
+	(*SignCfgVersionAck)(nil),       // 8: sproto.SignCfgVersionAck
+	(*SignCfgRow)(nil),              // 9: sproto.SignCfgRow
+	(*SignCfgListReq)(nil),          // 10: sproto.SignCfgListReq
+	(*SignCfgListAck)(nil),          // 11: sproto.SignCfgListAck
+	(*SignCfgGetReq)(nil),           // 12: sproto.SignCfgGetReq
+	(*SignCfgGetAck)(nil),           // 13: sproto.SignCfgGetAck
+	(*SignBindVersionReq)(nil),      // 14: sproto.SignBindVersionReq
+	(*SignBindVersionAck)(nil),      // 15: sproto.SignBindVersionAck
+	(*SignBindRow)(nil),             // 16: sproto.SignBindRow
+	(*SignBindListReq)(nil),         // 17: sproto.SignBindListReq
+	(*SignBindListAck)(nil),         // 18: sproto.SignBindListAck
+	(*SignBindGetReq)(nil),          // 19: sproto.SignBindGetReq
+	(*SignBindGetAck)(nil),          // 20: sproto.SignBindGetAck
+	(*BonusCfgVersionReq)(nil),      // 21: sproto.BonusCfgVersionReq
+	(*BonusCfgVersionAck)(nil),      // 22: sproto.BonusCfgVersionAck
+	(*BonusCfgRow)(nil),             // 23: sproto.BonusCfgRow
+	(*BonusCfgListReq)(nil),         // 24: sproto.BonusCfgListReq
+	(*BonusCfgListAck)(nil),         // 25: sproto.BonusCfgListAck
+	(*BonusCfgGetReq)(nil),          // 26: sproto.BonusCfgGetReq
+	(*BonusCfgGetAck)(nil),          // 27: sproto.BonusCfgGetAck
+	(*BonusBindVersionReq)(nil),     // 28: sproto.BonusBindVersionReq
+	(*BonusBindVersionAck)(nil),     // 29: sproto.BonusBindVersionAck
+	(*BonusBindRow)(nil),            // 30: sproto.BonusBindRow
+	(*BonusBindListReq)(nil),        // 31: sproto.BonusBindListReq
+	(*BonusBindListAck)(nil),        // 32: sproto.BonusBindListAck
+	(*BonusBindGetReq)(nil),         // 33: sproto.BonusBindGetReq
+	(*BonusBindGetAck)(nil),         // 34: sproto.BonusBindGetAck
+	(*DecoCfgVersionReq)(nil),       // 35: sproto.DecoCfgVersionReq
+	(*DecoCfgVersionAck)(nil),       // 36: sproto.DecoCfgVersionAck
+	(*DecoCfgRow)(nil),              // 37: sproto.DecoCfgRow
+	(*DecoCfgListReq)(nil),          // 38: sproto.DecoCfgListReq
+	(*DecoCfgListAck)(nil),          // 39: sproto.DecoCfgListAck
+	(*DecoCfgGetReq)(nil),           // 40: sproto.DecoCfgGetReq
+	(*DecoCfgGetAck)(nil),           // 41: sproto.DecoCfgGetAck
+	(*ItemCfgVersionReq)(nil),       // 42: sproto.ItemCfgVersionReq
+	(*ItemCfgVersionAck)(nil),       // 43: sproto.ItemCfgVersionAck
+	(*ItemDefRow)(nil),              // 44: sproto.ItemDefRow
+	(*ItemCfgListReq)(nil),          // 45: sproto.ItemCfgListReq
+	(*ItemCfgListAck)(nil),          // 46: sproto.ItemCfgListAck
+	(*ItemCfgGetReq)(nil),           // 47: sproto.ItemCfgGetReq
+	(*ItemCfgGetAck)(nil),           // 48: sproto.ItemCfgGetAck
+	(*DiyPlayerInfo)(nil),           // 49: sproto.DiyPlayerInfo
+	(*DiySignupReportReq)(nil),      // 50: sproto.DiySignupReportReq
+	(*DiySignupReportAck)(nil),      // 51: sproto.DiySignupReportAck
+	(*DiySignoutReportReq)(nil),     // 52: sproto.DiySignoutReportReq
+	(*DiySignoutReportAck)(nil),     // 53: sproto.DiySignoutReportAck
+	(*DiyResultsReportReq)(nil),     // 54: sproto.DiyResultsReportReq
+	(*DiyResultsReportAck)(nil),     // 55: sproto.DiyResultsReportAck
+	(*DiyStatusReportReq)(nil),      // 56: sproto.DiyStatusReportReq
+	(*DiyStatusReportAck)(nil),      // 57: sproto.DiyStatusReportAck
+	(*ActivityCfgRow)(nil),          // 58: sproto.ActivityCfgRow
+	(*ActivityCfgVersionReq)(nil),   // 59: sproto.ActivityCfgVersionReq
+	(*ActivityCfgVersionAck)(nil),   // 60: sproto.ActivityCfgVersionAck
+	(*ActivityCfgListReq)(nil),      // 61: sproto.ActivityCfgListReq
+	(*ActivityCfgListAck)(nil),      // 62: sproto.ActivityCfgListAck
+	(*ActivityCfgGetReq)(nil),       // 63: sproto.ActivityCfgGetReq
+	(*ActivityCfgGetAck)(nil),       // 64: sproto.ActivityCfgGetAck
+	(*ChannelCfgVersionReq)(nil),    // 65: sproto.ChannelCfgVersionReq
+	(*ChannelCfgVersionAck)(nil),    // 66: sproto.ChannelCfgVersionAck
+	(*ChannelCfgRow)(nil),           // 67: sproto.ChannelCfgRow
+	(*ChannelCfgListReq)(nil),       // 68: sproto.ChannelCfgListReq
+	(*ChannelCfgListAck)(nil),       // 69: sproto.ChannelCfgListAck
+	(*NoticeCfgVersionReq)(nil),     // 70: sproto.NoticeCfgVersionReq
+	(*NoticeCfgVersionAck)(nil),     // 71: sproto.NoticeCfgVersionAck
+	(*NoticeCfgListReq)(nil),        // 72: sproto.NoticeCfgListReq
+	(*NoticeCfgListAck)(nil),        // 73: sproto.NoticeCfgListAck
+	(*NoticeCfgRow)(nil),            // 74: sproto.NoticeCfgRow
+	(*WechatMinigameGetReq)(nil),    // 75: sproto.WechatMinigameGetReq
+	(*WechatMinigameGetAck)(nil),    // 76: sproto.WechatMinigameGetAck
+	(*ObserveConfigGetReq)(nil),     // 77: sproto.ObserveConfigGetReq
+	(*ObserveConfigGetAck)(nil),     // 78: sproto.ObserveConfigGetAck
+	(*DiySigningListReq)(nil),       // 79: sproto.DiySigningListReq
+	(*DiySigningListAck)(nil),       // 80: sproto.DiySigningListAck
+	(*DiySigningRow)(nil),           // 81: sproto.DiySigningRow
+	(*ScheduleSettleReportReq)(nil), // 82: sproto.ScheduleSettleReportReq
+	(*ScheduleSettleReportAck)(nil), // 83: sproto.ScheduleSettleReportAck
+	nil,                             // 84: sproto.ChannelCfgRow.EntriesEntry
+	nil,                             // 85: sproto.ScheduleSettleReportReq.RewardsEntry
 }
 var file_admin_remote_proto_depIdxs = []int32{
 	2,  // 0: sproto.MatchCfgListAck.rows:type_name -> sproto.MatchCfgRow
@@ -4765,15 +4976,16 @@ var file_admin_remote_proto_depIdxs = []int32{
 	49, // 14: sproto.DiyResultsReportReq.results:type_name -> sproto.DiyPlayerInfo
 	58, // 15: sproto.ActivityCfgListAck.rows:type_name -> sproto.ActivityCfgRow
 	58, // 16: sproto.ActivityCfgGetAck.row:type_name -> sproto.ActivityCfgRow
-	82, // 17: sproto.ChannelCfgRow.entries:type_name -> sproto.ChannelCfgRow.EntriesEntry
+	84, // 17: sproto.ChannelCfgRow.entries:type_name -> sproto.ChannelCfgRow.EntriesEntry
 	67, // 18: sproto.ChannelCfgListAck.rows:type_name -> sproto.ChannelCfgRow
 	74, // 19: sproto.NoticeCfgListAck.rows:type_name -> sproto.NoticeCfgRow
 	81, // 20: sproto.DiySigningListAck.rows:type_name -> sproto.DiySigningRow
-	21, // [21:21] is the sub-list for method output_type
-	21, // [21:21] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	21, // [21:21] is the sub-list for extension extendee
-	0,  // [0:21] is the sub-list for field type_name
+	85, // 21: sproto.ScheduleSettleReportReq.rewards:type_name -> sproto.ScheduleSettleReportReq.RewardsEntry
+	22, // [22:22] is the sub-list for method output_type
+	22, // [22:22] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_admin_remote_proto_init() }
@@ -4787,7 +4999,7 @@ func file_admin_remote_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_admin_remote_proto_rawDesc), len(file_admin_remote_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   83,
+			NumMessages:   86,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
