@@ -7,13 +7,12 @@
 package sproto
 
 import (
-	reflect "reflect"
-	sync "sync"
-	unsafe "unsafe"
-
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	anypb "google.golang.org/protobuf/types/known/anypb"
+	reflect "reflect"
+	sync "sync"
+	unsafe "unsafe"
 )
 
 const (
@@ -164,6 +163,7 @@ type AddTableReq struct {
 	SeatMode       int32                  `protobuf:"varint,9,opt,name=seat_mode,json=seatMode,proto3" json:"seat_mode,omitempty"`                                                               // 0 自动落座，1 手动选座
 	ServerId       string                 `protobuf:"bytes,10,opt,name=server_id,json=serverId,proto3" json:"server_id,omitempty"`                                                               // 比赛服 server id
 	TableSessionId string                 `protobuf:"bytes,11,opt,name=table_session_id,json=tableSessionId,proto3" json:"table_session_id,omitempty"`                                           // 一次开桌的标识；旧执行器缺省为空
+	DealSeeds      []int64                `protobuf:"varint,12,rep,packed,name=deal_seeds,json=dealSeeds,proto3" json:"deal_seeds,omitempty"`                                                    // 同牌种子，第 N 副用第 N 个；0 表示该副不使用，游戏服自己洗牌
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -273,6 +273,13 @@ func (x *AddTableReq) GetTableSessionId() string {
 		return x.TableSessionId
 	}
 	return ""
+}
+
+func (x *AddTableReq) GetDealSeeds() []int64 {
+	if x != nil {
+		return x.DealSeeds
+	}
+	return nil
 }
 
 type AddPlayerReq struct {
@@ -764,7 +771,7 @@ const file_game_remote_proto_rawDesc = "" +
 	"\aGameAck\x12\x18\n" +
 	"\amatchid\x18\x01 \x01(\x05R\amatchid\x12\x18\n" +
 	"\atableid\x18\x02 \x01(\x05R\atableid\x12&\n" +
-	"\x03ack\x18\x03 \x01(\v2\x14.google.protobuf.AnyR\x03ack\"\xbf\x03\n" +
+	"\x03ack\x18\x03 \x01(\v2\x14.google.protobuf.AnyR\x03ack\"\xde\x03\n" +
 	"\vAddTableReq\x12\x1d\n" +
 	"\n" +
 	"match_type\x18\x01 \x01(\tR\tmatchType\x12\x1d\n" +
@@ -782,7 +789,9 @@ const file_game_remote_proto_rawDesc = "" +
 	"\tseat_mode\x18\t \x01(\x05R\bseatMode\x12\x1b\n" +
 	"\tserver_id\x18\n" +
 	" \x01(\tR\bserverId\x12(\n" +
-	"\x10table_session_id\x18\v \x01(\tR\x0etableSessionId\x1a=\n" +
+	"\x10table_session_id\x18\v \x01(\tR\x0etableSessionId\x12\x1d\n" +
+	"\n" +
+	"deal_seeds\x18\f \x03(\x03R\tdealSeeds\x1a=\n" +
 	"\x0fFdpropertyEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"\xb6\x05\n" +

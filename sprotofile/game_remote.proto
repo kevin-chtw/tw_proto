@@ -30,6 +30,7 @@ message AddTableReq {
   int32 seat_mode = 9; // 0 自动落座，1 手动选座
   string server_id = 10; // 比赛服 server id
   string table_session_id = 11; // 一次开桌的标识；旧执行器缺省为空
+  repeated int64 deal_seeds = 12; // 同牌种子，第 N 副用第 N 个；0 表示该副不使用，游戏服自己洗牌
 }
 
 message AddPlayerReq {

@@ -97,6 +97,41 @@ message ObserveMatchReq {
   string follow_uid = 1;
   string observe_token = 2;
   int32 match_id = 3;
+  int32 pairing = 4; // 复式对阵，从 1 计
+  string side = 5; // A 或 B
+}
+
+// 进赛后看本轮对阵和座位。不改变入座状态。
+message LineupReq {}
+
+message LineupSeat {
+  int32 pairing = 1;
+  string side = 2;
+  int32 seat = 3;
+  int32 team = 4;
+  bool seated = 5;
+  string uid = 6;
+  string nickname = 7;
+  string avatar = 8;
+}
+
+message LineupAck {
+  repeated LineupSeat seats = 1;
+}
+
+// 从本队空位里选一个坐下。
+message SitReq {
+  int32 pairing = 1;
+  string side = 2;
+  int32 seat = 3;
+}
+
+message SitAck {
+  int32 pairing = 1;
+  string side = 2;
+  int32 seat = 3;
+  int32 team = 4;
+  bool waiting = 5;
 }
 
 message FDResultReq {

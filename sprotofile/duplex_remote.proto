@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+package sproto;
+option go_package = "../sproto";
+
+// admin → duplex.remote。创建只要求队伍，队员可空。
+
+message DuplexMember {
+  string uid = 1;
+  string nickname = 2;
+  string avatar = 3;
+}
+
+message DuplexTeam {
+  int32 id = 1;
+  string name = 2;
+  repeated DuplexMember members = 3;
+}
+
+message DuplexPair {
+  int32 team_a = 1;
+  int32 team_b = 2;
+}
+
+message DuplexLoadReq {
+  int32 match_id = 1;
+  string game_type = 2;
+  bool duplex = 3;
+  int32 deck_count = 4;
+  repeated DuplexTeam teams = 5;
+  repeated DuplexPair pairs = 6;
+}
+
+message DuplexLoadAck {
+  string err = 1;
+  string status = 2;
+}
+
+message DuplexMemberReq {
+  int32 match_id = 1;
+  int32 team_id = 2;
+  DuplexMember member = 3;
+  bool remove = 4;
+}
+
+message DuplexMemberAck {
+  string err = 1;
+}
+
+message DuplexStartReq {
+  int32 match_id = 1;
+}
+
+message DuplexEmptySeat {
+  int32 pairing = 1;
+  string side = 2;
+  int32 seat = 3;
+  int32 team = 4;
+}
+
+message DuplexStartAck {
+  string err = 1;
+  string status = 2;
+  repeated DuplexEmptySeat empty = 3;
+}
+
+message DuplexStatusReq {
+  int32 match_id = 1;
+}
+
+message DuplexStatusSeat {
+  int32 pairing = 1;
+  string side = 2;
+  int32 seat = 3;
+  int32 team = 4;
+  bool seated = 5;
+  string uid = 6;
+  string nickname = 7;
+  string avatar = 8;
+}
+
+message DuplexStatusAck {
+  string err = 1;
+  string status = 2;
+  repeated DuplexStatusSeat seats = 3;
+}
