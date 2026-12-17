@@ -316,3 +316,17 @@ message DdzAwardAck {
   int32 equip_tier = 3;
   int32 equip_level = 4;
 }
+
+// 微信小游戏文本内容安全。scene：1 资料；2 评论；3 论坛；4 社交日志；5 聊天。
+message TextSecCheckReq {
+  string uid = 1;
+  string channel = 2;
+  string content = 3;
+  int32 scene = 4;
+}
+
+message TextSecCheckAck {
+  string suggest = 1; // pass / risky
+  int32 label = 2;
+  string replaced_content = 3;
+}

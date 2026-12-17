@@ -3087,6 +3087,135 @@ func (x *DdzAwardAck) GetEquipLevel() int32 {
 	return 0
 }
 
+// 微信小游戏文本内容安全。scene：1 资料；2 评论；3 论坛；4 社交日志；5 聊天。
+type TextSecCheckReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Uid           string                 `protobuf:"bytes,1,opt,name=uid,proto3" json:"uid,omitempty"`
+	Channel       string                 `protobuf:"bytes,2,opt,name=channel,proto3" json:"channel,omitempty"`
+	Content       string                 `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
+	Scene         int32                  `protobuf:"varint,4,opt,name=scene,proto3" json:"scene,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TextSecCheckReq) Reset() {
+	*x = TextSecCheckReq{}
+	mi := &file_account_remote_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TextSecCheckReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TextSecCheckReq) ProtoMessage() {}
+
+func (x *TextSecCheckReq) ProtoReflect() protoreflect.Message {
+	mi := &file_account_remote_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TextSecCheckReq.ProtoReflect.Descriptor instead.
+func (*TextSecCheckReq) Descriptor() ([]byte, []int) {
+	return file_account_remote_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *TextSecCheckReq) GetUid() string {
+	if x != nil {
+		return x.Uid
+	}
+	return ""
+}
+
+func (x *TextSecCheckReq) GetChannel() string {
+	if x != nil {
+		return x.Channel
+	}
+	return ""
+}
+
+func (x *TextSecCheckReq) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+func (x *TextSecCheckReq) GetScene() int32 {
+	if x != nil {
+		return x.Scene
+	}
+	return 0
+}
+
+type TextSecCheckAck struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Suggest         string                 `protobuf:"bytes,1,opt,name=suggest,proto3" json:"suggest,omitempty"` // pass / risky
+	Label           int32                  `protobuf:"varint,2,opt,name=label,proto3" json:"label,omitempty"`
+	ReplacedContent string                 `protobuf:"bytes,3,opt,name=replaced_content,json=replacedContent,proto3" json:"replaced_content,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *TextSecCheckAck) Reset() {
+	*x = TextSecCheckAck{}
+	mi := &file_account_remote_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TextSecCheckAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TextSecCheckAck) ProtoMessage() {}
+
+func (x *TextSecCheckAck) ProtoReflect() protoreflect.Message {
+	mi := &file_account_remote_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TextSecCheckAck.ProtoReflect.Descriptor instead.
+func (*TextSecCheckAck) Descriptor() ([]byte, []int) {
+	return file_account_remote_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *TextSecCheckAck) GetSuggest() string {
+	if x != nil {
+		return x.Suggest
+	}
+	return ""
+}
+
+func (x *TextSecCheckAck) GetLabel() int32 {
+	if x != nil {
+		return x.Label
+	}
+	return 0
+}
+
+func (x *TextSecCheckAck) GetReplacedContent() string {
+	if x != nil {
+		return x.ReplacedContent
+	}
+	return ""
+}
+
 var File_account_remote_proto protoreflect.FileDescriptor
 
 const file_account_remote_proto_rawDesc = "" +
@@ -3337,7 +3466,16 @@ const file_account_remote_proto_rawDesc = "" +
 	"equipLevel\x1a;\n" +
 	"\rBalancesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01B\vZ\t../sprotob\x06proto3"
+	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01\"m\n" +
+	"\x0fTextSecCheckReq\x12\x10\n" +
+	"\x03uid\x18\x01 \x01(\tR\x03uid\x12\x18\n" +
+	"\achannel\x18\x02 \x01(\tR\achannel\x12\x18\n" +
+	"\acontent\x18\x03 \x01(\tR\acontent\x12\x14\n" +
+	"\x05scene\x18\x04 \x01(\x05R\x05scene\"l\n" +
+	"\x0fTextSecCheckAck\x12\x18\n" +
+	"\asuggest\x18\x01 \x01(\tR\asuggest\x12\x14\n" +
+	"\x05label\x18\x02 \x01(\x05R\x05label\x12)\n" +
+	"\x10replaced_content\x18\x03 \x01(\tR\x0freplacedContentB\vZ\t../sprotob\x06proto3"
 
 var (
 	file_account_remote_proto_rawDescOnce sync.Once
@@ -3351,7 +3489,7 @@ func file_account_remote_proto_rawDescGZIP() []byte {
 	return file_account_remote_proto_rawDescData
 }
 
-var file_account_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 63)
+var file_account_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 65)
 var file_account_remote_proto_goTypes = []any{
 	(*AccountReq)(nil),           // 0: sproto.AccountReq
 	(*AccountAck)(nil),           // 1: sproto.AccountAck
@@ -3406,35 +3544,37 @@ var file_account_remote_proto_goTypes = []any{
 	(*DdzEquipStateAck)(nil),     // 50: sproto.DdzEquipStateAck
 	(*DdzAwardReq)(nil),          // 51: sproto.DdzAwardReq
 	(*DdzAwardAck)(nil),          // 52: sproto.DdzAwardAck
-	nil,                          // 53: sproto.PlayerInfoAck.ItemsEntry
-	nil,                          // 54: sproto.PlayerInfoAck.EquippedEntry
-	nil,                          // 55: sproto.ChangeItemsReq.ItemsEntry
-	nil,                          // 56: sproto.ChangeItemsAck.ItemsEntry
-	nil,                          // 57: sproto.FeeChangeReq.FeeEntry
-	nil,                          // 58: sproto.FeeChangeAck.ItemsEntry
-	nil,                          // 59: sproto.PhysOrdAdminRow.ItemsEntry
-	nil,                          // 60: sproto.VirtOrdAdminRow.ItemsEntry
-	nil,                          // 61: sproto.DdzAwardReq.ItemsEntry
-	nil,                          // 62: sproto.DdzAwardAck.BalancesEntry
-	(*anypb.Any)(nil),            // 63: google.protobuf.Any
+	(*TextSecCheckReq)(nil),      // 53: sproto.TextSecCheckReq
+	(*TextSecCheckAck)(nil),      // 54: sproto.TextSecCheckAck
+	nil,                          // 55: sproto.PlayerInfoAck.ItemsEntry
+	nil,                          // 56: sproto.PlayerInfoAck.EquippedEntry
+	nil,                          // 57: sproto.ChangeItemsReq.ItemsEntry
+	nil,                          // 58: sproto.ChangeItemsAck.ItemsEntry
+	nil,                          // 59: sproto.FeeChangeReq.FeeEntry
+	nil,                          // 60: sproto.FeeChangeAck.ItemsEntry
+	nil,                          // 61: sproto.PhysOrdAdminRow.ItemsEntry
+	nil,                          // 62: sproto.VirtOrdAdminRow.ItemsEntry
+	nil,                          // 63: sproto.DdzAwardReq.ItemsEntry
+	nil,                          // 64: sproto.DdzAwardAck.BalancesEntry
+	(*anypb.Any)(nil),            // 65: google.protobuf.Any
 }
 var file_account_remote_proto_depIdxs = []int32{
-	63, // 0: sproto.AccountReq.req:type_name -> google.protobuf.Any
-	63, // 1: sproto.AccountAck.ack:type_name -> google.protobuf.Any
+	65, // 0: sproto.AccountReq.req:type_name -> google.protobuf.Any
+	65, // 1: sproto.AccountAck.ack:type_name -> google.protobuf.Any
 	5,  // 2: sproto.GetBotsAck.bots:type_name -> sproto.BotLease
-	53, // 3: sproto.PlayerInfoAck.items:type_name -> sproto.PlayerInfoAck.ItemsEntry
-	54, // 4: sproto.PlayerInfoAck.equipped:type_name -> sproto.PlayerInfoAck.EquippedEntry
-	55, // 5: sproto.ChangeItemsReq.items:type_name -> sproto.ChangeItemsReq.ItemsEntry
-	56, // 6: sproto.ChangeItemsAck.items:type_name -> sproto.ChangeItemsAck.ItemsEntry
-	57, // 7: sproto.FeeChangeReq.fee:type_name -> sproto.FeeChangeReq.FeeEntry
-	58, // 8: sproto.FeeChangeAck.items:type_name -> sproto.FeeChangeAck.ItemsEntry
-	59, // 9: sproto.PhysOrdAdminRow.items:type_name -> sproto.PhysOrdAdminRow.ItemsEntry
+	55, // 3: sproto.PlayerInfoAck.items:type_name -> sproto.PlayerInfoAck.ItemsEntry
+	56, // 4: sproto.PlayerInfoAck.equipped:type_name -> sproto.PlayerInfoAck.EquippedEntry
+	57, // 5: sproto.ChangeItemsReq.items:type_name -> sproto.ChangeItemsReq.ItemsEntry
+	58, // 6: sproto.ChangeItemsAck.items:type_name -> sproto.ChangeItemsAck.ItemsEntry
+	59, // 7: sproto.FeeChangeReq.fee:type_name -> sproto.FeeChangeReq.FeeEntry
+	60, // 8: sproto.FeeChangeAck.items:type_name -> sproto.FeeChangeAck.ItemsEntry
+	61, // 9: sproto.PhysOrdAdminRow.items:type_name -> sproto.PhysOrdAdminRow.ItemsEntry
 	30, // 10: sproto.PhysOrdAdminListAck.rows:type_name -> sproto.PhysOrdAdminRow
-	60, // 11: sproto.VirtOrdAdminRow.items:type_name -> sproto.VirtOrdAdminRow.ItemsEntry
+	62, // 11: sproto.VirtOrdAdminRow.items:type_name -> sproto.VirtOrdAdminRow.ItemsEntry
 	33, // 12: sproto.VirtOrdAdminListAck.rows:type_name -> sproto.VirtOrdAdminRow
 	38, // 13: sproto.CoinBillAdminListAck.rows:type_name -> sproto.CoinBillAdminRow
-	61, // 14: sproto.DdzAwardReq.items:type_name -> sproto.DdzAwardReq.ItemsEntry
-	62, // 15: sproto.DdzAwardAck.balances:type_name -> sproto.DdzAwardAck.BalancesEntry
+	63, // 14: sproto.DdzAwardReq.items:type_name -> sproto.DdzAwardReq.ItemsEntry
+	64, // 15: sproto.DdzAwardAck.balances:type_name -> sproto.DdzAwardAck.BalancesEntry
 	16, // [16:16] is the sub-list for method output_type
 	16, // [16:16] is the sub-list for method input_type
 	16, // [16:16] is the sub-list for extension type_name
@@ -3453,7 +3593,7 @@ func file_account_remote_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_account_remote_proto_rawDesc), len(file_account_remote_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   63,
+			NumMessages:   65,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
