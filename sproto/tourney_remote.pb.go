@@ -7,13 +7,12 @@
 package sproto
 
 import (
-	reflect "reflect"
-	sync "sync"
-	unsafe "unsafe"
-
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	anypb "google.golang.org/protobuf/types/known/anypb"
+	reflect "reflect"
+	sync "sync"
+	unsafe "unsafe"
 )
 
 const (
@@ -1181,6 +1180,7 @@ type PairSignupReq struct {
 	//	*PairSignupReq_Prepare
 	//	*PairSignupReq_Commit
 	//	*PairSignupReq_Abort
+	//	*PairSignupReq_Signup
 	Action        isPairSignupReq_Action `protobuf_oneof:"action"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1300,6 +1300,15 @@ func (x *PairSignupReq) GetAbort() *PairSignupAbort {
 	return nil
 }
 
+func (x *PairSignupReq) GetSignup() *PairSignupSign {
+	if x != nil {
+		if x, ok := x.Action.(*PairSignupReq_Signup); ok {
+			return x.Signup
+		}
+	}
+	return nil
+}
+
 type isPairSignupReq_Action interface {
 	isPairSignupReq_Action()
 }
@@ -1332,6 +1341,10 @@ type PairSignupReq_Abort struct {
 	Abort *PairSignupAbort `protobuf:"bytes,9,opt,name=abort,proto3,oneof"`
 }
 
+type PairSignupReq_Signup struct {
+	Signup *PairSignupSign `protobuf:"bytes,10,opt,name=signup,proto3,oneof"`
+}
+
 func (*PairSignupReq_Invite) isPairSignupReq_Action() {}
 
 func (*PairSignupReq_Confirm) isPairSignupReq_Action() {}
@@ -1346,6 +1359,60 @@ func (*PairSignupReq_Commit) isPairSignupReq_Action() {}
 
 func (*PairSignupReq_Abort) isPairSignupReq_Action() {}
 
+func (*PairSignupReq_Signup) isPairSignupReq_Action() {}
+
+type PairSignupSign struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	InviteId      string                 `protobuf:"bytes,1,opt,name=invite_id,json=inviteId,proto3" json:"invite_id,omitempty"`
+	Uid           string                 `protobuf:"bytes,2,opt,name=uid,proto3" json:"uid,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PairSignupSign) Reset() {
+	*x = PairSignupSign{}
+	mi := &file_tourney_remote_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PairSignupSign) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PairSignupSign) ProtoMessage() {}
+
+func (x *PairSignupSign) ProtoReflect() protoreflect.Message {
+	mi := &file_tourney_remote_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PairSignupSign.ProtoReflect.Descriptor instead.
+func (*PairSignupSign) Descriptor() ([]byte, []int) {
+	return file_tourney_remote_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *PairSignupSign) GetInviteId() string {
+	if x != nil {
+		return x.InviteId
+	}
+	return ""
+}
+
+func (x *PairSignupSign) GetUid() string {
+	if x != nil {
+		return x.Uid
+	}
+	return ""
+}
+
 type PairSignupInvite struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	InviteId      string                 `protobuf:"bytes,1,opt,name=invite_id,json=inviteId,proto3" json:"invite_id,omitempty"`
@@ -1357,7 +1424,7 @@ type PairSignupInvite struct {
 
 func (x *PairSignupInvite) Reset() {
 	*x = PairSignupInvite{}
-	mi := &file_tourney_remote_proto_msgTypes[23]
+	mi := &file_tourney_remote_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1369,7 +1436,7 @@ func (x *PairSignupInvite) String() string {
 func (*PairSignupInvite) ProtoMessage() {}
 
 func (x *PairSignupInvite) ProtoReflect() protoreflect.Message {
-	mi := &file_tourney_remote_proto_msgTypes[23]
+	mi := &file_tourney_remote_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1382,7 +1449,7 @@ func (x *PairSignupInvite) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairSignupInvite.ProtoReflect.Descriptor instead.
 func (*PairSignupInvite) Descriptor() ([]byte, []int) {
-	return file_tourney_remote_proto_rawDescGZIP(), []int{23}
+	return file_tourney_remote_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *PairSignupInvite) GetInviteId() string {
@@ -1416,7 +1483,7 @@ type PairSignupConfirm struct {
 
 func (x *PairSignupConfirm) Reset() {
 	*x = PairSignupConfirm{}
-	mi := &file_tourney_remote_proto_msgTypes[24]
+	mi := &file_tourney_remote_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1428,7 +1495,7 @@ func (x *PairSignupConfirm) String() string {
 func (*PairSignupConfirm) ProtoMessage() {}
 
 func (x *PairSignupConfirm) ProtoReflect() protoreflect.Message {
-	mi := &file_tourney_remote_proto_msgTypes[24]
+	mi := &file_tourney_remote_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1441,7 +1508,7 @@ func (x *PairSignupConfirm) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairSignupConfirm.ProtoReflect.Descriptor instead.
 func (*PairSignupConfirm) Descriptor() ([]byte, []int) {
-	return file_tourney_remote_proto_rawDescGZIP(), []int{24}
+	return file_tourney_remote_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *PairSignupConfirm) GetInviteId() string {
@@ -1461,13 +1528,14 @@ func (x *PairSignupConfirm) GetPartner() *PairSignupMember {
 type PairSignupCancel struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Uid           string                 `protobuf:"bytes,1,opt,name=uid,proto3" json:"uid,omitempty"`
+	Dissolve      bool                   `protobuf:"varint,2,opt,name=dissolve,proto3" json:"dissolve,omitempty"` // 比赛取消时解散整队；玩家离队为 false
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PairSignupCancel) Reset() {
 	*x = PairSignupCancel{}
-	mi := &file_tourney_remote_proto_msgTypes[25]
+	mi := &file_tourney_remote_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1479,7 +1547,7 @@ func (x *PairSignupCancel) String() string {
 func (*PairSignupCancel) ProtoMessage() {}
 
 func (x *PairSignupCancel) ProtoReflect() protoreflect.Message {
-	mi := &file_tourney_remote_proto_msgTypes[25]
+	mi := &file_tourney_remote_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1492,7 +1560,7 @@ func (x *PairSignupCancel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairSignupCancel.ProtoReflect.Descriptor instead.
 func (*PairSignupCancel) Descriptor() ([]byte, []int) {
-	return file_tourney_remote_proto_rawDescGZIP(), []int{25}
+	return file_tourney_remote_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *PairSignupCancel) GetUid() string {
@@ -1500,6 +1568,13 @@ func (x *PairSignupCancel) GetUid() string {
 		return x.Uid
 	}
 	return ""
+}
+
+func (x *PairSignupCancel) GetDissolve() bool {
+	if x != nil {
+		return x.Dissolve
+	}
+	return false
 }
 
 type PairSignupLock struct {
@@ -1511,7 +1586,7 @@ type PairSignupLock struct {
 
 func (x *PairSignupLock) Reset() {
 	*x = PairSignupLock{}
-	mi := &file_tourney_remote_proto_msgTypes[26]
+	mi := &file_tourney_remote_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1523,7 +1598,7 @@ func (x *PairSignupLock) String() string {
 func (*PairSignupLock) ProtoMessage() {}
 
 func (x *PairSignupLock) ProtoReflect() protoreflect.Message {
-	mi := &file_tourney_remote_proto_msgTypes[26]
+	mi := &file_tourney_remote_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1536,7 +1611,7 @@ func (x *PairSignupLock) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairSignupLock.ProtoReflect.Descriptor instead.
 func (*PairSignupLock) Descriptor() ([]byte, []int) {
-	return file_tourney_remote_proto_rawDescGZIP(), []int{26}
+	return file_tourney_remote_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *PairSignupLock) GetStarted() bool {
@@ -1557,7 +1632,7 @@ type PairSignupPrepare struct {
 
 func (x *PairSignupPrepare) Reset() {
 	*x = PairSignupPrepare{}
-	mi := &file_tourney_remote_proto_msgTypes[27]
+	mi := &file_tourney_remote_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1569,7 +1644,7 @@ func (x *PairSignupPrepare) String() string {
 func (*PairSignupPrepare) ProtoMessage() {}
 
 func (x *PairSignupPrepare) ProtoReflect() protoreflect.Message {
-	mi := &file_tourney_remote_proto_msgTypes[27]
+	mi := &file_tourney_remote_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1582,7 +1657,7 @@ func (x *PairSignupPrepare) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairSignupPrepare.ProtoReflect.Descriptor instead.
 func (*PairSignupPrepare) Descriptor() ([]byte, []int) {
-	return file_tourney_remote_proto_rawDescGZIP(), []int{27}
+	return file_tourney_remote_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *PairSignupPrepare) GetInviteId() string {
@@ -1616,7 +1691,7 @@ type PairSignupCommit struct {
 
 func (x *PairSignupCommit) Reset() {
 	*x = PairSignupCommit{}
-	mi := &file_tourney_remote_proto_msgTypes[28]
+	mi := &file_tourney_remote_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1628,7 +1703,7 @@ func (x *PairSignupCommit) String() string {
 func (*PairSignupCommit) ProtoMessage() {}
 
 func (x *PairSignupCommit) ProtoReflect() protoreflect.Message {
-	mi := &file_tourney_remote_proto_msgTypes[28]
+	mi := &file_tourney_remote_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1641,7 +1716,7 @@ func (x *PairSignupCommit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairSignupCommit.ProtoReflect.Descriptor instead.
 func (*PairSignupCommit) Descriptor() ([]byte, []int) {
-	return file_tourney_remote_proto_rawDescGZIP(), []int{28}
+	return file_tourney_remote_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *PairSignupCommit) GetInviteId() string {
@@ -1668,7 +1743,7 @@ type PairSignupAbort struct {
 
 func (x *PairSignupAbort) Reset() {
 	*x = PairSignupAbort{}
-	mi := &file_tourney_remote_proto_msgTypes[29]
+	mi := &file_tourney_remote_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1680,7 +1755,7 @@ func (x *PairSignupAbort) String() string {
 func (*PairSignupAbort) ProtoMessage() {}
 
 func (x *PairSignupAbort) ProtoReflect() protoreflect.Message {
-	mi := &file_tourney_remote_proto_msgTypes[29]
+	mi := &file_tourney_remote_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1693,7 +1768,7 @@ func (x *PairSignupAbort) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairSignupAbort.ProtoReflect.Descriptor instead.
 func (*PairSignupAbort) Descriptor() ([]byte, []int) {
-	return file_tourney_remote_proto_rawDescGZIP(), []int{29}
+	return file_tourney_remote_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *PairSignupAbort) GetInviteId() string {
@@ -1721,7 +1796,7 @@ type PairSignupAck struct {
 
 func (x *PairSignupAck) Reset() {
 	*x = PairSignupAck{}
-	mi := &file_tourney_remote_proto_msgTypes[30]
+	mi := &file_tourney_remote_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1733,7 +1808,7 @@ func (x *PairSignupAck) String() string {
 func (*PairSignupAck) ProtoMessage() {}
 
 func (x *PairSignupAck) ProtoReflect() protoreflect.Message {
-	mi := &file_tourney_remote_proto_msgTypes[30]
+	mi := &file_tourney_remote_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1746,7 +1821,7 @@ func (x *PairSignupAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairSignupAck.ProtoReflect.Descriptor instead.
 func (*PairSignupAck) Descriptor() ([]byte, []int) {
-	return file_tourney_remote_proto_rawDescGZIP(), []int{30}
+	return file_tourney_remote_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *PairSignupAck) GetState() *PairSignupState {
@@ -1780,7 +1855,7 @@ type PairSignupLoadReq struct {
 
 func (x *PairSignupLoadReq) Reset() {
 	*x = PairSignupLoadReq{}
-	mi := &file_tourney_remote_proto_msgTypes[31]
+	mi := &file_tourney_remote_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1792,7 +1867,7 @@ func (x *PairSignupLoadReq) String() string {
 func (*PairSignupLoadReq) ProtoMessage() {}
 
 func (x *PairSignupLoadReq) ProtoReflect() protoreflect.Message {
-	mi := &file_tourney_remote_proto_msgTypes[31]
+	mi := &file_tourney_remote_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1805,7 +1880,7 @@ func (x *PairSignupLoadReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairSignupLoadReq.ProtoReflect.Descriptor instead.
 func (*PairSignupLoadReq) Descriptor() ([]byte, []int) {
-	return file_tourney_remote_proto_rawDescGZIP(), []int{31}
+	return file_tourney_remote_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *PairSignupLoadReq) GetMatchId() int32 {
@@ -1832,7 +1907,7 @@ type PairSignupLoadAck struct {
 
 func (x *PairSignupLoadAck) Reset() {
 	*x = PairSignupLoadAck{}
-	mi := &file_tourney_remote_proto_msgTypes[32]
+	mi := &file_tourney_remote_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1844,7 +1919,7 @@ func (x *PairSignupLoadAck) String() string {
 func (*PairSignupLoadAck) ProtoMessage() {}
 
 func (x *PairSignupLoadAck) ProtoReflect() protoreflect.Message {
-	mi := &file_tourney_remote_proto_msgTypes[32]
+	mi := &file_tourney_remote_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1857,7 +1932,7 @@ func (x *PairSignupLoadAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairSignupLoadAck.ProtoReflect.Descriptor instead.
 func (*PairSignupLoadAck) Descriptor() ([]byte, []int) {
-	return file_tourney_remote_proto_rawDescGZIP(), []int{32}
+	return file_tourney_remote_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *PairSignupLoadAck) GetState() *PairSignupState {
@@ -1885,7 +1960,7 @@ type PairSignupState struct {
 
 func (x *PairSignupState) Reset() {
 	*x = PairSignupState{}
-	mi := &file_tourney_remote_proto_msgTypes[33]
+	mi := &file_tourney_remote_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1897,7 +1972,7 @@ func (x *PairSignupState) String() string {
 func (*PairSignupState) ProtoMessage() {}
 
 func (x *PairSignupState) ProtoReflect() protoreflect.Message {
-	mi := &file_tourney_remote_proto_msgTypes[33]
+	mi := &file_tourney_remote_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1910,7 +1985,7 @@ func (x *PairSignupState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairSignupState.ProtoReflect.Descriptor instead.
 func (*PairSignupState) Descriptor() ([]byte, []int) {
-	return file_tourney_remote_proto_rawDescGZIP(), []int{33}
+	return file_tourney_remote_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *PairSignupState) GetLocked() bool {
@@ -1941,13 +2016,14 @@ type PairSignupTeam struct {
 	Status        string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"` // pending / billing / signed / refunding / cancelling / cancelled
 	Members       []*PairSignupMember    `protobuf:"bytes,4,rep,name=members,proto3" json:"members,omitempty"`
 	AttemptId     string                 `protobuf:"bytes,5,opt,name=attempt_id,json=attemptId,proto3" json:"attempt_id,omitempty"`
+	RemainUid     string                 `protobuf:"bytes,6,opt,name=remain_uid,json=remainUid,proto3" json:"remain_uid,omitempty"` // 已报名离队退款期间，留下的队长
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PairSignupTeam) Reset() {
 	*x = PairSignupTeam{}
-	mi := &file_tourney_remote_proto_msgTypes[34]
+	mi := &file_tourney_remote_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1959,7 +2035,7 @@ func (x *PairSignupTeam) String() string {
 func (*PairSignupTeam) ProtoMessage() {}
 
 func (x *PairSignupTeam) ProtoReflect() protoreflect.Message {
-	mi := &file_tourney_remote_proto_msgTypes[34]
+	mi := &file_tourney_remote_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1972,7 +2048,7 @@ func (x *PairSignupTeam) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairSignupTeam.ProtoReflect.Descriptor instead.
 func (*PairSignupTeam) Descriptor() ([]byte, []int) {
-	return file_tourney_remote_proto_rawDescGZIP(), []int{34}
+	return file_tourney_remote_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *PairSignupTeam) GetTeamId() string {
@@ -2010,6 +2086,13 @@ func (x *PairSignupTeam) GetAttemptId() string {
 	return ""
 }
 
+func (x *PairSignupTeam) GetRemainUid() string {
+	if x != nil {
+		return x.RemainUid
+	}
+	return ""
+}
+
 type PairSignupMember struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Signup        *SignupRegisterReq     `protobuf:"bytes,1,opt,name=signup,proto3" json:"signup,omitempty"`
@@ -2022,7 +2105,7 @@ type PairSignupMember struct {
 
 func (x *PairSignupMember) Reset() {
 	*x = PairSignupMember{}
-	mi := &file_tourney_remote_proto_msgTypes[35]
+	mi := &file_tourney_remote_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2034,7 +2117,7 @@ func (x *PairSignupMember) String() string {
 func (*PairSignupMember) ProtoMessage() {}
 
 func (x *PairSignupMember) ProtoReflect() protoreflect.Message {
-	mi := &file_tourney_remote_proto_msgTypes[35]
+	mi := &file_tourney_remote_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2047,7 +2130,7 @@ func (x *PairSignupMember) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairSignupMember.ProtoReflect.Descriptor instead.
 func (*PairSignupMember) Descriptor() ([]byte, []int) {
-	return file_tourney_remote_proto_rawDescGZIP(), []int{35}
+	return file_tourney_remote_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *PairSignupMember) GetSignup() *SignupRegisterReq {
@@ -2162,7 +2245,7 @@ const file_tourney_remote_proto_rawDesc = "" +
 	"\breleased\x18\x01 \x01(\bR\breleased\"3\n" +
 	"\x14SignupServerDrainReq\x12\x1b\n" +
 	"\tserver_id\x18\x01 \x01(\tR\bserverId\"\x16\n" +
-	"\x14SignupServerDrainAck\"\xb8\x03\n" +
+	"\x14SignupServerDrainAck\"\xea\x03\n" +
 	"\rPairSignupReq\x12\x19\n" +
 	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\x12\x19\n" +
 	"\bowner_id\x18\x02 \x01(\tR\aownerId\x122\n" +
@@ -2172,8 +2255,13 @@ const file_tourney_remote_proto_rawDesc = "" +
 	"\x04lock\x18\x06 \x01(\v2\x16.sproto.PairSignupLockH\x00R\x04lock\x125\n" +
 	"\aprepare\x18\a \x01(\v2\x19.sproto.PairSignupPrepareH\x00R\aprepare\x122\n" +
 	"\x06commit\x18\b \x01(\v2\x18.sproto.PairSignupCommitH\x00R\x06commit\x12/\n" +
-	"\x05abort\x18\t \x01(\v2\x17.sproto.PairSignupAbortH\x00R\x05abortB\b\n" +
-	"\x06action\"\x84\x01\n" +
+	"\x05abort\x18\t \x01(\v2\x17.sproto.PairSignupAbortH\x00R\x05abort\x120\n" +
+	"\x06signup\x18\n" +
+	" \x01(\v2\x16.sproto.PairSignupSignH\x00R\x06signupB\b\n" +
+	"\x06action\"?\n" +
+	"\x0ePairSignupSign\x12\x1b\n" +
+	"\tinvite_id\x18\x01 \x01(\tR\binviteId\x12\x10\n" +
+	"\x03uid\x18\x02 \x01(\tR\x03uid\"\x84\x01\n" +
 	"\x10PairSignupInvite\x12\x1b\n" +
 	"\tinvite_id\x18\x01 \x01(\tR\binviteId\x122\n" +
 	"\acaptain\x18\x02 \x01(\v2\x18.sproto.PairSignupMemberR\acaptain\x12\x1f\n" +
@@ -2181,9 +2269,10 @@ const file_tourney_remote_proto_rawDesc = "" +
 	"maxPlayers\"d\n" +
 	"\x11PairSignupConfirm\x12\x1b\n" +
 	"\tinvite_id\x18\x01 \x01(\tR\binviteId\x122\n" +
-	"\apartner\x18\x02 \x01(\v2\x18.sproto.PairSignupMemberR\apartner\"$\n" +
+	"\apartner\x18\x02 \x01(\v2\x18.sproto.PairSignupMemberR\apartner\"@\n" +
 	"\x10PairSignupCancel\x12\x10\n" +
-	"\x03uid\x18\x01 \x01(\tR\x03uid\"*\n" +
+	"\x03uid\x18\x01 \x01(\tR\x03uid\x12\x1a\n" +
+	"\bdissolve\x18\x02 \x01(\bR\bdissolve\"*\n" +
 	"\x0ePairSignupLock\x12\x18\n" +
 	"\astarted\x18\x01 \x01(\bR\astarted\"\x83\x01\n" +
 	"\x11PairSignupPrepare\x12\x1b\n" +
@@ -2213,14 +2302,16 @@ const file_tourney_remote_proto_rawDesc = "" +
 	"\x06locked\x18\x01 \x01(\bR\x06locked\x12,\n" +
 	"\x05teams\x18\x02 \x03(\v2\x16.sproto.PairSignupTeamR\x05teams\x12\x1f\n" +
 	"\vmax_players\x18\x03 \x01(\x05R\n" +
-	"maxPlayers\"\xb1\x01\n" +
+	"maxPlayers\"\xd0\x01\n" +
 	"\x0ePairSignupTeam\x12\x17\n" +
 	"\ateam_id\x18\x01 \x01(\tR\x06teamId\x12\x1b\n" +
 	"\tinvite_id\x18\x02 \x01(\tR\binviteId\x12\x16\n" +
 	"\x06status\x18\x03 \x01(\tR\x06status\x122\n" +
 	"\amembers\x18\x04 \x03(\v2\x18.sproto.PairSignupMemberR\amembers\x12\x1d\n" +
 	"\n" +
-	"attempt_id\x18\x05 \x01(\tR\tattemptId\"\x93\x01\n" +
+	"attempt_id\x18\x05 \x01(\tR\tattemptId\x12\x1d\n" +
+	"\n" +
+	"remain_uid\x18\x06 \x01(\tR\tremainUid\"\x93\x01\n" +
 	"\x10PairSignupMember\x121\n" +
 	"\x06signup\x18\x01 \x01(\v2\x19.sproto.SignupRegisterReqR\x06signup\x12\x1a\n" +
 	"\bnickname\x18\x02 \x01(\tR\bnickname\x12\x16\n" +
@@ -2239,7 +2330,7 @@ func file_tourney_remote_proto_rawDescGZIP() []byte {
 	return file_tourney_remote_proto_rawDescData
 }
 
-var file_tourney_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
+var file_tourney_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 38)
 var file_tourney_remote_proto_goTypes = []any{
 	(*TourneyReq)(nil),            // 0: sproto.TourneyReq
 	(*TourneyAck)(nil),            // 1: sproto.TourneyAck
@@ -2264,49 +2355,51 @@ var file_tourney_remote_proto_goTypes = []any{
 	(*SignupServerDrainReq)(nil),  // 20: sproto.SignupServerDrainReq
 	(*SignupServerDrainAck)(nil),  // 21: sproto.SignupServerDrainAck
 	(*PairSignupReq)(nil),         // 22: sproto.PairSignupReq
-	(*PairSignupInvite)(nil),      // 23: sproto.PairSignupInvite
-	(*PairSignupConfirm)(nil),     // 24: sproto.PairSignupConfirm
-	(*PairSignupCancel)(nil),      // 25: sproto.PairSignupCancel
-	(*PairSignupLock)(nil),        // 26: sproto.PairSignupLock
-	(*PairSignupPrepare)(nil),     // 27: sproto.PairSignupPrepare
-	(*PairSignupCommit)(nil),      // 28: sproto.PairSignupCommit
-	(*PairSignupAbort)(nil),       // 29: sproto.PairSignupAbort
-	(*PairSignupAck)(nil),         // 30: sproto.PairSignupAck
-	(*PairSignupLoadReq)(nil),     // 31: sproto.PairSignupLoadReq
-	(*PairSignupLoadAck)(nil),     // 32: sproto.PairSignupLoadAck
-	(*PairSignupState)(nil),       // 33: sproto.PairSignupState
-	(*PairSignupTeam)(nil),        // 34: sproto.PairSignupTeam
-	(*PairSignupMember)(nil),      // 35: sproto.PairSignupMember
-	nil,                           // 36: sproto.SignupRegisterReq.FeeEntry
-	(*anypb.Any)(nil),             // 37: google.protobuf.Any
+	(*PairSignupSign)(nil),        // 23: sproto.PairSignupSign
+	(*PairSignupInvite)(nil),      // 24: sproto.PairSignupInvite
+	(*PairSignupConfirm)(nil),     // 25: sproto.PairSignupConfirm
+	(*PairSignupCancel)(nil),      // 26: sproto.PairSignupCancel
+	(*PairSignupLock)(nil),        // 27: sproto.PairSignupLock
+	(*PairSignupPrepare)(nil),     // 28: sproto.PairSignupPrepare
+	(*PairSignupCommit)(nil),      // 29: sproto.PairSignupCommit
+	(*PairSignupAbort)(nil),       // 30: sproto.PairSignupAbort
+	(*PairSignupAck)(nil),         // 31: sproto.PairSignupAck
+	(*PairSignupLoadReq)(nil),     // 32: sproto.PairSignupLoadReq
+	(*PairSignupLoadAck)(nil),     // 33: sproto.PairSignupLoadAck
+	(*PairSignupState)(nil),       // 34: sproto.PairSignupState
+	(*PairSignupTeam)(nil),        // 35: sproto.PairSignupTeam
+	(*PairSignupMember)(nil),      // 36: sproto.PairSignupMember
+	nil,                           // 37: sproto.SignupRegisterReq.FeeEntry
+	(*anypb.Any)(nil),             // 38: google.protobuf.Any
 }
 var file_tourney_remote_proto_depIdxs = []int32{
-	37, // 0: sproto.TourneyReq.req:type_name -> google.protobuf.Any
-	37, // 1: sproto.TourneyAck.ack:type_name -> google.protobuf.Any
+	38, // 0: sproto.TourneyReq.req:type_name -> google.protobuf.Any
+	38, // 1: sproto.TourneyAck.ack:type_name -> google.protobuf.Any
 	3,  // 2: sproto.TourneyUpdateReq.infos:type_name -> sproto.TourneyInfo
-	36, // 3: sproto.SignupRegisterReq.fee:type_name -> sproto.SignupRegisterReq.FeeEntry
+	37, // 3: sproto.SignupRegisterReq.fee:type_name -> sproto.SignupRegisterReq.FeeEntry
 	9,  // 4: sproto.SignupListAck.entries:type_name -> sproto.SignupRegisterReq
-	23, // 5: sproto.PairSignupReq.invite:type_name -> sproto.PairSignupInvite
-	24, // 6: sproto.PairSignupReq.confirm:type_name -> sproto.PairSignupConfirm
-	25, // 7: sproto.PairSignupReq.cancel:type_name -> sproto.PairSignupCancel
-	26, // 8: sproto.PairSignupReq.lock:type_name -> sproto.PairSignupLock
-	27, // 9: sproto.PairSignupReq.prepare:type_name -> sproto.PairSignupPrepare
-	28, // 10: sproto.PairSignupReq.commit:type_name -> sproto.PairSignupCommit
-	29, // 11: sproto.PairSignupReq.abort:type_name -> sproto.PairSignupAbort
-	35, // 12: sproto.PairSignupInvite.captain:type_name -> sproto.PairSignupMember
-	35, // 13: sproto.PairSignupConfirm.partner:type_name -> sproto.PairSignupMember
-	35, // 14: sproto.PairSignupPrepare.members:type_name -> sproto.PairSignupMember
-	33, // 15: sproto.PairSignupAck.state:type_name -> sproto.PairSignupState
-	34, // 16: sproto.PairSignupAck.team:type_name -> sproto.PairSignupTeam
-	33, // 17: sproto.PairSignupLoadAck.state:type_name -> sproto.PairSignupState
-	34, // 18: sproto.PairSignupState.teams:type_name -> sproto.PairSignupTeam
-	35, // 19: sproto.PairSignupTeam.members:type_name -> sproto.PairSignupMember
-	9,  // 20: sproto.PairSignupMember.signup:type_name -> sproto.SignupRegisterReq
-	21, // [21:21] is the sub-list for method output_type
-	21, // [21:21] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	21, // [21:21] is the sub-list for extension extendee
-	0,  // [0:21] is the sub-list for field type_name
+	24, // 5: sproto.PairSignupReq.invite:type_name -> sproto.PairSignupInvite
+	25, // 6: sproto.PairSignupReq.confirm:type_name -> sproto.PairSignupConfirm
+	26, // 7: sproto.PairSignupReq.cancel:type_name -> sproto.PairSignupCancel
+	27, // 8: sproto.PairSignupReq.lock:type_name -> sproto.PairSignupLock
+	28, // 9: sproto.PairSignupReq.prepare:type_name -> sproto.PairSignupPrepare
+	29, // 10: sproto.PairSignupReq.commit:type_name -> sproto.PairSignupCommit
+	30, // 11: sproto.PairSignupReq.abort:type_name -> sproto.PairSignupAbort
+	23, // 12: sproto.PairSignupReq.signup:type_name -> sproto.PairSignupSign
+	36, // 13: sproto.PairSignupInvite.captain:type_name -> sproto.PairSignupMember
+	36, // 14: sproto.PairSignupConfirm.partner:type_name -> sproto.PairSignupMember
+	36, // 15: sproto.PairSignupPrepare.members:type_name -> sproto.PairSignupMember
+	34, // 16: sproto.PairSignupAck.state:type_name -> sproto.PairSignupState
+	35, // 17: sproto.PairSignupAck.team:type_name -> sproto.PairSignupTeam
+	34, // 18: sproto.PairSignupLoadAck.state:type_name -> sproto.PairSignupState
+	35, // 19: sproto.PairSignupState.teams:type_name -> sproto.PairSignupTeam
+	36, // 20: sproto.PairSignupTeam.members:type_name -> sproto.PairSignupMember
+	9,  // 21: sproto.PairSignupMember.signup:type_name -> sproto.SignupRegisterReq
+	22, // [22:22] is the sub-list for method output_type
+	22, // [22:22] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_tourney_remote_proto_init() }
@@ -2322,6 +2415,7 @@ func file_tourney_remote_proto_init() {
 		(*PairSignupReq_Prepare)(nil),
 		(*PairSignupReq_Commit)(nil),
 		(*PairSignupReq_Abort)(nil),
+		(*PairSignupReq_Signup)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -2329,7 +2423,7 @@ func file_tourney_remote_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tourney_remote_proto_rawDesc), len(file_tourney_remote_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   37,
+			NumMessages:   38,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

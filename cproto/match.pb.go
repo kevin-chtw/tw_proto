@@ -750,6 +750,94 @@ func (x *PairCancelAck) GetSignedPlayers() int32 {
 	return 0
 }
 
+type PairSignupReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PairSignupReq) Reset() {
+	*x = PairSignupReq{}
+	mi := &file_match_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PairSignupReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PairSignupReq) ProtoMessage() {}
+
+func (x *PairSignupReq) ProtoReflect() protoreflect.Message {
+	mi := &file_match_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PairSignupReq.ProtoReflect.Descriptor instead.
+func (*PairSignupReq) Descriptor() ([]byte, []int) {
+	return file_match_proto_rawDescGZIP(), []int{14}
+}
+
+type PairSignupAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Team          *PairTeam              `protobuf:"bytes,1,opt,name=team,proto3" json:"team,omitempty"`
+	SignedPlayers int32                  `protobuf:"varint,2,opt,name=signed_players,json=signedPlayers,proto3" json:"signed_players,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PairSignupAck) Reset() {
+	*x = PairSignupAck{}
+	mi := &file_match_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PairSignupAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PairSignupAck) ProtoMessage() {}
+
+func (x *PairSignupAck) ProtoReflect() protoreflect.Message {
+	mi := &file_match_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PairSignupAck.ProtoReflect.Descriptor instead.
+func (*PairSignupAck) Descriptor() ([]byte, []int) {
+	return file_match_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *PairSignupAck) GetTeam() *PairTeam {
+	if x != nil {
+		return x.Team
+	}
+	return nil
+}
+
+func (x *PairSignupAck) GetSignedPlayers() int32 {
+	if x != nil {
+		return x.SignedPlayers
+	}
+	return 0
+}
+
 type PairTeam struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TeamId        string                 `protobuf:"bytes,1,opt,name=team_id,json=teamId,proto3" json:"team_id,omitempty"`
@@ -761,7 +849,7 @@ type PairTeam struct {
 
 func (x *PairTeam) Reset() {
 	*x = PairTeam{}
-	mi := &file_match_proto_msgTypes[14]
+	mi := &file_match_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -773,7 +861,7 @@ func (x *PairTeam) String() string {
 func (*PairTeam) ProtoMessage() {}
 
 func (x *PairTeam) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[14]
+	mi := &file_match_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -786,7 +874,7 @@ func (x *PairTeam) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairTeam.ProtoReflect.Descriptor instead.
 func (*PairTeam) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{14}
+	return file_match_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *PairTeam) GetTeamId() string {
@@ -815,13 +903,14 @@ type PairMember struct {
 	Uid           string                 `protobuf:"bytes,1,opt,name=uid,proto3" json:"uid,omitempty"`
 	Nickname      string                 `protobuf:"bytes,2,opt,name=nickname,proto3" json:"nickname,omitempty"`
 	Avatar        string                 `protobuf:"bytes,3,opt,name=avatar,proto3" json:"avatar,omitempty"`
+	Captain       bool                   `protobuf:"varint,4,opt,name=captain,proto3" json:"captain,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PairMember) Reset() {
 	*x = PairMember{}
-	mi := &file_match_proto_msgTypes[15]
+	mi := &file_match_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -833,7 +922,7 @@ func (x *PairMember) String() string {
 func (*PairMember) ProtoMessage() {}
 
 func (x *PairMember) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[15]
+	mi := &file_match_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -846,7 +935,7 @@ func (x *PairMember) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairMember.ProtoReflect.Descriptor instead.
 func (*PairMember) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{15}
+	return file_match_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *PairMember) GetUid() string {
@@ -870,6 +959,13 @@ func (x *PairMember) GetAvatar() string {
 	return ""
 }
 
+func (x *PairMember) GetCaptain() bool {
+	if x != nil {
+		return x.Captain
+	}
+	return false
+}
+
 type ContinueReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Confirm       bool                   `protobuf:"varint,1,opt,name=confirm,proto3" json:"confirm,omitempty"` // 确认从背包补充金币
@@ -879,7 +975,7 @@ type ContinueReq struct {
 
 func (x *ContinueReq) Reset() {
 	*x = ContinueReq{}
-	mi := &file_match_proto_msgTypes[16]
+	mi := &file_match_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -891,7 +987,7 @@ func (x *ContinueReq) String() string {
 func (*ContinueReq) ProtoMessage() {}
 
 func (x *ContinueReq) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[16]
+	mi := &file_match_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -904,7 +1000,7 @@ func (x *ContinueReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContinueReq.ProtoReflect.Descriptor instead.
 func (*ContinueReq) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{16}
+	return file_match_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ContinueReq) GetConfirm() bool {
@@ -922,7 +1018,7 @@ type ExitMatchReq struct {
 
 func (x *ExitMatchReq) Reset() {
 	*x = ExitMatchReq{}
-	mi := &file_match_proto_msgTypes[17]
+	mi := &file_match_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -934,7 +1030,7 @@ func (x *ExitMatchReq) String() string {
 func (*ExitMatchReq) ProtoMessage() {}
 
 func (x *ExitMatchReq) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[17]
+	mi := &file_match_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -947,7 +1043,7 @@ func (x *ExitMatchReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExitMatchReq.ProtoReflect.Descriptor instead.
 func (*ExitMatchReq) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{17}
+	return file_match_proto_rawDescGZIP(), []int{19}
 }
 
 type ObserveMatchReq struct {
@@ -963,7 +1059,7 @@ type ObserveMatchReq struct {
 
 func (x *ObserveMatchReq) Reset() {
 	*x = ObserveMatchReq{}
-	mi := &file_match_proto_msgTypes[18]
+	mi := &file_match_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -975,7 +1071,7 @@ func (x *ObserveMatchReq) String() string {
 func (*ObserveMatchReq) ProtoMessage() {}
 
 func (x *ObserveMatchReq) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[18]
+	mi := &file_match_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -988,7 +1084,7 @@ func (x *ObserveMatchReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObserveMatchReq.ProtoReflect.Descriptor instead.
 func (*ObserveMatchReq) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{18}
+	return file_match_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ObserveMatchReq) GetFollowUid() string {
@@ -1035,7 +1131,7 @@ type LineupReq struct {
 
 func (x *LineupReq) Reset() {
 	*x = LineupReq{}
-	mi := &file_match_proto_msgTypes[19]
+	mi := &file_match_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1047,7 +1143,7 @@ func (x *LineupReq) String() string {
 func (*LineupReq) ProtoMessage() {}
 
 func (x *LineupReq) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[19]
+	mi := &file_match_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1060,7 +1156,7 @@ func (x *LineupReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LineupReq.ProtoReflect.Descriptor instead.
 func (*LineupReq) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{19}
+	return file_match_proto_rawDescGZIP(), []int{21}
 }
 
 type LineupSeat struct {
@@ -1079,7 +1175,7 @@ type LineupSeat struct {
 
 func (x *LineupSeat) Reset() {
 	*x = LineupSeat{}
-	mi := &file_match_proto_msgTypes[20]
+	mi := &file_match_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1091,7 +1187,7 @@ func (x *LineupSeat) String() string {
 func (*LineupSeat) ProtoMessage() {}
 
 func (x *LineupSeat) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[20]
+	mi := &file_match_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1104,7 +1200,7 @@ func (x *LineupSeat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LineupSeat.ProtoReflect.Descriptor instead.
 func (*LineupSeat) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{20}
+	return file_match_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *LineupSeat) GetPairing() int32 {
@@ -1172,7 +1268,7 @@ type LineupAck struct {
 
 func (x *LineupAck) Reset() {
 	*x = LineupAck{}
-	mi := &file_match_proto_msgTypes[21]
+	mi := &file_match_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1184,7 +1280,7 @@ func (x *LineupAck) String() string {
 func (*LineupAck) ProtoMessage() {}
 
 func (x *LineupAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[21]
+	mi := &file_match_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1197,7 +1293,7 @@ func (x *LineupAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LineupAck.ProtoReflect.Descriptor instead.
 func (*LineupAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{21}
+	return file_match_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *LineupAck) GetSeats() []*LineupSeat {
@@ -1219,7 +1315,7 @@ type SitReq struct {
 
 func (x *SitReq) Reset() {
 	*x = SitReq{}
-	mi := &file_match_proto_msgTypes[22]
+	mi := &file_match_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1231,7 +1327,7 @@ func (x *SitReq) String() string {
 func (*SitReq) ProtoMessage() {}
 
 func (x *SitReq) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[22]
+	mi := &file_match_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1244,7 +1340,7 @@ func (x *SitReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SitReq.ProtoReflect.Descriptor instead.
 func (*SitReq) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{22}
+	return file_match_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *SitReq) GetPairing() int32 {
@@ -1281,7 +1377,7 @@ type SitAck struct {
 
 func (x *SitAck) Reset() {
 	*x = SitAck{}
-	mi := &file_match_proto_msgTypes[23]
+	mi := &file_match_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1293,7 +1389,7 @@ func (x *SitAck) String() string {
 func (*SitAck) ProtoMessage() {}
 
 func (x *SitAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[23]
+	mi := &file_match_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1306,7 +1402,7 @@ func (x *SitAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SitAck.ProtoReflect.Descriptor instead.
 func (*SitAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{23}
+	return file_match_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *SitAck) GetPairing() int32 {
@@ -1352,7 +1448,7 @@ type FDResultReq struct {
 
 func (x *FDResultReq) Reset() {
 	*x = FDResultReq{}
-	mi := &file_match_proto_msgTypes[24]
+	mi := &file_match_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1364,7 +1460,7 @@ func (x *FDResultReq) String() string {
 func (*FDResultReq) ProtoMessage() {}
 
 func (x *FDResultReq) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[24]
+	mi := &file_match_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1377,7 +1473,7 @@ func (x *FDResultReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FDResultReq.ProtoReflect.Descriptor instead.
 func (*FDResultReq) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{24}
+	return file_match_proto_rawDescGZIP(), []int{26}
 }
 
 type CancelRoomAck struct {
@@ -1389,7 +1485,7 @@ type CancelRoomAck struct {
 
 func (x *CancelRoomAck) Reset() {
 	*x = CancelRoomAck{}
-	mi := &file_match_proto_msgTypes[25]
+	mi := &file_match_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1401,7 +1497,7 @@ func (x *CancelRoomAck) String() string {
 func (*CancelRoomAck) ProtoMessage() {}
 
 func (x *CancelRoomAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[25]
+	mi := &file_match_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1414,7 +1510,7 @@ func (x *CancelRoomAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelRoomAck.ProtoReflect.Descriptor instead.
 func (*CancelRoomAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{25}
+	return file_match_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *CancelRoomAck) GetTableid() int32 {
@@ -1437,7 +1533,7 @@ type TourneyRound struct {
 
 func (x *TourneyRound) Reset() {
 	*x = TourneyRound{}
-	mi := &file_match_proto_msgTypes[26]
+	mi := &file_match_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1449,7 +1545,7 @@ func (x *TourneyRound) String() string {
 func (*TourneyRound) ProtoMessage() {}
 
 func (x *TourneyRound) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[26]
+	mi := &file_match_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1462,7 +1558,7 @@ func (x *TourneyRound) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TourneyRound.ProtoReflect.Descriptor instead.
 func (*TourneyRound) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{26}
+	return file_match_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *TourneyRound) GetFormat() string {
@@ -1517,7 +1613,7 @@ type StageInfo struct {
 
 func (x *StageInfo) Reset() {
 	*x = StageInfo{}
-	mi := &file_match_proto_msgTypes[27]
+	mi := &file_match_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1529,7 +1625,7 @@ func (x *StageInfo) String() string {
 func (*StageInfo) ProtoMessage() {}
 
 func (x *StageInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[27]
+	mi := &file_match_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1542,7 +1638,7 @@ func (x *StageInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StageInfo.ProtoReflect.Descriptor instead.
 func (*StageInfo) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{27}
+	return file_match_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *StageInfo) GetRank() int32 {
@@ -1635,7 +1731,7 @@ type StartClientAck struct {
 
 func (x *StartClientAck) Reset() {
 	*x = StartClientAck{}
-	mi := &file_match_proto_msgTypes[28]
+	mi := &file_match_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1647,7 +1743,7 @@ func (x *StartClientAck) String() string {
 func (*StartClientAck) ProtoMessage() {}
 
 func (x *StartClientAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[28]
+	mi := &file_match_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1660,7 +1756,7 @@ func (x *StartClientAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartClientAck.ProtoReflect.Descriptor instead.
 func (*StartClientAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{28}
+	return file_match_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *StartClientAck) GetMatchType() string {
@@ -1756,7 +1852,7 @@ type SignupAck struct {
 
 func (x *SignupAck) Reset() {
 	*x = SignupAck{}
-	mi := &file_match_proto_msgTypes[29]
+	mi := &file_match_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1768,7 +1864,7 @@ func (x *SignupAck) String() string {
 func (*SignupAck) ProtoMessage() {}
 
 func (x *SignupAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[29]
+	mi := &file_match_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1781,7 +1877,7 @@ func (x *SignupAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignupAck.ProtoReflect.Descriptor instead.
 func (*SignupAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{29}
+	return file_match_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *SignupAck) GetSignedPlayers() int32 {
@@ -1800,7 +1896,7 @@ type SignupRemindAck struct {
 
 func (x *SignupRemindAck) Reset() {
 	*x = SignupRemindAck{}
-	mi := &file_match_proto_msgTypes[30]
+	mi := &file_match_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1812,7 +1908,7 @@ func (x *SignupRemindAck) String() string {
 func (*SignupRemindAck) ProtoMessage() {}
 
 func (x *SignupRemindAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[30]
+	mi := &file_match_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1825,7 +1921,7 @@ func (x *SignupRemindAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignupRemindAck.ProtoReflect.Descriptor instead.
 func (*SignupRemindAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{30}
+	return file_match_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *SignupRemindAck) GetRemainSec() int32 {
@@ -1844,7 +1940,7 @@ type SignoutAck struct {
 
 func (x *SignoutAck) Reset() {
 	*x = SignoutAck{}
-	mi := &file_match_proto_msgTypes[31]
+	mi := &file_match_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1856,7 +1952,7 @@ func (x *SignoutAck) String() string {
 func (*SignoutAck) ProtoMessage() {}
 
 func (x *SignoutAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[31]
+	mi := &file_match_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1869,7 +1965,7 @@ func (x *SignoutAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignoutAck.ProtoReflect.Descriptor instead.
 func (*SignoutAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{31}
+	return file_match_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *SignoutAck) GetReason() int32 {
@@ -1887,7 +1983,7 @@ type ContinueAck struct {
 
 func (x *ContinueAck) Reset() {
 	*x = ContinueAck{}
-	mi := &file_match_proto_msgTypes[32]
+	mi := &file_match_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1899,7 +1995,7 @@ func (x *ContinueAck) String() string {
 func (*ContinueAck) ProtoMessage() {}
 
 func (x *ContinueAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[32]
+	mi := &file_match_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1912,7 +2008,7 @@ func (x *ContinueAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContinueAck.ProtoReflect.Descriptor instead.
 func (*ContinueAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{32}
+	return file_match_proto_rawDescGZIP(), []int{34}
 }
 
 type RestAck struct {
@@ -1923,7 +2019,7 @@ type RestAck struct {
 
 func (x *RestAck) Reset() {
 	*x = RestAck{}
-	mi := &file_match_proto_msgTypes[33]
+	mi := &file_match_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1935,7 +2031,7 @@ func (x *RestAck) String() string {
 func (*RestAck) ProtoMessage() {}
 
 func (x *RestAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[33]
+	mi := &file_match_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1948,7 +2044,7 @@ func (x *RestAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestAck.ProtoReflect.Descriptor instead.
 func (*RestAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{33}
+	return file_match_proto_rawDescGZIP(), []int{35}
 }
 
 type ExitMatchAck struct {
@@ -1959,7 +2055,7 @@ type ExitMatchAck struct {
 
 func (x *ExitMatchAck) Reset() {
 	*x = ExitMatchAck{}
-	mi := &file_match_proto_msgTypes[34]
+	mi := &file_match_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1971,7 +2067,7 @@ func (x *ExitMatchAck) String() string {
 func (*ExitMatchAck) ProtoMessage() {}
 
 func (x *ExitMatchAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[34]
+	mi := &file_match_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1984,7 +2080,7 @@ func (x *ExitMatchAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExitMatchAck.ProtoReflect.Descriptor instead.
 func (*ExitMatchAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{34}
+	return file_match_proto_rawDescGZIP(), []int{36}
 }
 
 type MatchBanruptAck struct {
@@ -1995,7 +2091,7 @@ type MatchBanruptAck struct {
 
 func (x *MatchBanruptAck) Reset() {
 	*x = MatchBanruptAck{}
-	mi := &file_match_proto_msgTypes[35]
+	mi := &file_match_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2007,7 +2103,7 @@ func (x *MatchBanruptAck) String() string {
 func (*MatchBanruptAck) ProtoMessage() {}
 
 func (x *MatchBanruptAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[35]
+	mi := &file_match_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2020,7 +2116,7 @@ func (x *MatchBanruptAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MatchBanruptAck.ProtoReflect.Descriptor instead.
 func (*MatchBanruptAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{35}
+	return file_match_proto_rawDescGZIP(), []int{37}
 }
 
 // 比赛结果上报
@@ -2039,7 +2135,7 @@ type FDResultAck struct {
 
 func (x *FDResultAck) Reset() {
 	*x = FDResultAck{}
-	mi := &file_match_proto_msgTypes[36]
+	mi := &file_match_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2051,7 +2147,7 @@ func (x *FDResultAck) String() string {
 func (*FDResultAck) ProtoMessage() {}
 
 func (x *FDResultAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[36]
+	mi := &file_match_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2064,7 +2160,7 @@ func (x *FDResultAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FDResultAck.ProtoReflect.Descriptor instead.
 func (*FDResultAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{36}
+	return file_match_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *FDResultAck) GetTableid() int32 {
@@ -2129,7 +2225,7 @@ type FDRoundResultAck struct {
 
 func (x *FDRoundResultAck) Reset() {
 	*x = FDRoundResultAck{}
-	mi := &file_match_proto_msgTypes[37]
+	mi := &file_match_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2141,7 +2237,7 @@ func (x *FDRoundResultAck) String() string {
 func (*FDRoundResultAck) ProtoMessage() {}
 
 func (x *FDRoundResultAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[37]
+	mi := &file_match_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2154,7 +2250,7 @@ func (x *FDRoundResultAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FDRoundResultAck.ProtoReflect.Descriptor instead.
 func (*FDRoundResultAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{37}
+	return file_match_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *FDRoundResultAck) GetCurGameCount() int32 {
@@ -2194,7 +2290,7 @@ type StageResultAck struct {
 
 func (x *StageResultAck) Reset() {
 	*x = StageResultAck{}
-	mi := &file_match_proto_msgTypes[38]
+	mi := &file_match_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2206,7 +2302,7 @@ func (x *StageResultAck) String() string {
 func (*StageResultAck) ProtoMessage() {}
 
 func (x *StageResultAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[38]
+	mi := &file_match_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2219,7 +2315,7 @@ func (x *StageResultAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StageResultAck.ProtoReflect.Descriptor instead.
 func (*StageResultAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{38}
+	return file_match_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *StageResultAck) GetStageInfo() *StageInfo {
@@ -2241,7 +2337,7 @@ type StageOverAck struct {
 
 func (x *StageOverAck) Reset() {
 	*x = StageOverAck{}
-	mi := &file_match_proto_msgTypes[39]
+	mi := &file_match_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2253,7 +2349,7 @@ func (x *StageOverAck) String() string {
 func (*StageOverAck) ProtoMessage() {}
 
 func (x *StageOverAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[39]
+	mi := &file_match_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2266,7 +2362,7 @@ func (x *StageOverAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StageOverAck.ProtoReflect.Descriptor instead.
 func (*StageOverAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{39}
+	return file_match_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *StageOverAck) GetRank() int32 {
@@ -2310,7 +2406,7 @@ type KnockoutCutoffAck struct {
 
 func (x *KnockoutCutoffAck) Reset() {
 	*x = KnockoutCutoffAck{}
-	mi := &file_match_proto_msgTypes[40]
+	mi := &file_match_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2322,7 +2418,7 @@ func (x *KnockoutCutoffAck) String() string {
 func (*KnockoutCutoffAck) ProtoMessage() {}
 
 func (x *KnockoutCutoffAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[40]
+	mi := &file_match_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2335,7 +2431,7 @@ func (x *KnockoutCutoffAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KnockoutCutoffAck.ProtoReflect.Descriptor instead.
 func (*KnockoutCutoffAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{40}
+	return file_match_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *KnockoutCutoffAck) GetCutoffCount() int32 {
@@ -2374,7 +2470,7 @@ type RankListReq struct {
 
 func (x *RankListReq) Reset() {
 	*x = RankListReq{}
-	mi := &file_match_proto_msgTypes[41]
+	mi := &file_match_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2386,7 +2482,7 @@ func (x *RankListReq) String() string {
 func (*RankListReq) ProtoMessage() {}
 
 func (x *RankListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[41]
+	mi := &file_match_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2399,7 +2495,7 @@ func (x *RankListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RankListReq.ProtoReflect.Descriptor instead.
 func (*RankListReq) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{41}
+	return file_match_proto_rawDescGZIP(), []int{43}
 }
 
 type RankListItem struct {
@@ -2415,7 +2511,7 @@ type RankListItem struct {
 
 func (x *RankListItem) Reset() {
 	*x = RankListItem{}
-	mi := &file_match_proto_msgTypes[42]
+	mi := &file_match_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2427,7 +2523,7 @@ func (x *RankListItem) String() string {
 func (*RankListItem) ProtoMessage() {}
 
 func (x *RankListItem) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[42]
+	mi := &file_match_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2440,7 +2536,7 @@ func (x *RankListItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RankListItem.ProtoReflect.Descriptor instead.
 func (*RankListItem) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{42}
+	return file_match_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *RankListItem) GetRank() int32 {
@@ -2488,7 +2584,7 @@ type RankListAck struct {
 
 func (x *RankListAck) Reset() {
 	*x = RankListAck{}
-	mi := &file_match_proto_msgTypes[43]
+	mi := &file_match_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2500,7 +2596,7 @@ func (x *RankListAck) String() string {
 func (*RankListAck) ProtoMessage() {}
 
 func (x *RankListAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[43]
+	mi := &file_match_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2513,7 +2609,7 @@ func (x *RankListAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RankListAck.ProtoReflect.Descriptor instead.
 func (*RankListAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{43}
+	return file_match_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *RankListAck) GetPlayers() []*RankListItem {
@@ -2540,7 +2636,7 @@ type BonusLevel struct {
 
 func (x *BonusLevel) Reset() {
 	*x = BonusLevel{}
-	mi := &file_match_proto_msgTypes[44]
+	mi := &file_match_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2552,7 +2648,7 @@ func (x *BonusLevel) String() string {
 func (*BonusLevel) ProtoMessage() {}
 
 func (x *BonusLevel) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[44]
+	mi := &file_match_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2565,7 +2661,7 @@ func (x *BonusLevel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BonusLevel.ProtoReflect.Descriptor instead.
 func (*BonusLevel) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{44}
+	return file_match_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *BonusLevel) GetCond() int32 {
@@ -2598,7 +2694,7 @@ type BonusRewardAck struct {
 
 func (x *BonusRewardAck) Reset() {
 	*x = BonusRewardAck{}
-	mi := &file_match_proto_msgTypes[45]
+	mi := &file_match_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2610,7 +2706,7 @@ func (x *BonusRewardAck) String() string {
 func (*BonusRewardAck) ProtoMessage() {}
 
 func (x *BonusRewardAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[45]
+	mi := &file_match_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2623,7 +2719,7 @@ func (x *BonusRewardAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BonusRewardAck.ProtoReflect.Descriptor instead.
 func (*BonusRewardAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{45}
+	return file_match_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *BonusRewardAck) GetBonusType() string {
@@ -2692,7 +2788,7 @@ type MatchPauseAck struct {
 
 func (x *MatchPauseAck) Reset() {
 	*x = MatchPauseAck{}
-	mi := &file_match_proto_msgTypes[46]
+	mi := &file_match_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2704,7 +2800,7 @@ func (x *MatchPauseAck) String() string {
 func (*MatchPauseAck) ProtoMessage() {}
 
 func (x *MatchPauseAck) ProtoReflect() protoreflect.Message {
-	mi := &file_match_proto_msgTypes[46]
+	mi := &file_match_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2717,7 +2813,7 @@ func (x *MatchPauseAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MatchPauseAck.ProtoReflect.Descriptor instead.
 func (*MatchPauseAck) Descriptor() ([]byte, []int) {
-	return file_match_proto_rawDescGZIP(), []int{46}
+	return file_match_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *MatchPauseAck) GetPaused() bool {
@@ -2777,16 +2873,21 @@ const file_match_proto_rawDesc = "" +
 	"\rPairCancelReq\"\\\n" +
 	"\rPairCancelAck\x12$\n" +
 	"\x04team\x18\x01 \x01(\v2\x10.cproto.PairTeamR\x04team\x12%\n" +
+	"\x0esigned_players\x18\x02 \x01(\x05R\rsignedPlayers\"\x0f\n" +
+	"\rPairSignupReq\"\\\n" +
+	"\rPairSignupAck\x12$\n" +
+	"\x04team\x18\x01 \x01(\v2\x10.cproto.PairTeamR\x04team\x12%\n" +
 	"\x0esigned_players\x18\x02 \x01(\x05R\rsignedPlayers\"i\n" +
 	"\bPairTeam\x12\x17\n" +
 	"\ateam_id\x18\x01 \x01(\tR\x06teamId\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12,\n" +
-	"\amembers\x18\x03 \x03(\v2\x12.cproto.PairMemberR\amembers\"R\n" +
+	"\amembers\x18\x03 \x03(\v2\x12.cproto.PairMemberR\amembers\"l\n" +
 	"\n" +
 	"PairMember\x12\x10\n" +
 	"\x03uid\x18\x01 \x01(\tR\x03uid\x12\x1a\n" +
 	"\bnickname\x18\x02 \x01(\tR\bnickname\x12\x16\n" +
-	"\x06avatar\x18\x03 \x01(\tR\x06avatar\"'\n" +
+	"\x06avatar\x18\x03 \x01(\tR\x06avatar\x12\x18\n" +
+	"\acaptain\x18\x04 \x01(\bR\acaptain\"'\n" +
 	"\vContinueReq\x12\x18\n" +
 	"\aconfirm\x18\x01 \x01(\bR\aconfirm\"\x0e\n" +
 	"\fExitMatchReq\"\x9e\x01\n" +
@@ -2975,7 +3076,7 @@ func file_match_proto_rawDescGZIP() []byte {
 }
 
 var file_match_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_match_proto_msgTypes = make([]protoimpl.MessageInfo, 57)
+var file_match_proto_msgTypes = make([]protoimpl.MessageInfo, 59)
 var file_match_proto_goTypes = []any{
 	(ClientRole)(0),           // 0: cproto.ClientRole
 	(*MatchReq)(nil),          // 1: cproto.MatchReq
@@ -2992,81 +3093,84 @@ var file_match_proto_goTypes = []any{
 	(*PairConfirmAck)(nil),    // 12: cproto.PairConfirmAck
 	(*PairCancelReq)(nil),     // 13: cproto.PairCancelReq
 	(*PairCancelAck)(nil),     // 14: cproto.PairCancelAck
-	(*PairTeam)(nil),          // 15: cproto.PairTeam
-	(*PairMember)(nil),        // 16: cproto.PairMember
-	(*ContinueReq)(nil),       // 17: cproto.ContinueReq
-	(*ExitMatchReq)(nil),      // 18: cproto.ExitMatchReq
-	(*ObserveMatchReq)(nil),   // 19: cproto.ObserveMatchReq
-	(*LineupReq)(nil),         // 20: cproto.LineupReq
-	(*LineupSeat)(nil),        // 21: cproto.LineupSeat
-	(*LineupAck)(nil),         // 22: cproto.LineupAck
-	(*SitReq)(nil),            // 23: cproto.SitReq
-	(*SitAck)(nil),            // 24: cproto.SitAck
-	(*FDResultReq)(nil),       // 25: cproto.FDResultReq
-	(*CancelRoomAck)(nil),     // 26: cproto.CancelRoomAck
-	(*TourneyRound)(nil),      // 27: cproto.TourneyRound
-	(*StageInfo)(nil),         // 28: cproto.StageInfo
-	(*StartClientAck)(nil),    // 29: cproto.StartClientAck
-	(*SignupAck)(nil),         // 30: cproto.SignupAck
-	(*SignupRemindAck)(nil),   // 31: cproto.SignupRemindAck
-	(*SignoutAck)(nil),        // 32: cproto.SignoutAck
-	(*ContinueAck)(nil),       // 33: cproto.ContinueAck
-	(*RestAck)(nil),           // 34: cproto.RestAck
-	(*ExitMatchAck)(nil),      // 35: cproto.ExitMatchAck
-	(*MatchBanruptAck)(nil),   // 36: cproto.MatchBanruptAck
-	(*FDResultAck)(nil),       // 37: cproto.FDResultAck
-	(*FDRoundResultAck)(nil),  // 38: cproto.FDRoundResultAck
-	(*StageResultAck)(nil),    // 39: cproto.StageResultAck
-	(*StageOverAck)(nil),      // 40: cproto.StageOverAck
-	(*KnockoutCutoffAck)(nil), // 41: cproto.KnockoutCutoffAck
-	(*RankListReq)(nil),       // 42: cproto.RankListReq
-	(*RankListItem)(nil),      // 43: cproto.RankListItem
-	(*RankListAck)(nil),       // 44: cproto.RankListAck
-	(*BonusLevel)(nil),        // 45: cproto.BonusLevel
-	(*BonusRewardAck)(nil),    // 46: cproto.BonusRewardAck
-	(*MatchPauseAck)(nil),     // 47: cproto.MatchPauseAck
-	nil,                       // 48: cproto.CreateRoomReq.PropertiesEntry
-	nil,                       // 49: cproto.CreateRoomReq.MatchConfigEntry
-	nil,                       // 50: cproto.FDResultAck.ScoresEntry
-	nil,                       // 51: cproto.FDResultAck.PlayerDataEntry
-	nil,                       // 52: cproto.FDRoundResultAck.ScoresEntry
-	nil,                       // 53: cproto.FDRoundResultAck.PlayerDataEntry
-	nil,                       // 54: cproto.StageOverAck.BonusEntry
-	nil,                       // 55: cproto.BonusLevel.BonusEntry
-	nil,                       // 56: cproto.BonusRewardAck.BonusEntry
-	nil,                       // 57: cproto.BonusRewardAck.NextBonusEntry
-	(*anypb.Any)(nil),         // 58: google.protobuf.Any
+	(*PairSignupReq)(nil),     // 15: cproto.PairSignupReq
+	(*PairSignupAck)(nil),     // 16: cproto.PairSignupAck
+	(*PairTeam)(nil),          // 17: cproto.PairTeam
+	(*PairMember)(nil),        // 18: cproto.PairMember
+	(*ContinueReq)(nil),       // 19: cproto.ContinueReq
+	(*ExitMatchReq)(nil),      // 20: cproto.ExitMatchReq
+	(*ObserveMatchReq)(nil),   // 21: cproto.ObserveMatchReq
+	(*LineupReq)(nil),         // 22: cproto.LineupReq
+	(*LineupSeat)(nil),        // 23: cproto.LineupSeat
+	(*LineupAck)(nil),         // 24: cproto.LineupAck
+	(*SitReq)(nil),            // 25: cproto.SitReq
+	(*SitAck)(nil),            // 26: cproto.SitAck
+	(*FDResultReq)(nil),       // 27: cproto.FDResultReq
+	(*CancelRoomAck)(nil),     // 28: cproto.CancelRoomAck
+	(*TourneyRound)(nil),      // 29: cproto.TourneyRound
+	(*StageInfo)(nil),         // 30: cproto.StageInfo
+	(*StartClientAck)(nil),    // 31: cproto.StartClientAck
+	(*SignupAck)(nil),         // 32: cproto.SignupAck
+	(*SignupRemindAck)(nil),   // 33: cproto.SignupRemindAck
+	(*SignoutAck)(nil),        // 34: cproto.SignoutAck
+	(*ContinueAck)(nil),       // 35: cproto.ContinueAck
+	(*RestAck)(nil),           // 36: cproto.RestAck
+	(*ExitMatchAck)(nil),      // 37: cproto.ExitMatchAck
+	(*MatchBanruptAck)(nil),   // 38: cproto.MatchBanruptAck
+	(*FDResultAck)(nil),       // 39: cproto.FDResultAck
+	(*FDRoundResultAck)(nil),  // 40: cproto.FDRoundResultAck
+	(*StageResultAck)(nil),    // 41: cproto.StageResultAck
+	(*StageOverAck)(nil),      // 42: cproto.StageOverAck
+	(*KnockoutCutoffAck)(nil), // 43: cproto.KnockoutCutoffAck
+	(*RankListReq)(nil),       // 44: cproto.RankListReq
+	(*RankListItem)(nil),      // 45: cproto.RankListItem
+	(*RankListAck)(nil),       // 46: cproto.RankListAck
+	(*BonusLevel)(nil),        // 47: cproto.BonusLevel
+	(*BonusRewardAck)(nil),    // 48: cproto.BonusRewardAck
+	(*MatchPauseAck)(nil),     // 49: cproto.MatchPauseAck
+	nil,                       // 50: cproto.CreateRoomReq.PropertiesEntry
+	nil,                       // 51: cproto.CreateRoomReq.MatchConfigEntry
+	nil,                       // 52: cproto.FDResultAck.ScoresEntry
+	nil,                       // 53: cproto.FDResultAck.PlayerDataEntry
+	nil,                       // 54: cproto.FDRoundResultAck.ScoresEntry
+	nil,                       // 55: cproto.FDRoundResultAck.PlayerDataEntry
+	nil,                       // 56: cproto.StageOverAck.BonusEntry
+	nil,                       // 57: cproto.BonusLevel.BonusEntry
+	nil,                       // 58: cproto.BonusRewardAck.BonusEntry
+	nil,                       // 59: cproto.BonusRewardAck.NextBonusEntry
+	(*anypb.Any)(nil),         // 60: google.protobuf.Any
 }
 var file_match_proto_depIdxs = []int32{
-	58, // 0: cproto.MatchReq.req:type_name -> google.protobuf.Any
-	58, // 1: cproto.MatchAck.ack:type_name -> google.protobuf.Any
-	48, // 2: cproto.CreateRoomReq.properties:type_name -> cproto.CreateRoomReq.PropertiesEntry
-	49, // 3: cproto.CreateRoomReq.match_config:type_name -> cproto.CreateRoomReq.MatchConfigEntry
-	15, // 4: cproto.PairInviteAck.team:type_name -> cproto.PairTeam
-	15, // 5: cproto.PairConfirmAck.team:type_name -> cproto.PairTeam
-	15, // 6: cproto.PairCancelAck.team:type_name -> cproto.PairTeam
-	16, // 7: cproto.PairTeam.members:type_name -> cproto.PairMember
-	21, // 8: cproto.LineupAck.seats:type_name -> cproto.LineupSeat
-	27, // 9: cproto.StageInfo.rounds:type_name -> cproto.TourneyRound
-	28, // 10: cproto.StartClientAck.stage_info:type_name -> cproto.StageInfo
-	0,  // 11: cproto.StartClientAck.role:type_name -> cproto.ClientRole
-	50, // 12: cproto.FDResultAck.scores:type_name -> cproto.FDResultAck.ScoresEntry
-	51, // 13: cproto.FDResultAck.player_data:type_name -> cproto.FDResultAck.PlayerDataEntry
-	52, // 14: cproto.FDRoundResultAck.scores:type_name -> cproto.FDRoundResultAck.ScoresEntry
-	53, // 15: cproto.FDRoundResultAck.player_data:type_name -> cproto.FDRoundResultAck.PlayerDataEntry
-	28, // 16: cproto.StageResultAck.stage_info:type_name -> cproto.StageInfo
-	54, // 17: cproto.StageOverAck.bonus:type_name -> cproto.StageOverAck.BonusEntry
-	43, // 18: cproto.RankListAck.players:type_name -> cproto.RankListItem
-	43, // 19: cproto.RankListAck.self:type_name -> cproto.RankListItem
-	55, // 20: cproto.BonusLevel.bonus:type_name -> cproto.BonusLevel.BonusEntry
-	56, // 21: cproto.BonusRewardAck.bonus:type_name -> cproto.BonusRewardAck.BonusEntry
-	57, // 22: cproto.BonusRewardAck.next_bonus:type_name -> cproto.BonusRewardAck.NextBonusEntry
-	45, // 23: cproto.BonusRewardAck.bonus_levels:type_name -> cproto.BonusLevel
-	24, // [24:24] is the sub-list for method output_type
-	24, // [24:24] is the sub-list for method input_type
-	24, // [24:24] is the sub-list for extension type_name
-	24, // [24:24] is the sub-list for extension extendee
-	0,  // [0:24] is the sub-list for field type_name
+	60, // 0: cproto.MatchReq.req:type_name -> google.protobuf.Any
+	60, // 1: cproto.MatchAck.ack:type_name -> google.protobuf.Any
+	50, // 2: cproto.CreateRoomReq.properties:type_name -> cproto.CreateRoomReq.PropertiesEntry
+	51, // 3: cproto.CreateRoomReq.match_config:type_name -> cproto.CreateRoomReq.MatchConfigEntry
+	17, // 4: cproto.PairInviteAck.team:type_name -> cproto.PairTeam
+	17, // 5: cproto.PairConfirmAck.team:type_name -> cproto.PairTeam
+	17, // 6: cproto.PairCancelAck.team:type_name -> cproto.PairTeam
+	17, // 7: cproto.PairSignupAck.team:type_name -> cproto.PairTeam
+	18, // 8: cproto.PairTeam.members:type_name -> cproto.PairMember
+	23, // 9: cproto.LineupAck.seats:type_name -> cproto.LineupSeat
+	29, // 10: cproto.StageInfo.rounds:type_name -> cproto.TourneyRound
+	30, // 11: cproto.StartClientAck.stage_info:type_name -> cproto.StageInfo
+	0,  // 12: cproto.StartClientAck.role:type_name -> cproto.ClientRole
+	52, // 13: cproto.FDResultAck.scores:type_name -> cproto.FDResultAck.ScoresEntry
+	53, // 14: cproto.FDResultAck.player_data:type_name -> cproto.FDResultAck.PlayerDataEntry
+	54, // 15: cproto.FDRoundResultAck.scores:type_name -> cproto.FDRoundResultAck.ScoresEntry
+	55, // 16: cproto.FDRoundResultAck.player_data:type_name -> cproto.FDRoundResultAck.PlayerDataEntry
+	30, // 17: cproto.StageResultAck.stage_info:type_name -> cproto.StageInfo
+	56, // 18: cproto.StageOverAck.bonus:type_name -> cproto.StageOverAck.BonusEntry
+	45, // 19: cproto.RankListAck.players:type_name -> cproto.RankListItem
+	45, // 20: cproto.RankListAck.self:type_name -> cproto.RankListItem
+	57, // 21: cproto.BonusLevel.bonus:type_name -> cproto.BonusLevel.BonusEntry
+	58, // 22: cproto.BonusRewardAck.bonus:type_name -> cproto.BonusRewardAck.BonusEntry
+	59, // 23: cproto.BonusRewardAck.next_bonus:type_name -> cproto.BonusRewardAck.NextBonusEntry
+	47, // 24: cproto.BonusRewardAck.bonus_levels:type_name -> cproto.BonusLevel
+	25, // [25:25] is the sub-list for method output_type
+	25, // [25:25] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_match_proto_init() }
@@ -3080,7 +3184,7 @@ func file_match_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_match_proto_rawDesc), len(file_match_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   57,
+			NumMessages:   59,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

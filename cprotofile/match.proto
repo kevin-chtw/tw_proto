@@ -74,6 +74,13 @@ message PairCancelAck {
   int32 signed_players = 2;
 }
 
+message PairSignupReq {}
+
+message PairSignupAck {
+  PairTeam team = 1;
+  int32 signed_players = 2;
+}
+
 message PairTeam {
   string team_id = 1;
   string status = 2; // pending / signed / cancelled
@@ -84,6 +91,7 @@ message PairMember {
   string uid = 1;
   string nickname = 2;
   string avatar = 3;
+  bool captain = 4;
 }
 
 message ContinueReq {

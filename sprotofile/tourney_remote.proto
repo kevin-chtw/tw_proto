@@ -123,7 +123,13 @@ message PairSignupReq {
     PairSignupPrepare prepare = 7;
     PairSignupCommit commit = 8;
     PairSignupAbort abort = 9;
+    PairSignupSign signup = 10;
   }
+}
+
+message PairSignupSign {
+  string invite_id = 1;
+  string uid = 2;
 }
 
 message PairSignupInvite {
@@ -139,6 +145,7 @@ message PairSignupConfirm {
 
 message PairSignupCancel {
   string uid = 1;
+  bool dissolve = 2; // 比赛取消时解散整队；玩家离队为 false
 }
 
 message PairSignupLock {
@@ -189,6 +196,7 @@ message PairSignupTeam {
   string status = 3; // pending / billing / signed / refunding / cancelling / cancelled
   repeated PairSignupMember members = 4;
   string attempt_id = 5;
+  string remain_uid = 6; // 已报名离队退款期间，留下的队长
 }
 
 message PairSignupMember {
