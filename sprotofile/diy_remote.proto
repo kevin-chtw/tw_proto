@@ -9,6 +9,8 @@ option go_package = "../sproto";
 message DiyCreateReq {
   int32 match_id = 1;
   string config_yaml = 2;
+  string creator_uid = 3;
+  string channel = 4;
 }
 
 message DiyCreateAck {

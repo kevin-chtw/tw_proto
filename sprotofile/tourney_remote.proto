@@ -124,7 +124,14 @@ message PairSignupReq {
     PairSignupCommit commit = 8;
     PairSignupAbort abort = 9;
     PairSignupSign signup = 10;
+    PairSignupJoin join = 11;
   }
+}
+
+message PairSignupJoin {
+  string invite_id = 1;
+  PairSignupMember captain = 2;
+  int32 max_players = 3;
 }
 
 message PairSignupSign {

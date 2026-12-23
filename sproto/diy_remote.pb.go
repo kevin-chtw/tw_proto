@@ -25,6 +25,8 @@ type DiyCreateReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	MatchId       int32                  `protobuf:"varint,1,opt,name=match_id,json=matchId,proto3" json:"match_id,omitempty"`
 	ConfigYaml    string                 `protobuf:"bytes,2,opt,name=config_yaml,json=configYaml,proto3" json:"config_yaml,omitempty"`
+	CreatorUid    string                 `protobuf:"bytes,3,opt,name=creator_uid,json=creatorUid,proto3" json:"creator_uid,omitempty"`
+	Channel       string                 `protobuf:"bytes,4,opt,name=channel,proto3" json:"channel,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -69,6 +71,20 @@ func (x *DiyCreateReq) GetMatchId() int32 {
 func (x *DiyCreateReq) GetConfigYaml() string {
 	if x != nil {
 		return x.ConfigYaml
+	}
+	return ""
+}
+
+func (x *DiyCreateReq) GetCreatorUid() string {
+	if x != nil {
+		return x.CreatorUid
+	}
+	return ""
+}
+
+func (x *DiyCreateReq) GetChannel() string {
+	if x != nil {
+		return x.Channel
 	}
 	return ""
 }
@@ -1143,11 +1159,14 @@ var File_diy_remote_proto protoreflect.FileDescriptor
 
 const file_diy_remote_proto_rawDesc = "" +
 	"\n" +
-	"\x10diy_remote.proto\x12\x06sproto\"J\n" +
+	"\x10diy_remote.proto\x12\x06sproto\"\x85\x01\n" +
 	"\fDiyCreateReq\x12\x19\n" +
 	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\x12\x1f\n" +
 	"\vconfig_yaml\x18\x02 \x01(\tR\n" +
-	"configYaml\"w\n" +
+	"configYaml\x12\x1f\n" +
+	"\vcreator_uid\x18\x03 \x01(\tR\n" +
+	"creatorUid\x12\x18\n" +
+	"\achannel\x18\x04 \x01(\tR\achannel\"w\n" +
 	"\fDiyCreateAck\x12\x1d\n" +
 	"\n" +
 	"tourney_id\x18\x01 \x01(\x03R\ttourneyId\x12\x19\n" +

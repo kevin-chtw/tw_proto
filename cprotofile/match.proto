@@ -50,6 +50,13 @@ message SignupReq {//报名
 message SignoutReq {//取消报名
 }
 
+message PairJoinReq {}
+
+message PairJoinAck {
+  PairTeam team = 1;
+  int32 signed_players = 2;
+}
+
 message PairInviteReq {}
 
 message PairInviteAck {
