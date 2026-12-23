@@ -7,12 +7,13 @@
 package sproto
 
 import (
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	anypb "google.golang.org/protobuf/types/known/anypb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
+
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	anypb "google.golang.org/protobuf/types/known/anypb"
 )
 
 const (
@@ -2169,6 +2170,94 @@ func (x *PairSignupTeam) GetRemainUid() string {
 	return ""
 }
 
+type MatchWatchersReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MatchId       int32                  `protobuf:"varint,1,opt,name=match_id,json=matchId,proto3" json:"match_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MatchWatchersReq) Reset() {
+	*x = MatchWatchersReq{}
+	mi := &file_tourney_remote_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MatchWatchersReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MatchWatchersReq) ProtoMessage() {}
+
+func (x *MatchWatchersReq) ProtoReflect() protoreflect.Message {
+	mi := &file_tourney_remote_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MatchWatchersReq.ProtoReflect.Descriptor instead.
+func (*MatchWatchersReq) Descriptor() ([]byte, []int) {
+	return file_tourney_remote_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *MatchWatchersReq) GetMatchId() int32 {
+	if x != nil {
+		return x.MatchId
+	}
+	return 0
+}
+
+type MatchWatchersAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Uids          []string               `protobuf:"bytes,1,rep,name=uids,proto3" json:"uids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MatchWatchersAck) Reset() {
+	*x = MatchWatchersAck{}
+	mi := &file_tourney_remote_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MatchWatchersAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MatchWatchersAck) ProtoMessage() {}
+
+func (x *MatchWatchersAck) ProtoReflect() protoreflect.Message {
+	mi := &file_tourney_remote_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MatchWatchersAck.ProtoReflect.Descriptor instead.
+func (*MatchWatchersAck) Descriptor() ([]byte, []int) {
+	return file_tourney_remote_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *MatchWatchersAck) GetUids() []string {
+	if x != nil {
+		return x.Uids
+	}
+	return nil
+}
+
 type PairSignupMember struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Signup        *SignupRegisterReq     `protobuf:"bytes,1,opt,name=signup,proto3" json:"signup,omitempty"`
@@ -2181,7 +2270,7 @@ type PairSignupMember struct {
 
 func (x *PairSignupMember) Reset() {
 	*x = PairSignupMember{}
-	mi := &file_tourney_remote_proto_msgTypes[37]
+	mi := &file_tourney_remote_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2193,7 +2282,7 @@ func (x *PairSignupMember) String() string {
 func (*PairSignupMember) ProtoMessage() {}
 
 func (x *PairSignupMember) ProtoReflect() protoreflect.Message {
-	mi := &file_tourney_remote_proto_msgTypes[37]
+	mi := &file_tourney_remote_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2206,7 +2295,7 @@ func (x *PairSignupMember) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairSignupMember.ProtoReflect.Descriptor instead.
 func (*PairSignupMember) Descriptor() ([]byte, []int) {
-	return file_tourney_remote_proto_rawDescGZIP(), []int{37}
+	return file_tourney_remote_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *PairSignupMember) GetSignup() *SignupRegisterReq {
@@ -2393,7 +2482,11 @@ const file_tourney_remote_proto_rawDesc = "" +
 	"\n" +
 	"attempt_id\x18\x05 \x01(\tR\tattemptId\x12\x1d\n" +
 	"\n" +
-	"remain_uid\x18\x06 \x01(\tR\tremainUid\"\x93\x01\n" +
+	"remain_uid\x18\x06 \x01(\tR\tremainUid\"-\n" +
+	"\x10MatchWatchersReq\x12\x19\n" +
+	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\"&\n" +
+	"\x10MatchWatchersAck\x12\x12\n" +
+	"\x04uids\x18\x01 \x03(\tR\x04uids\"\x93\x01\n" +
 	"\x10PairSignupMember\x121\n" +
 	"\x06signup\x18\x01 \x01(\v2\x19.sproto.SignupRegisterReqR\x06signup\x12\x1a\n" +
 	"\bnickname\x18\x02 \x01(\tR\bnickname\x12\x16\n" +
@@ -2412,7 +2505,7 @@ func file_tourney_remote_proto_rawDescGZIP() []byte {
 	return file_tourney_remote_proto_rawDescData
 }
 
-var file_tourney_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
+var file_tourney_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 41)
 var file_tourney_remote_proto_goTypes = []any{
 	(*TourneyReq)(nil),            // 0: sproto.TourneyReq
 	(*TourneyAck)(nil),            // 1: sproto.TourneyAck
@@ -2451,15 +2544,17 @@ var file_tourney_remote_proto_goTypes = []any{
 	(*PairSignupLoadAck)(nil),     // 34: sproto.PairSignupLoadAck
 	(*PairSignupState)(nil),       // 35: sproto.PairSignupState
 	(*PairSignupTeam)(nil),        // 36: sproto.PairSignupTeam
-	(*PairSignupMember)(nil),      // 37: sproto.PairSignupMember
-	nil,                           // 38: sproto.SignupRegisterReq.FeeEntry
-	(*anypb.Any)(nil),             // 39: google.protobuf.Any
+	(*MatchWatchersReq)(nil),      // 37: sproto.MatchWatchersReq
+	(*MatchWatchersAck)(nil),      // 38: sproto.MatchWatchersAck
+	(*PairSignupMember)(nil),      // 39: sproto.PairSignupMember
+	nil,                           // 40: sproto.SignupRegisterReq.FeeEntry
+	(*anypb.Any)(nil),             // 41: google.protobuf.Any
 }
 var file_tourney_remote_proto_depIdxs = []int32{
-	39, // 0: sproto.TourneyReq.req:type_name -> google.protobuf.Any
-	39, // 1: sproto.TourneyAck.ack:type_name -> google.protobuf.Any
+	41, // 0: sproto.TourneyReq.req:type_name -> google.protobuf.Any
+	41, // 1: sproto.TourneyAck.ack:type_name -> google.protobuf.Any
 	3,  // 2: sproto.TourneyUpdateReq.infos:type_name -> sproto.TourneyInfo
-	38, // 3: sproto.SignupRegisterReq.fee:type_name -> sproto.SignupRegisterReq.FeeEntry
+	40, // 3: sproto.SignupRegisterReq.fee:type_name -> sproto.SignupRegisterReq.FeeEntry
 	9,  // 4: sproto.SignupListAck.entries:type_name -> sproto.SignupRegisterReq
 	25, // 5: sproto.PairSignupReq.invite:type_name -> sproto.PairSignupInvite
 	26, // 6: sproto.PairSignupReq.confirm:type_name -> sproto.PairSignupConfirm
@@ -2470,15 +2565,15 @@ var file_tourney_remote_proto_depIdxs = []int32{
 	31, // 11: sproto.PairSignupReq.abort:type_name -> sproto.PairSignupAbort
 	24, // 12: sproto.PairSignupReq.signup:type_name -> sproto.PairSignupSign
 	23, // 13: sproto.PairSignupReq.join:type_name -> sproto.PairSignupJoin
-	37, // 14: sproto.PairSignupJoin.captain:type_name -> sproto.PairSignupMember
-	37, // 15: sproto.PairSignupInvite.captain:type_name -> sproto.PairSignupMember
-	37, // 16: sproto.PairSignupConfirm.partner:type_name -> sproto.PairSignupMember
-	37, // 17: sproto.PairSignupPrepare.members:type_name -> sproto.PairSignupMember
+	39, // 14: sproto.PairSignupJoin.captain:type_name -> sproto.PairSignupMember
+	39, // 15: sproto.PairSignupInvite.captain:type_name -> sproto.PairSignupMember
+	39, // 16: sproto.PairSignupConfirm.partner:type_name -> sproto.PairSignupMember
+	39, // 17: sproto.PairSignupPrepare.members:type_name -> sproto.PairSignupMember
 	35, // 18: sproto.PairSignupAck.state:type_name -> sproto.PairSignupState
 	36, // 19: sproto.PairSignupAck.team:type_name -> sproto.PairSignupTeam
 	35, // 20: sproto.PairSignupLoadAck.state:type_name -> sproto.PairSignupState
 	36, // 21: sproto.PairSignupState.teams:type_name -> sproto.PairSignupTeam
-	37, // 22: sproto.PairSignupTeam.members:type_name -> sproto.PairSignupMember
+	39, // 22: sproto.PairSignupTeam.members:type_name -> sproto.PairSignupMember
 	9,  // 23: sproto.PairSignupMember.signup:type_name -> sproto.SignupRegisterReq
 	24, // [24:24] is the sub-list for method output_type
 	24, // [24:24] is the sub-list for method input_type
@@ -2509,7 +2604,7 @@ func file_tourney_remote_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tourney_remote_proto_rawDesc), len(file_tourney_remote_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   39,
+			NumMessages:   41,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

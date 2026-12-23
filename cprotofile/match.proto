@@ -302,3 +302,8 @@ message BonusRewardAck {
 message MatchPauseAck {
   bool paused = 1;
 }
+
+// 自建赛状态变化。
+message MatchStatusAck {
+  string status = 1; // running / failed / finished / cancelled
+}

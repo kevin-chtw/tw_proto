@@ -206,6 +206,14 @@ message PairSignupTeam {
   string remain_uid = 6; // 已报名离队退款期间，留下的队长
 }
 
+message MatchWatchersReq {
+  int32 match_id = 1;
+}
+
+message MatchWatchersAck {
+  repeated string uids = 1;
+}
+
 message PairSignupMember {
   SignupRegisterReq signup = 1;
   string nickname = 2;

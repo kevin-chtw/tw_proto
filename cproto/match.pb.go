@@ -7,12 +7,13 @@
 package cproto
 
 import (
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	anypb "google.golang.org/protobuf/types/known/anypb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
+
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	anypb "google.golang.org/protobuf/types/known/anypb"
 )
 
 const (
@@ -2911,6 +2912,51 @@ func (x *MatchPauseAck) GetPaused() bool {
 	return false
 }
 
+// 自建赛状态变化。
+type MatchStatusAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"` // running / failed / finished / cancelled
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MatchStatusAck) Reset() {
+	*x = MatchStatusAck{}
+	mi := &file_match_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MatchStatusAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MatchStatusAck) ProtoMessage() {}
+
+func (x *MatchStatusAck) ProtoReflect() protoreflect.Message {
+	mi := &file_match_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MatchStatusAck.ProtoReflect.Descriptor instead.
+func (*MatchStatusAck) Descriptor() ([]byte, []int) {
+	return file_match_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *MatchStatusAck) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
 var File_match_proto protoreflect.FileDescriptor
 
 const file_match_proto_rawDesc = "" +
@@ -3148,7 +3194,9 @@ const file_match_proto_rawDesc = "" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01\"'\n" +
 	"\rMatchPauseAck\x12\x16\n" +
-	"\x06paused\x18\x01 \x01(\bR\x06paused*&\n" +
+	"\x06paused\x18\x01 \x01(\bR\x06paused\"(\n" +
+	"\x0eMatchStatusAck\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status*&\n" +
 	"\n" +
 	"ClientRole\x12\n" +
 	"\n" +
@@ -3168,7 +3216,7 @@ func file_match_proto_rawDescGZIP() []byte {
 }
 
 var file_match_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_match_proto_msgTypes = make([]protoimpl.MessageInfo, 61)
+var file_match_proto_msgTypes = make([]protoimpl.MessageInfo, 62)
 var file_match_proto_goTypes = []any{
 	(ClientRole)(0),           // 0: cproto.ClientRole
 	(*MatchReq)(nil),          // 1: cproto.MatchReq
@@ -3222,23 +3270,24 @@ var file_match_proto_goTypes = []any{
 	(*BonusLevel)(nil),        // 49: cproto.BonusLevel
 	(*BonusRewardAck)(nil),    // 50: cproto.BonusRewardAck
 	(*MatchPauseAck)(nil),     // 51: cproto.MatchPauseAck
-	nil,                       // 52: cproto.CreateRoomReq.PropertiesEntry
-	nil,                       // 53: cproto.CreateRoomReq.MatchConfigEntry
-	nil,                       // 54: cproto.FDResultAck.ScoresEntry
-	nil,                       // 55: cproto.FDResultAck.PlayerDataEntry
-	nil,                       // 56: cproto.FDRoundResultAck.ScoresEntry
-	nil,                       // 57: cproto.FDRoundResultAck.PlayerDataEntry
-	nil,                       // 58: cproto.StageOverAck.BonusEntry
-	nil,                       // 59: cproto.BonusLevel.BonusEntry
-	nil,                       // 60: cproto.BonusRewardAck.BonusEntry
-	nil,                       // 61: cproto.BonusRewardAck.NextBonusEntry
-	(*anypb.Any)(nil),         // 62: google.protobuf.Any
+	(*MatchStatusAck)(nil),    // 52: cproto.MatchStatusAck
+	nil,                       // 53: cproto.CreateRoomReq.PropertiesEntry
+	nil,                       // 54: cproto.CreateRoomReq.MatchConfigEntry
+	nil,                       // 55: cproto.FDResultAck.ScoresEntry
+	nil,                       // 56: cproto.FDResultAck.PlayerDataEntry
+	nil,                       // 57: cproto.FDRoundResultAck.ScoresEntry
+	nil,                       // 58: cproto.FDRoundResultAck.PlayerDataEntry
+	nil,                       // 59: cproto.StageOverAck.BonusEntry
+	nil,                       // 60: cproto.BonusLevel.BonusEntry
+	nil,                       // 61: cproto.BonusRewardAck.BonusEntry
+	nil,                       // 62: cproto.BonusRewardAck.NextBonusEntry
+	(*anypb.Any)(nil),         // 63: google.protobuf.Any
 }
 var file_match_proto_depIdxs = []int32{
-	62, // 0: cproto.MatchReq.req:type_name -> google.protobuf.Any
-	62, // 1: cproto.MatchAck.ack:type_name -> google.protobuf.Any
-	52, // 2: cproto.CreateRoomReq.properties:type_name -> cproto.CreateRoomReq.PropertiesEntry
-	53, // 3: cproto.CreateRoomReq.match_config:type_name -> cproto.CreateRoomReq.MatchConfigEntry
+	63, // 0: cproto.MatchReq.req:type_name -> google.protobuf.Any
+	63, // 1: cproto.MatchAck.ack:type_name -> google.protobuf.Any
+	53, // 2: cproto.CreateRoomReq.properties:type_name -> cproto.CreateRoomReq.PropertiesEntry
+	54, // 3: cproto.CreateRoomReq.match_config:type_name -> cproto.CreateRoomReq.MatchConfigEntry
 	19, // 4: cproto.PairJoinAck.team:type_name -> cproto.PairTeam
 	19, // 5: cproto.PairInviteAck.team:type_name -> cproto.PairTeam
 	19, // 6: cproto.PairConfirmAck.team:type_name -> cproto.PairTeam
@@ -3249,17 +3298,17 @@ var file_match_proto_depIdxs = []int32{
 	31, // 11: cproto.StageInfo.rounds:type_name -> cproto.TourneyRound
 	32, // 12: cproto.StartClientAck.stage_info:type_name -> cproto.StageInfo
 	0,  // 13: cproto.StartClientAck.role:type_name -> cproto.ClientRole
-	54, // 14: cproto.FDResultAck.scores:type_name -> cproto.FDResultAck.ScoresEntry
-	55, // 15: cproto.FDResultAck.player_data:type_name -> cproto.FDResultAck.PlayerDataEntry
-	56, // 16: cproto.FDRoundResultAck.scores:type_name -> cproto.FDRoundResultAck.ScoresEntry
-	57, // 17: cproto.FDRoundResultAck.player_data:type_name -> cproto.FDRoundResultAck.PlayerDataEntry
+	55, // 14: cproto.FDResultAck.scores:type_name -> cproto.FDResultAck.ScoresEntry
+	56, // 15: cproto.FDResultAck.player_data:type_name -> cproto.FDResultAck.PlayerDataEntry
+	57, // 16: cproto.FDRoundResultAck.scores:type_name -> cproto.FDRoundResultAck.ScoresEntry
+	58, // 17: cproto.FDRoundResultAck.player_data:type_name -> cproto.FDRoundResultAck.PlayerDataEntry
 	32, // 18: cproto.StageResultAck.stage_info:type_name -> cproto.StageInfo
-	58, // 19: cproto.StageOverAck.bonus:type_name -> cproto.StageOverAck.BonusEntry
+	59, // 19: cproto.StageOverAck.bonus:type_name -> cproto.StageOverAck.BonusEntry
 	47, // 20: cproto.RankListAck.players:type_name -> cproto.RankListItem
 	47, // 21: cproto.RankListAck.self:type_name -> cproto.RankListItem
-	59, // 22: cproto.BonusLevel.bonus:type_name -> cproto.BonusLevel.BonusEntry
-	60, // 23: cproto.BonusRewardAck.bonus:type_name -> cproto.BonusRewardAck.BonusEntry
-	61, // 24: cproto.BonusRewardAck.next_bonus:type_name -> cproto.BonusRewardAck.NextBonusEntry
+	60, // 22: cproto.BonusLevel.bonus:type_name -> cproto.BonusLevel.BonusEntry
+	61, // 23: cproto.BonusRewardAck.bonus:type_name -> cproto.BonusRewardAck.BonusEntry
+	62, // 24: cproto.BonusRewardAck.next_bonus:type_name -> cproto.BonusRewardAck.NextBonusEntry
 	49, // 25: cproto.BonusRewardAck.bonus_levels:type_name -> cproto.BonusLevel
 	26, // [26:26] is the sub-list for method output_type
 	26, // [26:26] is the sub-list for method input_type
@@ -3279,7 +3328,7 @@ func file_match_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_match_proto_rawDesc), len(file_match_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   61,
+			NumMessages:   62,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
