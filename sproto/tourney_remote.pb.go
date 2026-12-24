@@ -7,13 +7,12 @@
 package sproto
 
 import (
-	reflect "reflect"
-	sync "sync"
-	unsafe "unsafe"
-
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	anypb "google.golang.org/protobuf/types/known/anypb"
+	reflect "reflect"
+	sync "sync"
+	unsafe "unsafe"
 )
 
 const (
@@ -2326,6 +2325,346 @@ func (x *PairSignupMember) GetChannel() string {
 	return ""
 }
 
+type DiyHoldListReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Uid           string                 `protobuf:"bytes,1,opt,name=uid,proto3" json:"uid,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DiyHoldListReq) Reset() {
+	*x = DiyHoldListReq{}
+	mi := &file_tourney_remote_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DiyHoldListReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DiyHoldListReq) ProtoMessage() {}
+
+func (x *DiyHoldListReq) ProtoReflect() protoreflect.Message {
+	mi := &file_tourney_remote_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DiyHoldListReq.ProtoReflect.Descriptor instead.
+func (*DiyHoldListReq) Descriptor() ([]byte, []int) {
+	return file_tourney_remote_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *DiyHoldListReq) GetUid() string {
+	if x != nil {
+		return x.Uid
+	}
+	return ""
+}
+
+type DiyHold struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MatchId       int32                  `protobuf:"varint,1,opt,name=match_id,json=matchId,proto3" json:"match_id,omitempty"`
+	Hold          string                 `protobuf:"bytes,2,opt,name=hold,proto3" json:"hold,omitempty"` // pending / signed / settling
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DiyHold) Reset() {
+	*x = DiyHold{}
+	mi := &file_tourney_remote_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DiyHold) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DiyHold) ProtoMessage() {}
+
+func (x *DiyHold) ProtoReflect() protoreflect.Message {
+	mi := &file_tourney_remote_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DiyHold.ProtoReflect.Descriptor instead.
+func (*DiyHold) Descriptor() ([]byte, []int) {
+	return file_tourney_remote_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *DiyHold) GetMatchId() int32 {
+	if x != nil {
+		return x.MatchId
+	}
+	return 0
+}
+
+func (x *DiyHold) GetHold() string {
+	if x != nil {
+		return x.Hold
+	}
+	return ""
+}
+
+type DiyHoldListAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Holds         []*DiyHold             `protobuf:"bytes,1,rep,name=holds,proto3" json:"holds,omitempty"`
+	Err           string                 `protobuf:"bytes,2,opt,name=err,proto3" json:"err,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DiyHoldListAck) Reset() {
+	*x = DiyHoldListAck{}
+	mi := &file_tourney_remote_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DiyHoldListAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DiyHoldListAck) ProtoMessage() {}
+
+func (x *DiyHoldListAck) ProtoReflect() protoreflect.Message {
+	mi := &file_tourney_remote_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DiyHoldListAck.ProtoReflect.Descriptor instead.
+func (*DiyHoldListAck) Descriptor() ([]byte, []int) {
+	return file_tourney_remote_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *DiyHoldListAck) GetHolds() []*DiyHold {
+	if x != nil {
+		return x.Holds
+	}
+	return nil
+}
+
+func (x *DiyHoldListAck) GetErr() string {
+	if x != nil {
+		return x.Err
+	}
+	return ""
+}
+
+type ScanForgetReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Uid           string                 `protobuf:"bytes,1,opt,name=uid,proto3" json:"uid,omitempty"`
+	MatchId       int32                  `protobuf:"varint,2,opt,name=match_id,json=matchId,proto3" json:"match_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScanForgetReq) Reset() {
+	*x = ScanForgetReq{}
+	mi := &file_tourney_remote_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScanForgetReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScanForgetReq) ProtoMessage() {}
+
+func (x *ScanForgetReq) ProtoReflect() protoreflect.Message {
+	mi := &file_tourney_remote_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScanForgetReq.ProtoReflect.Descriptor instead.
+func (*ScanForgetReq) Descriptor() ([]byte, []int) {
+	return file_tourney_remote_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *ScanForgetReq) GetUid() string {
+	if x != nil {
+		return x.Uid
+	}
+	return ""
+}
+
+func (x *ScanForgetReq) GetMatchId() int32 {
+	if x != nil {
+		return x.MatchId
+	}
+	return 0
+}
+
+type ScanForgetAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Err           string                 `protobuf:"bytes,1,opt,name=err,proto3" json:"err,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScanForgetAck) Reset() {
+	*x = ScanForgetAck{}
+	mi := &file_tourney_remote_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScanForgetAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScanForgetAck) ProtoMessage() {}
+
+func (x *ScanForgetAck) ProtoReflect() protoreflect.Message {
+	mi := &file_tourney_remote_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScanForgetAck.ProtoReflect.Descriptor instead.
+func (*ScanForgetAck) Descriptor() ([]byte, []int) {
+	return file_tourney_remote_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *ScanForgetAck) GetErr() string {
+	if x != nil {
+		return x.Err
+	}
+	return ""
+}
+
+type DiyHoldActiveReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MatchId       int32                  `protobuf:"varint,1,opt,name=match_id,json=matchId,proto3" json:"match_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DiyHoldActiveReq) Reset() {
+	*x = DiyHoldActiveReq{}
+	mi := &file_tourney_remote_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DiyHoldActiveReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DiyHoldActiveReq) ProtoMessage() {}
+
+func (x *DiyHoldActiveReq) ProtoReflect() protoreflect.Message {
+	mi := &file_tourney_remote_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DiyHoldActiveReq.ProtoReflect.Descriptor instead.
+func (*DiyHoldActiveReq) Descriptor() ([]byte, []int) {
+	return file_tourney_remote_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *DiyHoldActiveReq) GetMatchId() int32 {
+	if x != nil {
+		return x.MatchId
+	}
+	return 0
+}
+
+type DiyHoldActiveAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ActiveAt      int64                  `protobuf:"varint,1,opt,name=active_at,json=activeAt,proto3" json:"active_at,omitempty"`
+	Err           string                 `protobuf:"bytes,2,opt,name=err,proto3" json:"err,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DiyHoldActiveAck) Reset() {
+	*x = DiyHoldActiveAck{}
+	mi := &file_tourney_remote_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DiyHoldActiveAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DiyHoldActiveAck) ProtoMessage() {}
+
+func (x *DiyHoldActiveAck) ProtoReflect() protoreflect.Message {
+	mi := &file_tourney_remote_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DiyHoldActiveAck.ProtoReflect.Descriptor instead.
+func (*DiyHoldActiveAck) Descriptor() ([]byte, []int) {
+	return file_tourney_remote_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *DiyHoldActiveAck) GetActiveAt() int64 {
+	if x != nil {
+		return x.ActiveAt
+	}
+	return 0
+}
+
+func (x *DiyHoldActiveAck) GetErr() string {
+	if x != nil {
+		return x.Err
+	}
+	return ""
+}
+
 var File_tourney_remote_proto protoreflect.FileDescriptor
 
 const file_tourney_remote_proto_rawDesc = "" +
@@ -2491,7 +2830,25 @@ const file_tourney_remote_proto_rawDesc = "" +
 	"\x06signup\x18\x01 \x01(\v2\x19.sproto.SignupRegisterReqR\x06signup\x12\x1a\n" +
 	"\bnickname\x18\x02 \x01(\tR\bnickname\x12\x16\n" +
 	"\x06avatar\x18\x03 \x01(\tR\x06avatar\x12\x18\n" +
-	"\achannel\x18\x04 \x01(\tR\achannelB\vZ\t../sprotob\x06proto3"
+	"\achannel\x18\x04 \x01(\tR\achannel\"\"\n" +
+	"\x0eDiyHoldListReq\x12\x10\n" +
+	"\x03uid\x18\x01 \x01(\tR\x03uid\"8\n" +
+	"\aDiyHold\x12\x19\n" +
+	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\x12\x12\n" +
+	"\x04hold\x18\x02 \x01(\tR\x04hold\"I\n" +
+	"\x0eDiyHoldListAck\x12%\n" +
+	"\x05holds\x18\x01 \x03(\v2\x0f.sproto.DiyHoldR\x05holds\x12\x10\n" +
+	"\x03err\x18\x02 \x01(\tR\x03err\"<\n" +
+	"\rScanForgetReq\x12\x10\n" +
+	"\x03uid\x18\x01 \x01(\tR\x03uid\x12\x19\n" +
+	"\bmatch_id\x18\x02 \x01(\x05R\amatchId\"!\n" +
+	"\rScanForgetAck\x12\x10\n" +
+	"\x03err\x18\x01 \x01(\tR\x03err\"-\n" +
+	"\x10DiyHoldActiveReq\x12\x19\n" +
+	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\"A\n" +
+	"\x10DiyHoldActiveAck\x12\x1b\n" +
+	"\tactive_at\x18\x01 \x01(\x03R\bactiveAt\x12\x10\n" +
+	"\x03err\x18\x02 \x01(\tR\x03errB\vZ\t../sprotob\x06proto3"
 
 var (
 	file_tourney_remote_proto_rawDescOnce sync.Once
@@ -2505,7 +2862,7 @@ func file_tourney_remote_proto_rawDescGZIP() []byte {
 	return file_tourney_remote_proto_rawDescData
 }
 
-var file_tourney_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 41)
+var file_tourney_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 48)
 var file_tourney_remote_proto_goTypes = []any{
 	(*TourneyReq)(nil),            // 0: sproto.TourneyReq
 	(*TourneyAck)(nil),            // 1: sproto.TourneyAck
@@ -2547,14 +2904,21 @@ var file_tourney_remote_proto_goTypes = []any{
 	(*MatchWatchersReq)(nil),      // 37: sproto.MatchWatchersReq
 	(*MatchWatchersAck)(nil),      // 38: sproto.MatchWatchersAck
 	(*PairSignupMember)(nil),      // 39: sproto.PairSignupMember
-	nil,                           // 40: sproto.SignupRegisterReq.FeeEntry
-	(*anypb.Any)(nil),             // 41: google.protobuf.Any
+	(*DiyHoldListReq)(nil),        // 40: sproto.DiyHoldListReq
+	(*DiyHold)(nil),               // 41: sproto.DiyHold
+	(*DiyHoldListAck)(nil),        // 42: sproto.DiyHoldListAck
+	(*ScanForgetReq)(nil),         // 43: sproto.ScanForgetReq
+	(*ScanForgetAck)(nil),         // 44: sproto.ScanForgetAck
+	(*DiyHoldActiveReq)(nil),      // 45: sproto.DiyHoldActiveReq
+	(*DiyHoldActiveAck)(nil),      // 46: sproto.DiyHoldActiveAck
+	nil,                           // 47: sproto.SignupRegisterReq.FeeEntry
+	(*anypb.Any)(nil),             // 48: google.protobuf.Any
 }
 var file_tourney_remote_proto_depIdxs = []int32{
-	41, // 0: sproto.TourneyReq.req:type_name -> google.protobuf.Any
-	41, // 1: sproto.TourneyAck.ack:type_name -> google.protobuf.Any
+	48, // 0: sproto.TourneyReq.req:type_name -> google.protobuf.Any
+	48, // 1: sproto.TourneyAck.ack:type_name -> google.protobuf.Any
 	3,  // 2: sproto.TourneyUpdateReq.infos:type_name -> sproto.TourneyInfo
-	40, // 3: sproto.SignupRegisterReq.fee:type_name -> sproto.SignupRegisterReq.FeeEntry
+	47, // 3: sproto.SignupRegisterReq.fee:type_name -> sproto.SignupRegisterReq.FeeEntry
 	9,  // 4: sproto.SignupListAck.entries:type_name -> sproto.SignupRegisterReq
 	25, // 5: sproto.PairSignupReq.invite:type_name -> sproto.PairSignupInvite
 	26, // 6: sproto.PairSignupReq.confirm:type_name -> sproto.PairSignupConfirm
@@ -2575,11 +2939,12 @@ var file_tourney_remote_proto_depIdxs = []int32{
 	36, // 21: sproto.PairSignupState.teams:type_name -> sproto.PairSignupTeam
 	39, // 22: sproto.PairSignupTeam.members:type_name -> sproto.PairSignupMember
 	9,  // 23: sproto.PairSignupMember.signup:type_name -> sproto.SignupRegisterReq
-	24, // [24:24] is the sub-list for method output_type
-	24, // [24:24] is the sub-list for method input_type
-	24, // [24:24] is the sub-list for extension type_name
-	24, // [24:24] is the sub-list for extension extendee
-	0,  // [0:24] is the sub-list for field type_name
+	41, // 24: sproto.DiyHoldListAck.holds:type_name -> sproto.DiyHold
+	25, // [25:25] is the sub-list for method output_type
+	25, // [25:25] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_tourney_remote_proto_init() }
@@ -2604,7 +2969,7 @@ func file_tourney_remote_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tourney_remote_proto_rawDesc), len(file_tourney_remote_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   41,
+			NumMessages:   48,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

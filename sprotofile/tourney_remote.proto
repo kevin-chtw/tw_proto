@@ -220,3 +220,35 @@ message PairSignupMember {
   string avatar = 3;
   string channel = 4;
 }
+
+message DiyHoldListReq {
+  string uid = 1;
+}
+
+message DiyHold {
+  int32 match_id = 1;
+  string hold = 2; // pending / signed / settling
+}
+
+message DiyHoldListAck {
+  repeated DiyHold holds = 1;
+  string err = 2;
+}
+
+message ScanForgetReq {
+  string uid = 1;
+  int32 match_id = 2;
+}
+
+message ScanForgetAck {
+  string err = 1;
+}
+
+message DiyHoldActiveReq {
+  int32 match_id = 1;
+}
+
+message DiyHoldActiveAck {
+  int64 active_at = 1;
+  string err = 2;
+}

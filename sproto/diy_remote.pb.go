@@ -685,6 +685,102 @@ func (x *DiyDestroyAck) GetErr() string {
 	return ""
 }
 
+type DiyLeaveHoldReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MatchId       int32                  `protobuf:"varint,1,opt,name=match_id,json=matchId,proto3" json:"match_id,omitempty"`
+	Uid           string                 `protobuf:"bytes,2,opt,name=uid,proto3" json:"uid,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DiyLeaveHoldReq) Reset() {
+	*x = DiyLeaveHoldReq{}
+	mi := &file_diy_remote_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DiyLeaveHoldReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DiyLeaveHoldReq) ProtoMessage() {}
+
+func (x *DiyLeaveHoldReq) ProtoReflect() protoreflect.Message {
+	mi := &file_diy_remote_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DiyLeaveHoldReq.ProtoReflect.Descriptor instead.
+func (*DiyLeaveHoldReq) Descriptor() ([]byte, []int) {
+	return file_diy_remote_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *DiyLeaveHoldReq) GetMatchId() int32 {
+	if x != nil {
+		return x.MatchId
+	}
+	return 0
+}
+
+func (x *DiyLeaveHoldReq) GetUid() string {
+	if x != nil {
+		return x.Uid
+	}
+	return ""
+}
+
+type DiyLeaveHoldAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Err           string                 `protobuf:"bytes,1,opt,name=err,proto3" json:"err,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DiyLeaveHoldAck) Reset() {
+	*x = DiyLeaveHoldAck{}
+	mi := &file_diy_remote_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DiyLeaveHoldAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DiyLeaveHoldAck) ProtoMessage() {}
+
+func (x *DiyLeaveHoldAck) ProtoReflect() protoreflect.Message {
+	mi := &file_diy_remote_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DiyLeaveHoldAck.ProtoReflect.Descriptor instead.
+func (*DiyLeaveHoldAck) Descriptor() ([]byte, []int) {
+	return file_diy_remote_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *DiyLeaveHoldAck) GetErr() string {
+	if x != nil {
+		return x.Err
+	}
+	return ""
+}
+
 // Live table snapshot for a running DIY tourney (not replay).
 type DiyTablesReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -696,7 +792,7 @@ type DiyTablesReq struct {
 
 func (x *DiyTablesReq) Reset() {
 	*x = DiyTablesReq{}
-	mi := &file_diy_remote_proto_msgTypes[12]
+	mi := &file_diy_remote_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -708,7 +804,7 @@ func (x *DiyTablesReq) String() string {
 func (*DiyTablesReq) ProtoMessage() {}
 
 func (x *DiyTablesReq) ProtoReflect() protoreflect.Message {
-	mi := &file_diy_remote_proto_msgTypes[12]
+	mi := &file_diy_remote_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -721,7 +817,7 @@ func (x *DiyTablesReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiyTablesReq.ProtoReflect.Descriptor instead.
 func (*DiyTablesReq) Descriptor() ([]byte, []int) {
-	return file_diy_remote_proto_rawDescGZIP(), []int{12}
+	return file_diy_remote_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *DiyTablesReq) GetTourneyId() int64 {
@@ -749,7 +845,7 @@ type DiyTablePlayer struct {
 
 func (x *DiyTablePlayer) Reset() {
 	*x = DiyTablePlayer{}
-	mi := &file_diy_remote_proto_msgTypes[13]
+	mi := &file_diy_remote_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -761,7 +857,7 @@ func (x *DiyTablePlayer) String() string {
 func (*DiyTablePlayer) ProtoMessage() {}
 
 func (x *DiyTablePlayer) ProtoReflect() protoreflect.Message {
-	mi := &file_diy_remote_proto_msgTypes[13]
+	mi := &file_diy_remote_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -774,7 +870,7 @@ func (x *DiyTablePlayer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiyTablePlayer.ProtoReflect.Descriptor instead.
 func (*DiyTablePlayer) Descriptor() ([]byte, []int) {
-	return file_diy_remote_proto_rawDescGZIP(), []int{13}
+	return file_diy_remote_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *DiyTablePlayer) GetUid() string {
@@ -809,7 +905,7 @@ type DiyTableInfo struct {
 
 func (x *DiyTableInfo) Reset() {
 	*x = DiyTableInfo{}
-	mi := &file_diy_remote_proto_msgTypes[14]
+	mi := &file_diy_remote_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -821,7 +917,7 @@ func (x *DiyTableInfo) String() string {
 func (*DiyTableInfo) ProtoMessage() {}
 
 func (x *DiyTableInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_diy_remote_proto_msgTypes[14]
+	mi := &file_diy_remote_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -834,7 +930,7 @@ func (x *DiyTableInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiyTableInfo.ProtoReflect.Descriptor instead.
 func (*DiyTableInfo) Descriptor() ([]byte, []int) {
-	return file_diy_remote_proto_rawDescGZIP(), []int{14}
+	return file_diy_remote_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *DiyTableInfo) GetTableId() int32 {
@@ -874,7 +970,7 @@ type DiyTablesAck struct {
 
 func (x *DiyTablesAck) Reset() {
 	*x = DiyTablesAck{}
-	mi := &file_diy_remote_proto_msgTypes[15]
+	mi := &file_diy_remote_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -886,7 +982,7 @@ func (x *DiyTablesAck) String() string {
 func (*DiyTablesAck) ProtoMessage() {}
 
 func (x *DiyTablesAck) ProtoReflect() protoreflect.Message {
-	mi := &file_diy_remote_proto_msgTypes[15]
+	mi := &file_diy_remote_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -899,7 +995,7 @@ func (x *DiyTablesAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiyTablesAck.ProtoReflect.Descriptor instead.
 func (*DiyTablesAck) Descriptor() ([]byte, []int) {
-	return file_diy_remote_proto_rawDescGZIP(), []int{15}
+	return file_diy_remote_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *DiyTablesAck) GetTourneyId() int64 {
@@ -968,7 +1064,7 @@ type DiyListReq struct {
 
 func (x *DiyListReq) Reset() {
 	*x = DiyListReq{}
-	mi := &file_diy_remote_proto_msgTypes[16]
+	mi := &file_diy_remote_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -980,7 +1076,7 @@ func (x *DiyListReq) String() string {
 func (*DiyListReq) ProtoMessage() {}
 
 func (x *DiyListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_diy_remote_proto_msgTypes[16]
+	mi := &file_diy_remote_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -993,7 +1089,7 @@ func (x *DiyListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiyListReq.ProtoReflect.Descriptor instead.
 func (*DiyListReq) Descriptor() ([]byte, []int) {
-	return file_diy_remote_proto_rawDescGZIP(), []int{16}
+	return file_diy_remote_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *DiyListReq) GetGameType() string {
@@ -1019,7 +1115,7 @@ type DiyListItem struct {
 
 func (x *DiyListItem) Reset() {
 	*x = DiyListItem{}
-	mi := &file_diy_remote_proto_msgTypes[17]
+	mi := &file_diy_remote_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1031,7 +1127,7 @@ func (x *DiyListItem) String() string {
 func (*DiyListItem) ProtoMessage() {}
 
 func (x *DiyListItem) ProtoReflect() protoreflect.Message {
-	mi := &file_diy_remote_proto_msgTypes[17]
+	mi := &file_diy_remote_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1044,7 +1140,7 @@ func (x *DiyListItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiyListItem.ProtoReflect.Descriptor instead.
 func (*DiyListItem) Descriptor() ([]byte, []int) {
-	return file_diy_remote_proto_rawDescGZIP(), []int{17}
+	return file_diy_remote_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *DiyListItem) GetMatchId() int32 {
@@ -1113,7 +1209,7 @@ type DiyListAck struct {
 
 func (x *DiyListAck) Reset() {
 	*x = DiyListAck{}
-	mi := &file_diy_remote_proto_msgTypes[18]
+	mi := &file_diy_remote_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1125,7 +1221,7 @@ func (x *DiyListAck) String() string {
 func (*DiyListAck) ProtoMessage() {}
 
 func (x *DiyListAck) ProtoReflect() protoreflect.Message {
-	mi := &file_diy_remote_proto_msgTypes[18]
+	mi := &file_diy_remote_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1138,7 +1234,7 @@ func (x *DiyListAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiyListAck.ProtoReflect.Descriptor instead.
 func (*DiyListAck) Descriptor() ([]byte, []int) {
-	return file_diy_remote_proto_rawDescGZIP(), []int{18}
+	return file_diy_remote_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *DiyListAck) GetItems() []*DiyListItem {
@@ -1209,6 +1305,11 @@ const file_diy_remote_proto_rawDesc = "" +
 	"\n" +
 	"tourney_id\x18\x02 \x01(\x03R\ttourneyId\"!\n" +
 	"\rDiyDestroyAck\x12\x10\n" +
+	"\x03err\x18\x01 \x01(\tR\x03err\">\n" +
+	"\x0fDiyLeaveHoldReq\x12\x19\n" +
+	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\x12\x10\n" +
+	"\x03uid\x18\x02 \x01(\tR\x03uid\"#\n" +
+	"\x0fDiyLeaveHoldAck\x12\x10\n" +
 	"\x03err\x18\x01 \x01(\tR\x03err\"H\n" +
 	"\fDiyTablesReq\x12\x1d\n" +
 	"\n" +
@@ -1264,32 +1365,34 @@ func file_diy_remote_proto_rawDescGZIP() []byte {
 	return file_diy_remote_proto_rawDescData
 }
 
-var file_diy_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
+var file_diy_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
 var file_diy_remote_proto_goTypes = []any{
-	(*DiyCreateReq)(nil),   // 0: sproto.DiyCreateReq
-	(*DiyCreateAck)(nil),   // 1: sproto.DiyCreateAck
-	(*DiyStartReq)(nil),    // 2: sproto.DiyStartReq
-	(*DiyStartAck)(nil),    // 3: sproto.DiyStartAck
-	(*DiyStatusReq)(nil),   // 4: sproto.DiyStatusReq
-	(*DiyStatusAck)(nil),   // 5: sproto.DiyStatusAck
-	(*DiyPauseReq)(nil),    // 6: sproto.DiyPauseReq
-	(*DiyPauseAck)(nil),    // 7: sproto.DiyPauseAck
-	(*DiyResumeReq)(nil),   // 8: sproto.DiyResumeReq
-	(*DiyResumeAck)(nil),   // 9: sproto.DiyResumeAck
-	(*DiyDestroyReq)(nil),  // 10: sproto.DiyDestroyReq
-	(*DiyDestroyAck)(nil),  // 11: sproto.DiyDestroyAck
-	(*DiyTablesReq)(nil),   // 12: sproto.DiyTablesReq
-	(*DiyTablePlayer)(nil), // 13: sproto.DiyTablePlayer
-	(*DiyTableInfo)(nil),   // 14: sproto.DiyTableInfo
-	(*DiyTablesAck)(nil),   // 15: sproto.DiyTablesAck
-	(*DiyListReq)(nil),     // 16: sproto.DiyListReq
-	(*DiyListItem)(nil),    // 17: sproto.DiyListItem
-	(*DiyListAck)(nil),     // 18: sproto.DiyListAck
+	(*DiyCreateReq)(nil),    // 0: sproto.DiyCreateReq
+	(*DiyCreateAck)(nil),    // 1: sproto.DiyCreateAck
+	(*DiyStartReq)(nil),     // 2: sproto.DiyStartReq
+	(*DiyStartAck)(nil),     // 3: sproto.DiyStartAck
+	(*DiyStatusReq)(nil),    // 4: sproto.DiyStatusReq
+	(*DiyStatusAck)(nil),    // 5: sproto.DiyStatusAck
+	(*DiyPauseReq)(nil),     // 6: sproto.DiyPauseReq
+	(*DiyPauseAck)(nil),     // 7: sproto.DiyPauseAck
+	(*DiyResumeReq)(nil),    // 8: sproto.DiyResumeReq
+	(*DiyResumeAck)(nil),    // 9: sproto.DiyResumeAck
+	(*DiyDestroyReq)(nil),   // 10: sproto.DiyDestroyReq
+	(*DiyDestroyAck)(nil),   // 11: sproto.DiyDestroyAck
+	(*DiyLeaveHoldReq)(nil), // 12: sproto.DiyLeaveHoldReq
+	(*DiyLeaveHoldAck)(nil), // 13: sproto.DiyLeaveHoldAck
+	(*DiyTablesReq)(nil),    // 14: sproto.DiyTablesReq
+	(*DiyTablePlayer)(nil),  // 15: sproto.DiyTablePlayer
+	(*DiyTableInfo)(nil),    // 16: sproto.DiyTableInfo
+	(*DiyTablesAck)(nil),    // 17: sproto.DiyTablesAck
+	(*DiyListReq)(nil),      // 18: sproto.DiyListReq
+	(*DiyListItem)(nil),     // 19: sproto.DiyListItem
+	(*DiyListAck)(nil),      // 20: sproto.DiyListAck
 }
 var file_diy_remote_proto_depIdxs = []int32{
-	13, // 0: sproto.DiyTableInfo.players:type_name -> sproto.DiyTablePlayer
-	14, // 1: sproto.DiyTablesAck.tables:type_name -> sproto.DiyTableInfo
-	17, // 2: sproto.DiyListAck.items:type_name -> sproto.DiyListItem
+	15, // 0: sproto.DiyTableInfo.players:type_name -> sproto.DiyTablePlayer
+	16, // 1: sproto.DiyTablesAck.tables:type_name -> sproto.DiyTableInfo
+	19, // 2: sproto.DiyListAck.items:type_name -> sproto.DiyListItem
 	3,  // [3:3] is the sub-list for method output_type
 	3,  // [3:3] is the sub-list for method input_type
 	3,  // [3:3] is the sub-list for extension type_name
@@ -1308,7 +1411,7 @@ func file_diy_remote_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_diy_remote_proto_rawDesc), len(file_diy_remote_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   19,
+			NumMessages:   21,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

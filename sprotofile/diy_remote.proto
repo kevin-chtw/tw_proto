@@ -68,6 +68,15 @@ message DiyDestroyAck {
   string err = 1;
 }
 
+message DiyLeaveHoldReq {
+  int32 match_id = 1;
+  string uid = 2;
+}
+
+message DiyLeaveHoldAck {
+  string err = 1;
+}
+
 // Live table snapshot for a running DIY tourney (not replay).
 message DiyTablesReq {
   int64 tourney_id = 1;
