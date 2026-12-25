@@ -2665,6 +2665,94 @@ func (x *DiyHoldActiveAck) GetErr() string {
 	return ""
 }
 
+type DiyMatchCloseReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MatchId       int32                  `protobuf:"varint,1,opt,name=match_id,json=matchId,proto3" json:"match_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DiyMatchCloseReq) Reset() {
+	*x = DiyMatchCloseReq{}
+	mi := &file_tourney_remote_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DiyMatchCloseReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DiyMatchCloseReq) ProtoMessage() {}
+
+func (x *DiyMatchCloseReq) ProtoReflect() protoreflect.Message {
+	mi := &file_tourney_remote_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DiyMatchCloseReq.ProtoReflect.Descriptor instead.
+func (*DiyMatchCloseReq) Descriptor() ([]byte, []int) {
+	return file_tourney_remote_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *DiyMatchCloseReq) GetMatchId() int32 {
+	if x != nil {
+		return x.MatchId
+	}
+	return 0
+}
+
+type DiyMatchCloseAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Err           string                 `protobuf:"bytes,1,opt,name=err,proto3" json:"err,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DiyMatchCloseAck) Reset() {
+	*x = DiyMatchCloseAck{}
+	mi := &file_tourney_remote_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DiyMatchCloseAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DiyMatchCloseAck) ProtoMessage() {}
+
+func (x *DiyMatchCloseAck) ProtoReflect() protoreflect.Message {
+	mi := &file_tourney_remote_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DiyMatchCloseAck.ProtoReflect.Descriptor instead.
+func (*DiyMatchCloseAck) Descriptor() ([]byte, []int) {
+	return file_tourney_remote_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *DiyMatchCloseAck) GetErr() string {
+	if x != nil {
+		return x.Err
+	}
+	return ""
+}
+
 var File_tourney_remote_proto protoreflect.FileDescriptor
 
 const file_tourney_remote_proto_rawDesc = "" +
@@ -2848,7 +2936,11 @@ const file_tourney_remote_proto_rawDesc = "" +
 	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\"A\n" +
 	"\x10DiyHoldActiveAck\x12\x1b\n" +
 	"\tactive_at\x18\x01 \x01(\x03R\bactiveAt\x12\x10\n" +
-	"\x03err\x18\x02 \x01(\tR\x03errB\vZ\t../sprotob\x06proto3"
+	"\x03err\x18\x02 \x01(\tR\x03err\"-\n" +
+	"\x10DiyMatchCloseReq\x12\x19\n" +
+	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\"$\n" +
+	"\x10DiyMatchCloseAck\x12\x10\n" +
+	"\x03err\x18\x01 \x01(\tR\x03errB\vZ\t../sprotob\x06proto3"
 
 var (
 	file_tourney_remote_proto_rawDescOnce sync.Once
@@ -2862,7 +2954,7 @@ func file_tourney_remote_proto_rawDescGZIP() []byte {
 	return file_tourney_remote_proto_rawDescData
 }
 
-var file_tourney_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 48)
+var file_tourney_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 50)
 var file_tourney_remote_proto_goTypes = []any{
 	(*TourneyReq)(nil),            // 0: sproto.TourneyReq
 	(*TourneyAck)(nil),            // 1: sproto.TourneyAck
@@ -2911,14 +3003,16 @@ var file_tourney_remote_proto_goTypes = []any{
 	(*ScanForgetAck)(nil),         // 44: sproto.ScanForgetAck
 	(*DiyHoldActiveReq)(nil),      // 45: sproto.DiyHoldActiveReq
 	(*DiyHoldActiveAck)(nil),      // 46: sproto.DiyHoldActiveAck
-	nil,                           // 47: sproto.SignupRegisterReq.FeeEntry
-	(*anypb.Any)(nil),             // 48: google.protobuf.Any
+	(*DiyMatchCloseReq)(nil),      // 47: sproto.DiyMatchCloseReq
+	(*DiyMatchCloseAck)(nil),      // 48: sproto.DiyMatchCloseAck
+	nil,                           // 49: sproto.SignupRegisterReq.FeeEntry
+	(*anypb.Any)(nil),             // 50: google.protobuf.Any
 }
 var file_tourney_remote_proto_depIdxs = []int32{
-	48, // 0: sproto.TourneyReq.req:type_name -> google.protobuf.Any
-	48, // 1: sproto.TourneyAck.ack:type_name -> google.protobuf.Any
+	50, // 0: sproto.TourneyReq.req:type_name -> google.protobuf.Any
+	50, // 1: sproto.TourneyAck.ack:type_name -> google.protobuf.Any
 	3,  // 2: sproto.TourneyUpdateReq.infos:type_name -> sproto.TourneyInfo
-	47, // 3: sproto.SignupRegisterReq.fee:type_name -> sproto.SignupRegisterReq.FeeEntry
+	49, // 3: sproto.SignupRegisterReq.fee:type_name -> sproto.SignupRegisterReq.FeeEntry
 	9,  // 4: sproto.SignupListAck.entries:type_name -> sproto.SignupRegisterReq
 	25, // 5: sproto.PairSignupReq.invite:type_name -> sproto.PairSignupInvite
 	26, // 6: sproto.PairSignupReq.confirm:type_name -> sproto.PairSignupConfirm
@@ -2969,7 +3063,7 @@ func file_tourney_remote_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tourney_remote_proto_rawDesc), len(file_tourney_remote_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   48,
+			NumMessages:   50,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

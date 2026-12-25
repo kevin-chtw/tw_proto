@@ -252,3 +252,11 @@ message DiyHoldActiveAck {
   int64 active_at = 1;
   string err = 2;
 }
+
+message DiyMatchCloseReq {
+  int32 match_id = 1;
+}
+
+message DiyMatchCloseAck {
+  string err = 1;
+}
