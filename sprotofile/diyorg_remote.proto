@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package sproto;
+option go_package = "../sproto";
+
+// Diyorg remotes used by admin login profile and platform org stats.
+
+message OrgProfileReq {
+  uint32 user_id = 1;
+  string role = 2;
+  bool is_official = 3;
+  uint32 current_org_id = 4;
+  string status = 5;
+}
+
+message OrgProfileItem {
+  uint32 id = 1;
+  string name = 2;
+  string logo_url = 3;
+}
+
+message OrgProfileAck {
+  uint32 current_org_id = 1;
+  repeated OrgProfileItem orgs = 2;
+  bool pending = 3;
+  bool denied = 4;
+  string err = 5;
+}
+
+message OrgCatalogReq {
+  repeated uint32 org_ids = 1;
+}
+
+message OrgCatalogNode {
+  uint32 id = 1;
+  string name = 2;
+  string intro = 3;
+  uint32 parent_id = 4;
+  int32 depth = 5;
+  int32 descendant_count = 6;
+  string status = 7;
+}
+
+message OrgCatalogAck {
+  repeated OrgCatalogNode nodes = 1;
+}
