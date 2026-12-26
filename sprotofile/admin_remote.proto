@@ -327,6 +327,20 @@ message ActivityCfgListAck { repeated ActivityCfgRow rows = 1; }
 message ActivityCfgGetReq { int32 activity_id = 1; }
 message ActivityCfgGetAck { ActivityCfgRow row = 1; }
 
+// AccountCfg service (admin.accountcfg.*) — 账户服本地 yaml 迁入后台
+message AccountCfgRow {
+  string config_key = 1;
+  string name = 2;
+  string content = 3; // YAML
+  uint64 version = 4;
+}
+message AccountCfgVersionReq {}
+message AccountCfgVersionAck { uint64 version = 1; }
+message AccountCfgListReq {}
+message AccountCfgListAck { repeated AccountCfgRow rows = 1; }
+message AccountCfgGetReq { string config_key = 1; }
+message AccountCfgGetAck { AccountCfgRow row = 1; }
+
 // ChannelCfg service (admin.channelcfg.*) messages.
 message ChannelCfgVersionReq {
   uint64 dummy = 1;

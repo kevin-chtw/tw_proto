@@ -3442,6 +3442,323 @@ func (x *ActivityCfgGetAck) GetRow() *ActivityCfgRow {
 	return nil
 }
 
+// AccountCfg service (admin.accountcfg.*) — 账户服本地 yaml 迁入后台
+type AccountCfgRow struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ConfigKey     string                 `protobuf:"bytes,1,opt,name=config_key,json=configKey,proto3" json:"config_key,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Content       string                 `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"` // YAML
+	Version       uint64                 `protobuf:"varint,4,opt,name=version,proto3" json:"version,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountCfgRow) Reset() {
+	*x = AccountCfgRow{}
+	mi := &file_admin_remote_proto_msgTypes[65]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountCfgRow) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountCfgRow) ProtoMessage() {}
+
+func (x *AccountCfgRow) ProtoReflect() protoreflect.Message {
+	mi := &file_admin_remote_proto_msgTypes[65]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountCfgRow.ProtoReflect.Descriptor instead.
+func (*AccountCfgRow) Descriptor() ([]byte, []int) {
+	return file_admin_remote_proto_rawDescGZIP(), []int{65}
+}
+
+func (x *AccountCfgRow) GetConfigKey() string {
+	if x != nil {
+		return x.ConfigKey
+	}
+	return ""
+}
+
+func (x *AccountCfgRow) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *AccountCfgRow) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+func (x *AccountCfgRow) GetVersion() uint64 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+type AccountCfgVersionReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountCfgVersionReq) Reset() {
+	*x = AccountCfgVersionReq{}
+	mi := &file_admin_remote_proto_msgTypes[66]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountCfgVersionReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountCfgVersionReq) ProtoMessage() {}
+
+func (x *AccountCfgVersionReq) ProtoReflect() protoreflect.Message {
+	mi := &file_admin_remote_proto_msgTypes[66]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountCfgVersionReq.ProtoReflect.Descriptor instead.
+func (*AccountCfgVersionReq) Descriptor() ([]byte, []int) {
+	return file_admin_remote_proto_rawDescGZIP(), []int{66}
+}
+
+type AccountCfgVersionAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Version       uint64                 `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountCfgVersionAck) Reset() {
+	*x = AccountCfgVersionAck{}
+	mi := &file_admin_remote_proto_msgTypes[67]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountCfgVersionAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountCfgVersionAck) ProtoMessage() {}
+
+func (x *AccountCfgVersionAck) ProtoReflect() protoreflect.Message {
+	mi := &file_admin_remote_proto_msgTypes[67]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountCfgVersionAck.ProtoReflect.Descriptor instead.
+func (*AccountCfgVersionAck) Descriptor() ([]byte, []int) {
+	return file_admin_remote_proto_rawDescGZIP(), []int{67}
+}
+
+func (x *AccountCfgVersionAck) GetVersion() uint64 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+type AccountCfgListReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountCfgListReq) Reset() {
+	*x = AccountCfgListReq{}
+	mi := &file_admin_remote_proto_msgTypes[68]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountCfgListReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountCfgListReq) ProtoMessage() {}
+
+func (x *AccountCfgListReq) ProtoReflect() protoreflect.Message {
+	mi := &file_admin_remote_proto_msgTypes[68]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountCfgListReq.ProtoReflect.Descriptor instead.
+func (*AccountCfgListReq) Descriptor() ([]byte, []int) {
+	return file_admin_remote_proto_rawDescGZIP(), []int{68}
+}
+
+type AccountCfgListAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Rows          []*AccountCfgRow       `protobuf:"bytes,1,rep,name=rows,proto3" json:"rows,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountCfgListAck) Reset() {
+	*x = AccountCfgListAck{}
+	mi := &file_admin_remote_proto_msgTypes[69]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountCfgListAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountCfgListAck) ProtoMessage() {}
+
+func (x *AccountCfgListAck) ProtoReflect() protoreflect.Message {
+	mi := &file_admin_remote_proto_msgTypes[69]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountCfgListAck.ProtoReflect.Descriptor instead.
+func (*AccountCfgListAck) Descriptor() ([]byte, []int) {
+	return file_admin_remote_proto_rawDescGZIP(), []int{69}
+}
+
+func (x *AccountCfgListAck) GetRows() []*AccountCfgRow {
+	if x != nil {
+		return x.Rows
+	}
+	return nil
+}
+
+type AccountCfgGetReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ConfigKey     string                 `protobuf:"bytes,1,opt,name=config_key,json=configKey,proto3" json:"config_key,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountCfgGetReq) Reset() {
+	*x = AccountCfgGetReq{}
+	mi := &file_admin_remote_proto_msgTypes[70]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountCfgGetReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountCfgGetReq) ProtoMessage() {}
+
+func (x *AccountCfgGetReq) ProtoReflect() protoreflect.Message {
+	mi := &file_admin_remote_proto_msgTypes[70]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountCfgGetReq.ProtoReflect.Descriptor instead.
+func (*AccountCfgGetReq) Descriptor() ([]byte, []int) {
+	return file_admin_remote_proto_rawDescGZIP(), []int{70}
+}
+
+func (x *AccountCfgGetReq) GetConfigKey() string {
+	if x != nil {
+		return x.ConfigKey
+	}
+	return ""
+}
+
+type AccountCfgGetAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Row           *AccountCfgRow         `protobuf:"bytes,1,opt,name=row,proto3" json:"row,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountCfgGetAck) Reset() {
+	*x = AccountCfgGetAck{}
+	mi := &file_admin_remote_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountCfgGetAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountCfgGetAck) ProtoMessage() {}
+
+func (x *AccountCfgGetAck) ProtoReflect() protoreflect.Message {
+	mi := &file_admin_remote_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountCfgGetAck.ProtoReflect.Descriptor instead.
+func (*AccountCfgGetAck) Descriptor() ([]byte, []int) {
+	return file_admin_remote_proto_rawDescGZIP(), []int{71}
+}
+
+func (x *AccountCfgGetAck) GetRow() *AccountCfgRow {
+	if x != nil {
+		return x.Row
+	}
+	return nil
+}
+
 // ChannelCfg service (admin.channelcfg.*) messages.
 type ChannelCfgVersionReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -3452,7 +3769,7 @@ type ChannelCfgVersionReq struct {
 
 func (x *ChannelCfgVersionReq) Reset() {
 	*x = ChannelCfgVersionReq{}
-	mi := &file_admin_remote_proto_msgTypes[65]
+	mi := &file_admin_remote_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3464,7 +3781,7 @@ func (x *ChannelCfgVersionReq) String() string {
 func (*ChannelCfgVersionReq) ProtoMessage() {}
 
 func (x *ChannelCfgVersionReq) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[65]
+	mi := &file_admin_remote_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3477,7 +3794,7 @@ func (x *ChannelCfgVersionReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelCfgVersionReq.ProtoReflect.Descriptor instead.
 func (*ChannelCfgVersionReq) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{65}
+	return file_admin_remote_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *ChannelCfgVersionReq) GetDummy() uint64 {
@@ -3496,7 +3813,7 @@ type ChannelCfgVersionAck struct {
 
 func (x *ChannelCfgVersionAck) Reset() {
 	*x = ChannelCfgVersionAck{}
-	mi := &file_admin_remote_proto_msgTypes[66]
+	mi := &file_admin_remote_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3508,7 +3825,7 @@ func (x *ChannelCfgVersionAck) String() string {
 func (*ChannelCfgVersionAck) ProtoMessage() {}
 
 func (x *ChannelCfgVersionAck) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[66]
+	mi := &file_admin_remote_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3521,7 +3838,7 @@ func (x *ChannelCfgVersionAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelCfgVersionAck.ProtoReflect.Descriptor instead.
 func (*ChannelCfgVersionAck) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{66}
+	return file_admin_remote_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *ChannelCfgVersionAck) GetVersion() uint64 {
@@ -3541,7 +3858,7 @@ type ChannelCfgRow struct {
 
 func (x *ChannelCfgRow) Reset() {
 	*x = ChannelCfgRow{}
-	mi := &file_admin_remote_proto_msgTypes[67]
+	mi := &file_admin_remote_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3553,7 +3870,7 @@ func (x *ChannelCfgRow) String() string {
 func (*ChannelCfgRow) ProtoMessage() {}
 
 func (x *ChannelCfgRow) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[67]
+	mi := &file_admin_remote_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3566,7 +3883,7 @@ func (x *ChannelCfgRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelCfgRow.ProtoReflect.Descriptor instead.
 func (*ChannelCfgRow) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{67}
+	return file_admin_remote_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *ChannelCfgRow) GetCode() string {
@@ -3592,7 +3909,7 @@ type ChannelCfgListReq struct {
 
 func (x *ChannelCfgListReq) Reset() {
 	*x = ChannelCfgListReq{}
-	mi := &file_admin_remote_proto_msgTypes[68]
+	mi := &file_admin_remote_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3604,7 +3921,7 @@ func (x *ChannelCfgListReq) String() string {
 func (*ChannelCfgListReq) ProtoMessage() {}
 
 func (x *ChannelCfgListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[68]
+	mi := &file_admin_remote_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3617,7 +3934,7 @@ func (x *ChannelCfgListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelCfgListReq.ProtoReflect.Descriptor instead.
 func (*ChannelCfgListReq) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{68}
+	return file_admin_remote_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *ChannelCfgListReq) GetDummy() uint64 {
@@ -3636,7 +3953,7 @@ type ChannelCfgListAck struct {
 
 func (x *ChannelCfgListAck) Reset() {
 	*x = ChannelCfgListAck{}
-	mi := &file_admin_remote_proto_msgTypes[69]
+	mi := &file_admin_remote_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3648,7 +3965,7 @@ func (x *ChannelCfgListAck) String() string {
 func (*ChannelCfgListAck) ProtoMessage() {}
 
 func (x *ChannelCfgListAck) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[69]
+	mi := &file_admin_remote_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3661,7 +3978,7 @@ func (x *ChannelCfgListAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelCfgListAck.ProtoReflect.Descriptor instead.
 func (*ChannelCfgListAck) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{69}
+	return file_admin_remote_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *ChannelCfgListAck) GetRows() []*ChannelCfgRow {
@@ -3681,7 +3998,7 @@ type NoticeCfgVersionReq struct {
 
 func (x *NoticeCfgVersionReq) Reset() {
 	*x = NoticeCfgVersionReq{}
-	mi := &file_admin_remote_proto_msgTypes[70]
+	mi := &file_admin_remote_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3693,7 +4010,7 @@ func (x *NoticeCfgVersionReq) String() string {
 func (*NoticeCfgVersionReq) ProtoMessage() {}
 
 func (x *NoticeCfgVersionReq) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[70]
+	mi := &file_admin_remote_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3706,7 +4023,7 @@ func (x *NoticeCfgVersionReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NoticeCfgVersionReq.ProtoReflect.Descriptor instead.
 func (*NoticeCfgVersionReq) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{70}
+	return file_admin_remote_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *NoticeCfgVersionReq) GetDummy() uint64 {
@@ -3725,7 +4042,7 @@ type NoticeCfgVersionAck struct {
 
 func (x *NoticeCfgVersionAck) Reset() {
 	*x = NoticeCfgVersionAck{}
-	mi := &file_admin_remote_proto_msgTypes[71]
+	mi := &file_admin_remote_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3737,7 +4054,7 @@ func (x *NoticeCfgVersionAck) String() string {
 func (*NoticeCfgVersionAck) ProtoMessage() {}
 
 func (x *NoticeCfgVersionAck) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[71]
+	mi := &file_admin_remote_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3750,7 +4067,7 @@ func (x *NoticeCfgVersionAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NoticeCfgVersionAck.ProtoReflect.Descriptor instead.
 func (*NoticeCfgVersionAck) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{71}
+	return file_admin_remote_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *NoticeCfgVersionAck) GetVersion() uint64 {
@@ -3769,7 +4086,7 @@ type NoticeCfgListReq struct {
 
 func (x *NoticeCfgListReq) Reset() {
 	*x = NoticeCfgListReq{}
-	mi := &file_admin_remote_proto_msgTypes[72]
+	mi := &file_admin_remote_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3781,7 +4098,7 @@ func (x *NoticeCfgListReq) String() string {
 func (*NoticeCfgListReq) ProtoMessage() {}
 
 func (x *NoticeCfgListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[72]
+	mi := &file_admin_remote_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3794,7 +4111,7 @@ func (x *NoticeCfgListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NoticeCfgListReq.ProtoReflect.Descriptor instead.
 func (*NoticeCfgListReq) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{72}
+	return file_admin_remote_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *NoticeCfgListReq) GetDummy() uint64 {
@@ -3813,7 +4130,7 @@ type NoticeCfgListAck struct {
 
 func (x *NoticeCfgListAck) Reset() {
 	*x = NoticeCfgListAck{}
-	mi := &file_admin_remote_proto_msgTypes[73]
+	mi := &file_admin_remote_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3825,7 +4142,7 @@ func (x *NoticeCfgListAck) String() string {
 func (*NoticeCfgListAck) ProtoMessage() {}
 
 func (x *NoticeCfgListAck) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[73]
+	mi := &file_admin_remote_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3838,7 +4155,7 @@ func (x *NoticeCfgListAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NoticeCfgListAck.ProtoReflect.Descriptor instead.
 func (*NoticeCfgListAck) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{73}
+	return file_admin_remote_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *NoticeCfgListAck) GetRows() []*NoticeCfgRow {
@@ -3866,7 +4183,7 @@ type NoticeCfgRow struct {
 
 func (x *NoticeCfgRow) Reset() {
 	*x = NoticeCfgRow{}
-	mi := &file_admin_remote_proto_msgTypes[74]
+	mi := &file_admin_remote_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3878,7 +4195,7 @@ func (x *NoticeCfgRow) String() string {
 func (*NoticeCfgRow) ProtoMessage() {}
 
 func (x *NoticeCfgRow) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[74]
+	mi := &file_admin_remote_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3891,7 +4208,7 @@ func (x *NoticeCfgRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NoticeCfgRow.ProtoReflect.Descriptor instead.
 func (*NoticeCfgRow) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{74}
+	return file_admin_remote_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *NoticeCfgRow) GetId() int32 {
@@ -3974,7 +4291,7 @@ type WechatMinigameGetReq struct {
 
 func (x *WechatMinigameGetReq) Reset() {
 	*x = WechatMinigameGetReq{}
-	mi := &file_admin_remote_proto_msgTypes[75]
+	mi := &file_admin_remote_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3986,7 +4303,7 @@ func (x *WechatMinigameGetReq) String() string {
 func (*WechatMinigameGetReq) ProtoMessage() {}
 
 func (x *WechatMinigameGetReq) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[75]
+	mi := &file_admin_remote_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3999,7 +4316,7 @@ func (x *WechatMinigameGetReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WechatMinigameGetReq.ProtoReflect.Descriptor instead.
 func (*WechatMinigameGetReq) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{75}
+	return file_admin_remote_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *WechatMinigameGetReq) GetGameType() string {
@@ -4020,7 +4337,7 @@ type WechatMinigameGetAck struct {
 
 func (x *WechatMinigameGetAck) Reset() {
 	*x = WechatMinigameGetAck{}
-	mi := &file_admin_remote_proto_msgTypes[76]
+	mi := &file_admin_remote_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4032,7 +4349,7 @@ func (x *WechatMinigameGetAck) String() string {
 func (*WechatMinigameGetAck) ProtoMessage() {}
 
 func (x *WechatMinigameGetAck) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[76]
+	mi := &file_admin_remote_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4045,7 +4362,7 @@ func (x *WechatMinigameGetAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WechatMinigameGetAck.ProtoReflect.Descriptor instead.
 func (*WechatMinigameGetAck) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{76}
+	return file_admin_remote_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *WechatMinigameGetAck) GetAppId() string {
@@ -4078,7 +4395,7 @@ type ObserveConfigGetReq struct {
 
 func (x *ObserveConfigGetReq) Reset() {
 	*x = ObserveConfigGetReq{}
-	mi := &file_admin_remote_proto_msgTypes[77]
+	mi := &file_admin_remote_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4090,7 +4407,7 @@ func (x *ObserveConfigGetReq) String() string {
 func (*ObserveConfigGetReq) ProtoMessage() {}
 
 func (x *ObserveConfigGetReq) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[77]
+	mi := &file_admin_remote_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4103,7 +4420,7 @@ func (x *ObserveConfigGetReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObserveConfigGetReq.ProtoReflect.Descriptor instead.
 func (*ObserveConfigGetReq) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{77}
+	return file_admin_remote_proto_rawDescGZIP(), []int{84}
 }
 
 type ObserveConfigGetAck struct {
@@ -4116,7 +4433,7 @@ type ObserveConfigGetAck struct {
 
 func (x *ObserveConfigGetAck) Reset() {
 	*x = ObserveConfigGetAck{}
-	mi := &file_admin_remote_proto_msgTypes[78]
+	mi := &file_admin_remote_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4128,7 +4445,7 @@ func (x *ObserveConfigGetAck) String() string {
 func (*ObserveConfigGetAck) ProtoMessage() {}
 
 func (x *ObserveConfigGetAck) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[78]
+	mi := &file_admin_remote_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4141,7 +4458,7 @@ func (x *ObserveConfigGetAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObserveConfigGetAck.ProtoReflect.Descriptor instead.
 func (*ObserveConfigGetAck) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{78}
+	return file_admin_remote_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *ObserveConfigGetAck) GetTokenSecret() string {
@@ -4167,7 +4484,7 @@ type DiySigningListReq struct {
 
 func (x *DiySigningListReq) Reset() {
 	*x = DiySigningListReq{}
-	mi := &file_admin_remote_proto_msgTypes[79]
+	mi := &file_admin_remote_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4179,7 +4496,7 @@ func (x *DiySigningListReq) String() string {
 func (*DiySigningListReq) ProtoMessage() {}
 
 func (x *DiySigningListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[79]
+	mi := &file_admin_remote_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4192,7 +4509,7 @@ func (x *DiySigningListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiySigningListReq.ProtoReflect.Descriptor instead.
 func (*DiySigningListReq) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{79}
+	return file_admin_remote_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *DiySigningListReq) GetServerType() string {
@@ -4211,7 +4528,7 @@ type DiySigningListAck struct {
 
 func (x *DiySigningListAck) Reset() {
 	*x = DiySigningListAck{}
-	mi := &file_admin_remote_proto_msgTypes[80]
+	mi := &file_admin_remote_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4223,7 +4540,7 @@ func (x *DiySigningListAck) String() string {
 func (*DiySigningListAck) ProtoMessage() {}
 
 func (x *DiySigningListAck) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[80]
+	mi := &file_admin_remote_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4236,7 +4553,7 @@ func (x *DiySigningListAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiySigningListAck.ProtoReflect.Descriptor instead.
 func (*DiySigningListAck) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{80}
+	return file_admin_remote_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *DiySigningListAck) GetRows() []*DiySigningRow {
@@ -4263,7 +4580,7 @@ type DiySigningRow struct {
 
 func (x *DiySigningRow) Reset() {
 	*x = DiySigningRow{}
-	mi := &file_admin_remote_proto_msgTypes[81]
+	mi := &file_admin_remote_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4275,7 +4592,7 @@ func (x *DiySigningRow) String() string {
 func (*DiySigningRow) ProtoMessage() {}
 
 func (x *DiySigningRow) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[81]
+	mi := &file_admin_remote_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4288,7 +4605,7 @@ func (x *DiySigningRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiySigningRow.ProtoReflect.Descriptor instead.
 func (*DiySigningRow) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{81}
+	return file_admin_remote_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *DiySigningRow) GetMatchId() int32 {
@@ -4376,7 +4693,7 @@ type ScheduleSettleReportReq struct {
 
 func (x *ScheduleSettleReportReq) Reset() {
 	*x = ScheduleSettleReportReq{}
-	mi := &file_admin_remote_proto_msgTypes[82]
+	mi := &file_admin_remote_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4388,7 +4705,7 @@ func (x *ScheduleSettleReportReq) String() string {
 func (*ScheduleSettleReportReq) ProtoMessage() {}
 
 func (x *ScheduleSettleReportReq) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[82]
+	mi := &file_admin_remote_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4401,7 +4718,7 @@ func (x *ScheduleSettleReportReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScheduleSettleReportReq.ProtoReflect.Descriptor instead.
 func (*ScheduleSettleReportReq) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{82}
+	return file_admin_remote_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ScheduleSettleReportReq) GetMatchId() int32 {
@@ -4504,7 +4821,7 @@ type ScheduleSettleReportAck struct {
 
 func (x *ScheduleSettleReportAck) Reset() {
 	*x = ScheduleSettleReportAck{}
-	mi := &file_admin_remote_proto_msgTypes[83]
+	mi := &file_admin_remote_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4516,7 +4833,7 @@ func (x *ScheduleSettleReportAck) String() string {
 func (*ScheduleSettleReportAck) ProtoMessage() {}
 
 func (x *ScheduleSettleReportAck) ProtoReflect() protoreflect.Message {
-	mi := &file_admin_remote_proto_msgTypes[83]
+	mi := &file_admin_remote_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4529,7 +4846,7 @@ func (x *ScheduleSettleReportAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScheduleSettleReportAck.ProtoReflect.Descriptor instead.
 func (*ScheduleSettleReportAck) Descriptor() ([]byte, []int) {
-	return file_admin_remote_proto_rawDescGZIP(), []int{83}
+	return file_admin_remote_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *ScheduleSettleReportAck) GetErr() string {
@@ -4765,7 +5082,24 @@ const file_admin_remote_proto_rawDesc = "" +
 	"\vactivity_id\x18\x01 \x01(\x05R\n" +
 	"activityId\"=\n" +
 	"\x11ActivityCfgGetAck\x12(\n" +
-	"\x03row\x18\x01 \x01(\v2\x16.sproto.ActivityCfgRowR\x03row\",\n" +
+	"\x03row\x18\x01 \x01(\v2\x16.sproto.ActivityCfgRowR\x03row\"v\n" +
+	"\rAccountCfgRow\x12\x1d\n" +
+	"\n" +
+	"config_key\x18\x01 \x01(\tR\tconfigKey\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
+	"\acontent\x18\x03 \x01(\tR\acontent\x12\x18\n" +
+	"\aversion\x18\x04 \x01(\x04R\aversion\"\x16\n" +
+	"\x14AccountCfgVersionReq\"0\n" +
+	"\x14AccountCfgVersionAck\x12\x18\n" +
+	"\aversion\x18\x01 \x01(\x04R\aversion\"\x13\n" +
+	"\x11AccountCfgListReq\">\n" +
+	"\x11AccountCfgListAck\x12)\n" +
+	"\x04rows\x18\x01 \x03(\v2\x15.sproto.AccountCfgRowR\x04rows\"1\n" +
+	"\x10AccountCfgGetReq\x12\x1d\n" +
+	"\n" +
+	"config_key\x18\x01 \x01(\tR\tconfigKey\";\n" +
+	"\x10AccountCfgGetAck\x12'\n" +
+	"\x03row\x18\x01 \x01(\v2\x15.sproto.AccountCfgRowR\x03row\",\n" +
 	"\x14ChannelCfgVersionReq\x12\x14\n" +
 	"\x05dummy\x18\x01 \x01(\x04R\x05dummy\"0\n" +
 	"\x14ChannelCfgVersionAck\x12\x18\n" +
@@ -4869,7 +5203,7 @@ func file_admin_remote_proto_rawDescGZIP() []byte {
 	return file_admin_remote_proto_rawDescData
 }
 
-var file_admin_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 86)
+var file_admin_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 93)
 var file_admin_remote_proto_goTypes = []any{
 	(*MatchCfgVersionReq)(nil),      // 0: sproto.MatchCfgVersionReq
 	(*MatchCfgVersionAck)(nil),      // 1: sproto.MatchCfgVersionAck
@@ -4936,27 +5270,34 @@ var file_admin_remote_proto_goTypes = []any{
 	(*ActivityCfgListAck)(nil),      // 62: sproto.ActivityCfgListAck
 	(*ActivityCfgGetReq)(nil),       // 63: sproto.ActivityCfgGetReq
 	(*ActivityCfgGetAck)(nil),       // 64: sproto.ActivityCfgGetAck
-	(*ChannelCfgVersionReq)(nil),    // 65: sproto.ChannelCfgVersionReq
-	(*ChannelCfgVersionAck)(nil),    // 66: sproto.ChannelCfgVersionAck
-	(*ChannelCfgRow)(nil),           // 67: sproto.ChannelCfgRow
-	(*ChannelCfgListReq)(nil),       // 68: sproto.ChannelCfgListReq
-	(*ChannelCfgListAck)(nil),       // 69: sproto.ChannelCfgListAck
-	(*NoticeCfgVersionReq)(nil),     // 70: sproto.NoticeCfgVersionReq
-	(*NoticeCfgVersionAck)(nil),     // 71: sproto.NoticeCfgVersionAck
-	(*NoticeCfgListReq)(nil),        // 72: sproto.NoticeCfgListReq
-	(*NoticeCfgListAck)(nil),        // 73: sproto.NoticeCfgListAck
-	(*NoticeCfgRow)(nil),            // 74: sproto.NoticeCfgRow
-	(*WechatMinigameGetReq)(nil),    // 75: sproto.WechatMinigameGetReq
-	(*WechatMinigameGetAck)(nil),    // 76: sproto.WechatMinigameGetAck
-	(*ObserveConfigGetReq)(nil),     // 77: sproto.ObserveConfigGetReq
-	(*ObserveConfigGetAck)(nil),     // 78: sproto.ObserveConfigGetAck
-	(*DiySigningListReq)(nil),       // 79: sproto.DiySigningListReq
-	(*DiySigningListAck)(nil),       // 80: sproto.DiySigningListAck
-	(*DiySigningRow)(nil),           // 81: sproto.DiySigningRow
-	(*ScheduleSettleReportReq)(nil), // 82: sproto.ScheduleSettleReportReq
-	(*ScheduleSettleReportAck)(nil), // 83: sproto.ScheduleSettleReportAck
-	nil,                             // 84: sproto.ChannelCfgRow.EntriesEntry
-	nil,                             // 85: sproto.ScheduleSettleReportReq.RewardsEntry
+	(*AccountCfgRow)(nil),           // 65: sproto.AccountCfgRow
+	(*AccountCfgVersionReq)(nil),    // 66: sproto.AccountCfgVersionReq
+	(*AccountCfgVersionAck)(nil),    // 67: sproto.AccountCfgVersionAck
+	(*AccountCfgListReq)(nil),       // 68: sproto.AccountCfgListReq
+	(*AccountCfgListAck)(nil),       // 69: sproto.AccountCfgListAck
+	(*AccountCfgGetReq)(nil),        // 70: sproto.AccountCfgGetReq
+	(*AccountCfgGetAck)(nil),        // 71: sproto.AccountCfgGetAck
+	(*ChannelCfgVersionReq)(nil),    // 72: sproto.ChannelCfgVersionReq
+	(*ChannelCfgVersionAck)(nil),    // 73: sproto.ChannelCfgVersionAck
+	(*ChannelCfgRow)(nil),           // 74: sproto.ChannelCfgRow
+	(*ChannelCfgListReq)(nil),       // 75: sproto.ChannelCfgListReq
+	(*ChannelCfgListAck)(nil),       // 76: sproto.ChannelCfgListAck
+	(*NoticeCfgVersionReq)(nil),     // 77: sproto.NoticeCfgVersionReq
+	(*NoticeCfgVersionAck)(nil),     // 78: sproto.NoticeCfgVersionAck
+	(*NoticeCfgListReq)(nil),        // 79: sproto.NoticeCfgListReq
+	(*NoticeCfgListAck)(nil),        // 80: sproto.NoticeCfgListAck
+	(*NoticeCfgRow)(nil),            // 81: sproto.NoticeCfgRow
+	(*WechatMinigameGetReq)(nil),    // 82: sproto.WechatMinigameGetReq
+	(*WechatMinigameGetAck)(nil),    // 83: sproto.WechatMinigameGetAck
+	(*ObserveConfigGetReq)(nil),     // 84: sproto.ObserveConfigGetReq
+	(*ObserveConfigGetAck)(nil),     // 85: sproto.ObserveConfigGetAck
+	(*DiySigningListReq)(nil),       // 86: sproto.DiySigningListReq
+	(*DiySigningListAck)(nil),       // 87: sproto.DiySigningListAck
+	(*DiySigningRow)(nil),           // 88: sproto.DiySigningRow
+	(*ScheduleSettleReportReq)(nil), // 89: sproto.ScheduleSettleReportReq
+	(*ScheduleSettleReportAck)(nil), // 90: sproto.ScheduleSettleReportAck
+	nil,                             // 91: sproto.ChannelCfgRow.EntriesEntry
+	nil,                             // 92: sproto.ScheduleSettleReportReq.RewardsEntry
 }
 var file_admin_remote_proto_depIdxs = []int32{
 	2,  // 0: sproto.MatchCfgListAck.rows:type_name -> sproto.MatchCfgRow
@@ -4976,16 +5317,18 @@ var file_admin_remote_proto_depIdxs = []int32{
 	49, // 14: sproto.DiyResultsReportReq.results:type_name -> sproto.DiyPlayerInfo
 	58, // 15: sproto.ActivityCfgListAck.rows:type_name -> sproto.ActivityCfgRow
 	58, // 16: sproto.ActivityCfgGetAck.row:type_name -> sproto.ActivityCfgRow
-	84, // 17: sproto.ChannelCfgRow.entries:type_name -> sproto.ChannelCfgRow.EntriesEntry
-	67, // 18: sproto.ChannelCfgListAck.rows:type_name -> sproto.ChannelCfgRow
-	74, // 19: sproto.NoticeCfgListAck.rows:type_name -> sproto.NoticeCfgRow
-	81, // 20: sproto.DiySigningListAck.rows:type_name -> sproto.DiySigningRow
-	85, // 21: sproto.ScheduleSettleReportReq.rewards:type_name -> sproto.ScheduleSettleReportReq.RewardsEntry
-	22, // [22:22] is the sub-list for method output_type
-	22, // [22:22] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	65, // 17: sproto.AccountCfgListAck.rows:type_name -> sproto.AccountCfgRow
+	65, // 18: sproto.AccountCfgGetAck.row:type_name -> sproto.AccountCfgRow
+	91, // 19: sproto.ChannelCfgRow.entries:type_name -> sproto.ChannelCfgRow.EntriesEntry
+	74, // 20: sproto.ChannelCfgListAck.rows:type_name -> sproto.ChannelCfgRow
+	81, // 21: sproto.NoticeCfgListAck.rows:type_name -> sproto.NoticeCfgRow
+	88, // 22: sproto.DiySigningListAck.rows:type_name -> sproto.DiySigningRow
+	92, // 23: sproto.ScheduleSettleReportReq.rewards:type_name -> sproto.ScheduleSettleReportReq.RewardsEntry
+	24, // [24:24] is the sub-list for method output_type
+	24, // [24:24] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_admin_remote_proto_init() }
@@ -4999,7 +5342,7 @@ func file_admin_remote_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_admin_remote_proto_rawDesc), len(file_admin_remote_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   86,
+			NumMessages:   93,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
