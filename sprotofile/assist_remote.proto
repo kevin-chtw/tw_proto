@@ -25,6 +25,11 @@ message DiyVenueStartReq {
   int32 match_id = 1;
   int64 tourney_id = 2;
   repeated DiyVenueEntrant entrants = 3;
+  uint64 run_id = 4;
+  uint64 roster_version = 5;
+  int32 player_per_table = 6;
+  repeated string groups = 7;
+  bool venue = 8;
 }
 
 message DiyVenueStartAck {
@@ -89,3 +94,22 @@ message DiyAssistPairConfirmAck {
   string err = 1;
 }
 
+
+// Full snapshots only. Server IDs and sequence numbers are owned by DIY org.
+message DiyVenueSyncReq {
+  int32 match_id = 1;
+  uint64 run_id = 2;
+  uint64 version = 3;
+  string phase = 4;
+  bytes snapshot = 5;
+  int32 player_per_table = 6;
+}
+message DiyVenueSyncAck {
+  uint64 run_id = 1;
+  uint64 version = 2;
+  string server_id = 3;
+  string err = 4;
+}
+message DiyVenueFinishReq {
+  DiyVenueSyncReq final = 1;
+}

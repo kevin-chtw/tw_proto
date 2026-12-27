@@ -42,3 +42,19 @@ message BonusDiyDeleteReq {
 message BonusDiyDeleteAck {
   string err = 1;
 }
+
+message VenueAwardReq {
+  string operation_id = 1;
+  string uid = 2;
+  int32 match_id = 3;
+  int32 rank = 4;
+  string config = 5;
+  string game_type = 6;
+  bool preview = 7;
+  map<int32,int64> items = 8;
+}
+message VenueAwardAck {
+  string operation_id = 1;
+  map<int32,int64> items = 2;
+  string err = 3;
+}

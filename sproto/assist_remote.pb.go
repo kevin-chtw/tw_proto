@@ -188,12 +188,17 @@ func (x *DiyVenueEntrant) GetName() string {
 }
 
 type DiyVenueStartReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	MatchId       int32                  `protobuf:"varint,1,opt,name=match_id,json=matchId,proto3" json:"match_id,omitempty"`
-	TourneyId     int64                  `protobuf:"varint,2,opt,name=tourney_id,json=tourneyId,proto3" json:"tourney_id,omitempty"`
-	Entrants      []*DiyVenueEntrant     `protobuf:"bytes,3,rep,name=entrants,proto3" json:"entrants,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	MatchId        int32                  `protobuf:"varint,1,opt,name=match_id,json=matchId,proto3" json:"match_id,omitempty"`
+	TourneyId      int64                  `protobuf:"varint,2,opt,name=tourney_id,json=tourneyId,proto3" json:"tourney_id,omitempty"`
+	Entrants       []*DiyVenueEntrant     `protobuf:"bytes,3,rep,name=entrants,proto3" json:"entrants,omitempty"`
+	RunId          uint64                 `protobuf:"varint,4,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	RosterVersion  uint64                 `protobuf:"varint,5,opt,name=roster_version,json=rosterVersion,proto3" json:"roster_version,omitempty"`
+	PlayerPerTable int32                  `protobuf:"varint,6,opt,name=player_per_table,json=playerPerTable,proto3" json:"player_per_table,omitempty"`
+	Groups         []string               `protobuf:"bytes,7,rep,name=groups,proto3" json:"groups,omitempty"`
+	Venue          bool                   `protobuf:"varint,8,opt,name=venue,proto3" json:"venue,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *DiyVenueStartReq) Reset() {
@@ -245,6 +250,41 @@ func (x *DiyVenueStartReq) GetEntrants() []*DiyVenueEntrant {
 		return x.Entrants
 	}
 	return nil
+}
+
+func (x *DiyVenueStartReq) GetRunId() uint64 {
+	if x != nil {
+		return x.RunId
+	}
+	return 0
+}
+
+func (x *DiyVenueStartReq) GetRosterVersion() uint64 {
+	if x != nil {
+		return x.RosterVersion
+	}
+	return 0
+}
+
+func (x *DiyVenueStartReq) GetPlayerPerTable() int32 {
+	if x != nil {
+		return x.PlayerPerTable
+	}
+	return 0
+}
+
+func (x *DiyVenueStartReq) GetGroups() []string {
+	if x != nil {
+		return x.Groups
+	}
+	return nil
+}
+
+func (x *DiyVenueStartReq) GetVenue() bool {
+	if x != nil {
+		return x.Venue
+	}
+	return false
 }
 
 type DiyVenueStartAck struct {
@@ -887,6 +927,203 @@ func (x *DiyAssistPairConfirmAck) GetErr() string {
 	return ""
 }
 
+// Full snapshots only. Server IDs and sequence numbers are owned by DIY org.
+type DiyVenueSyncReq struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	MatchId        int32                  `protobuf:"varint,1,opt,name=match_id,json=matchId,proto3" json:"match_id,omitempty"`
+	RunId          uint64                 `protobuf:"varint,2,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	Version        uint64                 `protobuf:"varint,3,opt,name=version,proto3" json:"version,omitempty"`
+	Phase          string                 `protobuf:"bytes,4,opt,name=phase,proto3" json:"phase,omitempty"`
+	Snapshot       []byte                 `protobuf:"bytes,5,opt,name=snapshot,proto3" json:"snapshot,omitempty"`
+	PlayerPerTable int32                  `protobuf:"varint,6,opt,name=player_per_table,json=playerPerTable,proto3" json:"player_per_table,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *DiyVenueSyncReq) Reset() {
+	*x = DiyVenueSyncReq{}
+	mi := &file_assist_remote_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DiyVenueSyncReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DiyVenueSyncReq) ProtoMessage() {}
+
+func (x *DiyVenueSyncReq) ProtoReflect() protoreflect.Message {
+	mi := &file_assist_remote_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DiyVenueSyncReq.ProtoReflect.Descriptor instead.
+func (*DiyVenueSyncReq) Descriptor() ([]byte, []int) {
+	return file_assist_remote_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *DiyVenueSyncReq) GetMatchId() int32 {
+	if x != nil {
+		return x.MatchId
+	}
+	return 0
+}
+
+func (x *DiyVenueSyncReq) GetRunId() uint64 {
+	if x != nil {
+		return x.RunId
+	}
+	return 0
+}
+
+func (x *DiyVenueSyncReq) GetVersion() uint64 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *DiyVenueSyncReq) GetPhase() string {
+	if x != nil {
+		return x.Phase
+	}
+	return ""
+}
+
+func (x *DiyVenueSyncReq) GetSnapshot() []byte {
+	if x != nil {
+		return x.Snapshot
+	}
+	return nil
+}
+
+func (x *DiyVenueSyncReq) GetPlayerPerTable() int32 {
+	if x != nil {
+		return x.PlayerPerTable
+	}
+	return 0
+}
+
+type DiyVenueSyncAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RunId         uint64                 `protobuf:"varint,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	Version       uint64                 `protobuf:"varint,2,opt,name=version,proto3" json:"version,omitempty"`
+	ServerId      string                 `protobuf:"bytes,3,opt,name=server_id,json=serverId,proto3" json:"server_id,omitempty"`
+	Err           string                 `protobuf:"bytes,4,opt,name=err,proto3" json:"err,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DiyVenueSyncAck) Reset() {
+	*x = DiyVenueSyncAck{}
+	mi := &file_assist_remote_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DiyVenueSyncAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DiyVenueSyncAck) ProtoMessage() {}
+
+func (x *DiyVenueSyncAck) ProtoReflect() protoreflect.Message {
+	mi := &file_assist_remote_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DiyVenueSyncAck.ProtoReflect.Descriptor instead.
+func (*DiyVenueSyncAck) Descriptor() ([]byte, []int) {
+	return file_assist_remote_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *DiyVenueSyncAck) GetRunId() uint64 {
+	if x != nil {
+		return x.RunId
+	}
+	return 0
+}
+
+func (x *DiyVenueSyncAck) GetVersion() uint64 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *DiyVenueSyncAck) GetServerId() string {
+	if x != nil {
+		return x.ServerId
+	}
+	return ""
+}
+
+func (x *DiyVenueSyncAck) GetErr() string {
+	if x != nil {
+		return x.Err
+	}
+	return ""
+}
+
+type DiyVenueFinishReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Final         *DiyVenueSyncReq       `protobuf:"bytes,1,opt,name=final,proto3" json:"final,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DiyVenueFinishReq) Reset() {
+	*x = DiyVenueFinishReq{}
+	mi := &file_assist_remote_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DiyVenueFinishReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DiyVenueFinishReq) ProtoMessage() {}
+
+func (x *DiyVenueFinishReq) ProtoReflect() protoreflect.Message {
+	mi := &file_assist_remote_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DiyVenueFinishReq.ProtoReflect.Descriptor instead.
+func (*DiyVenueFinishReq) Descriptor() ([]byte, []int) {
+	return file_assist_remote_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *DiyVenueFinishReq) GetFinal() *DiyVenueSyncReq {
+	if x != nil {
+		return x.Final
+	}
+	return nil
+}
+
 var File_assist_remote_proto protoreflect.FileDescriptor
 
 const file_assist_remote_proto_rawDesc = "" +
@@ -901,12 +1138,17 @@ const file_assist_remote_proto_rawDesc = "" +
 	"\x03err\x18\x04 \x01(\tR\x03err\"5\n" +
 	"\x0fDiyVenueEntrant\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\"\x81\x01\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"\x97\x02\n" +
 	"\x10DiyVenueStartReq\x12\x19\n" +
 	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\x12\x1d\n" +
 	"\n" +
 	"tourney_id\x18\x02 \x01(\x03R\ttourneyId\x123\n" +
-	"\bentrants\x18\x03 \x03(\v2\x17.sproto.DiyVenueEntrantR\bentrants\"<\n" +
+	"\bentrants\x18\x03 \x03(\v2\x17.sproto.DiyVenueEntrantR\bentrants\x12\x15\n" +
+	"\x06run_id\x18\x04 \x01(\x04R\x05runId\x12%\n" +
+	"\x0eroster_version\x18\x05 \x01(\x04R\rrosterVersion\x12(\n" +
+	"\x10player_per_table\x18\x06 \x01(\x05R\x0eplayerPerTable\x12\x16\n" +
+	"\x06groups\x18\a \x03(\tR\x06groups\x12\x14\n" +
+	"\x05venue\x18\b \x01(\bR\x05venue\"<\n" +
 	"\x10DiyVenueStartAck\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status\x12\x10\n" +
 	"\x03err\x18\x02 \x01(\tR\x03err\"e\n" +
@@ -944,7 +1186,21 @@ const file_assist_remote_proto_rawDesc = "" +
 	"\x03uid\x18\x02 \x01(\tR\x03uid\x12\x1b\n" +
 	"\tinvite_id\x18\x03 \x01(\tR\binviteId\"+\n" +
 	"\x17DiyAssistPairConfirmAck\x12\x10\n" +
-	"\x03err\x18\x01 \x01(\tR\x03errB\vZ\t../sprotob\x06proto3"
+	"\x03err\x18\x01 \x01(\tR\x03err\"\xb9\x01\n" +
+	"\x0fDiyVenueSyncReq\x12\x19\n" +
+	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\x12\x15\n" +
+	"\x06run_id\x18\x02 \x01(\x04R\x05runId\x12\x18\n" +
+	"\aversion\x18\x03 \x01(\x04R\aversion\x12\x14\n" +
+	"\x05phase\x18\x04 \x01(\tR\x05phase\x12\x1a\n" +
+	"\bsnapshot\x18\x05 \x01(\fR\bsnapshot\x12(\n" +
+	"\x10player_per_table\x18\x06 \x01(\x05R\x0eplayerPerTable\"q\n" +
+	"\x0fDiyVenueSyncAck\x12\x15\n" +
+	"\x06run_id\x18\x01 \x01(\x04R\x05runId\x12\x18\n" +
+	"\aversion\x18\x02 \x01(\x04R\aversion\x12\x1b\n" +
+	"\tserver_id\x18\x03 \x01(\tR\bserverId\x12\x10\n" +
+	"\x03err\x18\x04 \x01(\tR\x03err\"B\n" +
+	"\x11DiyVenueFinishReq\x12-\n" +
+	"\x05final\x18\x01 \x01(\v2\x17.sproto.DiyVenueSyncReqR\x05finalB\vZ\t../sprotob\x06proto3"
 
 var (
 	file_assist_remote_proto_rawDescOnce sync.Once
@@ -958,7 +1214,7 @@ func file_assist_remote_proto_rawDescGZIP() []byte {
 	return file_assist_remote_proto_rawDescData
 }
 
-var file_assist_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_assist_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
 var file_assist_remote_proto_goTypes = []any{
 	(*AssistWxLoginReq)(nil),        // 0: sproto.AssistWxLoginReq
 	(*AssistWxLoginAck)(nil),        // 1: sproto.AssistWxLoginAck
@@ -976,15 +1232,19 @@ var file_assist_remote_proto_goTypes = []any{
 	(*DiyAssistPairInviteAck)(nil),  // 13: sproto.DiyAssistPairInviteAck
 	(*DiyAssistPairConfirmReq)(nil), // 14: sproto.DiyAssistPairConfirmReq
 	(*DiyAssistPairConfirmAck)(nil), // 15: sproto.DiyAssistPairConfirmAck
+	(*DiyVenueSyncReq)(nil),         // 16: sproto.DiyVenueSyncReq
+	(*DiyVenueSyncAck)(nil),         // 17: sproto.DiyVenueSyncAck
+	(*DiyVenueFinishReq)(nil),       // 18: sproto.DiyVenueFinishReq
 }
 var file_assist_remote_proto_depIdxs = []int32{
-	2, // 0: sproto.DiyVenueStartReq.entrants:type_name -> sproto.DiyVenueEntrant
-	5, // 1: sproto.DiyManualScoreReq.scores:type_name -> sproto.DiySeatScore
-	2, // [2:2] is the sub-list for method output_type
-	2, // [2:2] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	2,  // 0: sproto.DiyVenueStartReq.entrants:type_name -> sproto.DiyVenueEntrant
+	5,  // 1: sproto.DiyManualScoreReq.scores:type_name -> sproto.DiySeatScore
+	16, // 2: sproto.DiyVenueFinishReq.final:type_name -> sproto.DiyVenueSyncReq
+	3,  // [3:3] is the sub-list for method output_type
+	3,  // [3:3] is the sub-list for method input_type
+	3,  // [3:3] is the sub-list for extension type_name
+	3,  // [3:3] is the sub-list for extension extendee
+	0,  // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_assist_remote_proto_init() }
@@ -998,7 +1258,7 @@ func file_assist_remote_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_assist_remote_proto_rawDesc), len(file_assist_remote_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   16,
+			NumMessages:   19,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

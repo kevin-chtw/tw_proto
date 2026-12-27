@@ -490,6 +490,166 @@ func (x *BonusDiyDeleteAck) GetErr() string {
 	return ""
 }
 
+type VenueAwardReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OperationId   string                 `protobuf:"bytes,1,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	Uid           string                 `protobuf:"bytes,2,opt,name=uid,proto3" json:"uid,omitempty"`
+	MatchId       int32                  `protobuf:"varint,3,opt,name=match_id,json=matchId,proto3" json:"match_id,omitempty"`
+	Rank          int32                  `protobuf:"varint,4,opt,name=rank,proto3" json:"rank,omitempty"`
+	Config        string                 `protobuf:"bytes,5,opt,name=config,proto3" json:"config,omitempty"`
+	GameType      string                 `protobuf:"bytes,6,opt,name=game_type,json=gameType,proto3" json:"game_type,omitempty"`
+	Preview       bool                   `protobuf:"varint,7,opt,name=preview,proto3" json:"preview,omitempty"`
+	Items         map[int32]int64        `protobuf:"bytes,8,rep,name=items,proto3" json:"items,omitempty" protobuf_key:"varint,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VenueAwardReq) Reset() {
+	*x = VenueAwardReq{}
+	mi := &file_bonus_remote_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VenueAwardReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VenueAwardReq) ProtoMessage() {}
+
+func (x *VenueAwardReq) ProtoReflect() protoreflect.Message {
+	mi := &file_bonus_remote_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VenueAwardReq.ProtoReflect.Descriptor instead.
+func (*VenueAwardReq) Descriptor() ([]byte, []int) {
+	return file_bonus_remote_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *VenueAwardReq) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+func (x *VenueAwardReq) GetUid() string {
+	if x != nil {
+		return x.Uid
+	}
+	return ""
+}
+
+func (x *VenueAwardReq) GetMatchId() int32 {
+	if x != nil {
+		return x.MatchId
+	}
+	return 0
+}
+
+func (x *VenueAwardReq) GetRank() int32 {
+	if x != nil {
+		return x.Rank
+	}
+	return 0
+}
+
+func (x *VenueAwardReq) GetConfig() string {
+	if x != nil {
+		return x.Config
+	}
+	return ""
+}
+
+func (x *VenueAwardReq) GetGameType() string {
+	if x != nil {
+		return x.GameType
+	}
+	return ""
+}
+
+func (x *VenueAwardReq) GetPreview() bool {
+	if x != nil {
+		return x.Preview
+	}
+	return false
+}
+
+func (x *VenueAwardReq) GetItems() map[int32]int64 {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type VenueAwardAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OperationId   string                 `protobuf:"bytes,1,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	Items         map[int32]int64        `protobuf:"bytes,2,rep,name=items,proto3" json:"items,omitempty" protobuf_key:"varint,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	Err           string                 `protobuf:"bytes,3,opt,name=err,proto3" json:"err,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VenueAwardAck) Reset() {
+	*x = VenueAwardAck{}
+	mi := &file_bonus_remote_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VenueAwardAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VenueAwardAck) ProtoMessage() {}
+
+func (x *VenueAwardAck) ProtoReflect() protoreflect.Message {
+	mi := &file_bonus_remote_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VenueAwardAck.ProtoReflect.Descriptor instead.
+func (*VenueAwardAck) Descriptor() ([]byte, []int) {
+	return file_bonus_remote_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *VenueAwardAck) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+func (x *VenueAwardAck) GetItems() map[int32]int64 {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *VenueAwardAck) GetErr() string {
+	if x != nil {
+		return x.Err
+	}
+	return ""
+}
+
 var File_bonus_remote_proto protoreflect.FileDescriptor
 
 const file_bonus_remote_proto_rawDesc = "" +
@@ -535,7 +695,28 @@ const file_bonus_remote_proto_rawDesc = "" +
 	"\x11BonusDiyDeleteReq\x12\x19\n" +
 	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\"%\n" +
 	"\x11BonusDiyDeleteAck\x12\x10\n" +
-	"\x03err\x18\x01 \x01(\tR\x03errB\vZ\t../sprotob\x06proto3"
+	"\x03err\x18\x01 \x01(\tR\x03err\"\xb4\x02\n" +
+	"\rVenueAwardReq\x12!\n" +
+	"\foperation_id\x18\x01 \x01(\tR\voperationId\x12\x10\n" +
+	"\x03uid\x18\x02 \x01(\tR\x03uid\x12\x19\n" +
+	"\bmatch_id\x18\x03 \x01(\x05R\amatchId\x12\x12\n" +
+	"\x04rank\x18\x04 \x01(\x05R\x04rank\x12\x16\n" +
+	"\x06config\x18\x05 \x01(\tR\x06config\x12\x1b\n" +
+	"\tgame_type\x18\x06 \x01(\tR\bgameType\x12\x18\n" +
+	"\apreview\x18\a \x01(\bR\apreview\x126\n" +
+	"\x05items\x18\b \x03(\v2 .sproto.VenueAwardReq.ItemsEntryR\x05items\x1a8\n" +
+	"\n" +
+	"ItemsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01\"\xb6\x01\n" +
+	"\rVenueAwardAck\x12!\n" +
+	"\foperation_id\x18\x01 \x01(\tR\voperationId\x126\n" +
+	"\x05items\x18\x02 \x03(\v2 .sproto.VenueAwardAck.ItemsEntryR\x05items\x12\x10\n" +
+	"\x03err\x18\x03 \x01(\tR\x03err\x1a8\n" +
+	"\n" +
+	"ItemsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01B\vZ\t../sprotob\x06proto3"
 
 var (
 	file_bonus_remote_proto_rawDescOnce sync.Once
@@ -549,7 +730,7 @@ func file_bonus_remote_proto_rawDescGZIP() []byte {
 	return file_bonus_remote_proto_rawDescData
 }
 
-var file_bonus_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_bonus_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_bonus_remote_proto_goTypes = []any{
 	(*BonusReq)(nil),          // 0: sproto.BonusReq
 	(*BonusLevel)(nil),        // 1: sproto.BonusLevel
@@ -560,20 +741,26 @@ var file_bonus_remote_proto_goTypes = []any{
 	(*BonusDiyUpsertAck)(nil), // 6: sproto.BonusDiyUpsertAck
 	(*BonusDiyDeleteReq)(nil), // 7: sproto.BonusDiyDeleteReq
 	(*BonusDiyDeleteAck)(nil), // 8: sproto.BonusDiyDeleteAck
-	nil,                       // 9: sproto.BonusLevel.BonusEntry
-	nil,                       // 10: sproto.BonusAck.BonusEntry
-	nil,                       // 11: sproto.BonusAck.NextBonusEntry
+	(*VenueAwardReq)(nil),     // 9: sproto.VenueAwardReq
+	(*VenueAwardAck)(nil),     // 10: sproto.VenueAwardAck
+	nil,                       // 11: sproto.BonusLevel.BonusEntry
+	nil,                       // 12: sproto.BonusAck.BonusEntry
+	nil,                       // 13: sproto.BonusAck.NextBonusEntry
+	nil,                       // 14: sproto.VenueAwardReq.ItemsEntry
+	nil,                       // 15: sproto.VenueAwardAck.ItemsEntry
 }
 var file_bonus_remote_proto_depIdxs = []int32{
-	9,  // 0: sproto.BonusLevel.bonus:type_name -> sproto.BonusLevel.BonusEntry
-	10, // 1: sproto.BonusAck.bonus:type_name -> sproto.BonusAck.BonusEntry
-	11, // 2: sproto.BonusAck.next_bonus:type_name -> sproto.BonusAck.NextBonusEntry
+	11, // 0: sproto.BonusLevel.bonus:type_name -> sproto.BonusLevel.BonusEntry
+	12, // 1: sproto.BonusAck.bonus:type_name -> sproto.BonusAck.BonusEntry
+	13, // 2: sproto.BonusAck.next_bonus:type_name -> sproto.BonusAck.NextBonusEntry
 	1,  // 3: sproto.BonusAck.bonus_levels:type_name -> sproto.BonusLevel
-	4,  // [4:4] is the sub-list for method output_type
-	4,  // [4:4] is the sub-list for method input_type
-	4,  // [4:4] is the sub-list for extension type_name
-	4,  // [4:4] is the sub-list for extension extendee
-	0,  // [0:4] is the sub-list for field type_name
+	14, // 4: sproto.VenueAwardReq.items:type_name -> sproto.VenueAwardReq.ItemsEntry
+	15, // 5: sproto.VenueAwardAck.items:type_name -> sproto.VenueAwardAck.ItemsEntry
+	6,  // [6:6] is the sub-list for method output_type
+	6,  // [6:6] is the sub-list for method input_type
+	6,  // [6:6] is the sub-list for extension type_name
+	6,  // [6:6] is the sub-list for extension extendee
+	0,  // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_bonus_remote_proto_init() }
@@ -587,7 +774,7 @@ func file_bonus_remote_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_bonus_remote_proto_rawDesc), len(file_bonus_remote_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
