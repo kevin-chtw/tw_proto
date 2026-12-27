@@ -330,3 +330,16 @@ message TextSecCheckAck {
   int32 label = 2;
   string replaced_content = 3;
 }
+
+// 办赛助手个人中心：把微信授权拿到的昵称/头像覆盖写回玩家资料。
+message SetPlayerProfileReq {
+  string uid = 1;
+  string nickname = 2;
+  string avatar = 3;
+}
+
+message SetPlayerProfileAck {
+  string err = 1;
+  string nickname = 2;
+  string avatar = 3;
+}

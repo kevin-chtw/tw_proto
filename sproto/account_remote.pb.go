@@ -3216,6 +3216,127 @@ func (x *TextSecCheckAck) GetReplacedContent() string {
 	return ""
 }
 
+// 办赛助手个人中心：把微信授权拿到的昵称/头像覆盖写回玩家资料。
+type SetPlayerProfileReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Uid           string                 `protobuf:"bytes,1,opt,name=uid,proto3" json:"uid,omitempty"`
+	Nickname      string                 `protobuf:"bytes,2,opt,name=nickname,proto3" json:"nickname,omitempty"`
+	Avatar        string                 `protobuf:"bytes,3,opt,name=avatar,proto3" json:"avatar,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetPlayerProfileReq) Reset() {
+	*x = SetPlayerProfileReq{}
+	mi := &file_account_remote_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetPlayerProfileReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetPlayerProfileReq) ProtoMessage() {}
+
+func (x *SetPlayerProfileReq) ProtoReflect() protoreflect.Message {
+	mi := &file_account_remote_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetPlayerProfileReq.ProtoReflect.Descriptor instead.
+func (*SetPlayerProfileReq) Descriptor() ([]byte, []int) {
+	return file_account_remote_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *SetPlayerProfileReq) GetUid() string {
+	if x != nil {
+		return x.Uid
+	}
+	return ""
+}
+
+func (x *SetPlayerProfileReq) GetNickname() string {
+	if x != nil {
+		return x.Nickname
+	}
+	return ""
+}
+
+func (x *SetPlayerProfileReq) GetAvatar() string {
+	if x != nil {
+		return x.Avatar
+	}
+	return ""
+}
+
+type SetPlayerProfileAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Err           string                 `protobuf:"bytes,1,opt,name=err,proto3" json:"err,omitempty"`
+	Nickname      string                 `protobuf:"bytes,2,opt,name=nickname,proto3" json:"nickname,omitempty"`
+	Avatar        string                 `protobuf:"bytes,3,opt,name=avatar,proto3" json:"avatar,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetPlayerProfileAck) Reset() {
+	*x = SetPlayerProfileAck{}
+	mi := &file_account_remote_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetPlayerProfileAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetPlayerProfileAck) ProtoMessage() {}
+
+func (x *SetPlayerProfileAck) ProtoReflect() protoreflect.Message {
+	mi := &file_account_remote_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetPlayerProfileAck.ProtoReflect.Descriptor instead.
+func (*SetPlayerProfileAck) Descriptor() ([]byte, []int) {
+	return file_account_remote_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *SetPlayerProfileAck) GetErr() string {
+	if x != nil {
+		return x.Err
+	}
+	return ""
+}
+
+func (x *SetPlayerProfileAck) GetNickname() string {
+	if x != nil {
+		return x.Nickname
+	}
+	return ""
+}
+
+func (x *SetPlayerProfileAck) GetAvatar() string {
+	if x != nil {
+		return x.Avatar
+	}
+	return ""
+}
+
 var File_account_remote_proto protoreflect.FileDescriptor
 
 const file_account_remote_proto_rawDesc = "" +
@@ -3475,7 +3596,15 @@ const file_account_remote_proto_rawDesc = "" +
 	"\x0fTextSecCheckAck\x12\x18\n" +
 	"\asuggest\x18\x01 \x01(\tR\asuggest\x12\x14\n" +
 	"\x05label\x18\x02 \x01(\x05R\x05label\x12)\n" +
-	"\x10replaced_content\x18\x03 \x01(\tR\x0freplacedContentB\vZ\t../sprotob\x06proto3"
+	"\x10replaced_content\x18\x03 \x01(\tR\x0freplacedContent\"[\n" +
+	"\x13SetPlayerProfileReq\x12\x10\n" +
+	"\x03uid\x18\x01 \x01(\tR\x03uid\x12\x1a\n" +
+	"\bnickname\x18\x02 \x01(\tR\bnickname\x12\x16\n" +
+	"\x06avatar\x18\x03 \x01(\tR\x06avatar\"[\n" +
+	"\x13SetPlayerProfileAck\x12\x10\n" +
+	"\x03err\x18\x01 \x01(\tR\x03err\x12\x1a\n" +
+	"\bnickname\x18\x02 \x01(\tR\bnickname\x12\x16\n" +
+	"\x06avatar\x18\x03 \x01(\tR\x06avatarB\vZ\t../sprotob\x06proto3"
 
 var (
 	file_account_remote_proto_rawDescOnce sync.Once
@@ -3489,7 +3618,7 @@ func file_account_remote_proto_rawDescGZIP() []byte {
 	return file_account_remote_proto_rawDescData
 }
 
-var file_account_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 65)
+var file_account_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 67)
 var file_account_remote_proto_goTypes = []any{
 	(*AccountReq)(nil),           // 0: sproto.AccountReq
 	(*AccountAck)(nil),           // 1: sproto.AccountAck
@@ -3546,35 +3675,37 @@ var file_account_remote_proto_goTypes = []any{
 	(*DdzAwardAck)(nil),          // 52: sproto.DdzAwardAck
 	(*TextSecCheckReq)(nil),      // 53: sproto.TextSecCheckReq
 	(*TextSecCheckAck)(nil),      // 54: sproto.TextSecCheckAck
-	nil,                          // 55: sproto.PlayerInfoAck.ItemsEntry
-	nil,                          // 56: sproto.PlayerInfoAck.EquippedEntry
-	nil,                          // 57: sproto.ChangeItemsReq.ItemsEntry
-	nil,                          // 58: sproto.ChangeItemsAck.ItemsEntry
-	nil,                          // 59: sproto.FeeChangeReq.FeeEntry
-	nil,                          // 60: sproto.FeeChangeAck.ItemsEntry
-	nil,                          // 61: sproto.PhysOrdAdminRow.ItemsEntry
-	nil,                          // 62: sproto.VirtOrdAdminRow.ItemsEntry
-	nil,                          // 63: sproto.DdzAwardReq.ItemsEntry
-	nil,                          // 64: sproto.DdzAwardAck.BalancesEntry
-	(*anypb.Any)(nil),            // 65: google.protobuf.Any
+	(*SetPlayerProfileReq)(nil),  // 55: sproto.SetPlayerProfileReq
+	(*SetPlayerProfileAck)(nil),  // 56: sproto.SetPlayerProfileAck
+	nil,                          // 57: sproto.PlayerInfoAck.ItemsEntry
+	nil,                          // 58: sproto.PlayerInfoAck.EquippedEntry
+	nil,                          // 59: sproto.ChangeItemsReq.ItemsEntry
+	nil,                          // 60: sproto.ChangeItemsAck.ItemsEntry
+	nil,                          // 61: sproto.FeeChangeReq.FeeEntry
+	nil,                          // 62: sproto.FeeChangeAck.ItemsEntry
+	nil,                          // 63: sproto.PhysOrdAdminRow.ItemsEntry
+	nil,                          // 64: sproto.VirtOrdAdminRow.ItemsEntry
+	nil,                          // 65: sproto.DdzAwardReq.ItemsEntry
+	nil,                          // 66: sproto.DdzAwardAck.BalancesEntry
+	(*anypb.Any)(nil),            // 67: google.protobuf.Any
 }
 var file_account_remote_proto_depIdxs = []int32{
-	65, // 0: sproto.AccountReq.req:type_name -> google.protobuf.Any
-	65, // 1: sproto.AccountAck.ack:type_name -> google.protobuf.Any
+	67, // 0: sproto.AccountReq.req:type_name -> google.protobuf.Any
+	67, // 1: sproto.AccountAck.ack:type_name -> google.protobuf.Any
 	5,  // 2: sproto.GetBotsAck.bots:type_name -> sproto.BotLease
-	55, // 3: sproto.PlayerInfoAck.items:type_name -> sproto.PlayerInfoAck.ItemsEntry
-	56, // 4: sproto.PlayerInfoAck.equipped:type_name -> sproto.PlayerInfoAck.EquippedEntry
-	57, // 5: sproto.ChangeItemsReq.items:type_name -> sproto.ChangeItemsReq.ItemsEntry
-	58, // 6: sproto.ChangeItemsAck.items:type_name -> sproto.ChangeItemsAck.ItemsEntry
-	59, // 7: sproto.FeeChangeReq.fee:type_name -> sproto.FeeChangeReq.FeeEntry
-	60, // 8: sproto.FeeChangeAck.items:type_name -> sproto.FeeChangeAck.ItemsEntry
-	61, // 9: sproto.PhysOrdAdminRow.items:type_name -> sproto.PhysOrdAdminRow.ItemsEntry
+	57, // 3: sproto.PlayerInfoAck.items:type_name -> sproto.PlayerInfoAck.ItemsEntry
+	58, // 4: sproto.PlayerInfoAck.equipped:type_name -> sproto.PlayerInfoAck.EquippedEntry
+	59, // 5: sproto.ChangeItemsReq.items:type_name -> sproto.ChangeItemsReq.ItemsEntry
+	60, // 6: sproto.ChangeItemsAck.items:type_name -> sproto.ChangeItemsAck.ItemsEntry
+	61, // 7: sproto.FeeChangeReq.fee:type_name -> sproto.FeeChangeReq.FeeEntry
+	62, // 8: sproto.FeeChangeAck.items:type_name -> sproto.FeeChangeAck.ItemsEntry
+	63, // 9: sproto.PhysOrdAdminRow.items:type_name -> sproto.PhysOrdAdminRow.ItemsEntry
 	30, // 10: sproto.PhysOrdAdminListAck.rows:type_name -> sproto.PhysOrdAdminRow
-	62, // 11: sproto.VirtOrdAdminRow.items:type_name -> sproto.VirtOrdAdminRow.ItemsEntry
+	64, // 11: sproto.VirtOrdAdminRow.items:type_name -> sproto.VirtOrdAdminRow.ItemsEntry
 	33, // 12: sproto.VirtOrdAdminListAck.rows:type_name -> sproto.VirtOrdAdminRow
 	38, // 13: sproto.CoinBillAdminListAck.rows:type_name -> sproto.CoinBillAdminRow
-	63, // 14: sproto.DdzAwardReq.items:type_name -> sproto.DdzAwardReq.ItemsEntry
-	64, // 15: sproto.DdzAwardAck.balances:type_name -> sproto.DdzAwardAck.BalancesEntry
+	65, // 14: sproto.DdzAwardReq.items:type_name -> sproto.DdzAwardReq.ItemsEntry
+	66, // 15: sproto.DdzAwardAck.balances:type_name -> sproto.DdzAwardAck.BalancesEntry
 	16, // [16:16] is the sub-list for method output_type
 	16, // [16:16] is the sub-list for method input_type
 	16, // [16:16] is the sub-list for extension type_name
@@ -3593,7 +3724,7 @@ func file_account_remote_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_account_remote_proto_rawDesc), len(file_account_remote_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   65,
+			NumMessages:   67,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
