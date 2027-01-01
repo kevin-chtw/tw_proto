@@ -201,6 +201,9 @@ type DuplexLoadReq struct {
 	DeckCount     int32                  `protobuf:"varint,4,opt,name=deck_count,json=deckCount,proto3" json:"deck_count,omitempty"`
 	Teams         []*DuplexTeam          `protobuf:"bytes,5,rep,name=teams,proto3" json:"teams,omitempty"`
 	Pairs         []*DuplexPair          `protobuf:"bytes,6,rep,name=pairs,proto3" json:"pairs,omitempty"`
+	RunId         uint64                 `protobuf:"varint,7,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	Round         int32                  `protobuf:"varint,8,opt,name=round,proto3" json:"round,omitempty"`
+	PerTable      int32                  `protobuf:"varint,9,opt,name=per_table,json=perTable,proto3" json:"per_table,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -275,6 +278,27 @@ func (x *DuplexLoadReq) GetPairs() []*DuplexPair {
 		return x.Pairs
 	}
 	return nil
+}
+
+func (x *DuplexLoadReq) GetRunId() uint64 {
+	if x != nil {
+		return x.RunId
+	}
+	return 0
+}
+
+func (x *DuplexLoadReq) GetRound() int32 {
+	if x != nil {
+		return x.Round
+	}
+	return 0
+}
+
+func (x *DuplexLoadReq) GetPerTable() int32 {
+	if x != nil {
+		return x.PerTable
+	}
+	return 0
 }
 
 type DuplexLoadAck struct {
@@ -444,6 +468,8 @@ func (x *DuplexMemberAck) GetErr() string {
 type DuplexStartReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	MatchId       int32                  `protobuf:"varint,1,opt,name=match_id,json=matchId,proto3" json:"match_id,omitempty"`
+	RunId         uint64                 `protobuf:"varint,2,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	Round         int32                  `protobuf:"varint,3,opt,name=round,proto3" json:"round,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -481,6 +507,20 @@ func (*DuplexStartReq) Descriptor() ([]byte, []int) {
 func (x *DuplexStartReq) GetMatchId() int32 {
 	if x != nil {
 		return x.MatchId
+	}
+	return 0
+}
+
+func (x *DuplexStartReq) GetRunId() uint64 {
+	if x != nil {
+		return x.RunId
+	}
+	return 0
+}
+
+func (x *DuplexStartReq) GetRound() int32 {
+	if x != nil {
+		return x.Round
 	}
 	return 0
 }
@@ -762,6 +802,10 @@ type DuplexStatusAck struct {
 	Err           string                 `protobuf:"bytes,1,opt,name=err,proto3" json:"err,omitempty"`
 	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
 	Seats         []*DuplexStatusSeat    `protobuf:"bytes,3,rep,name=seats,proto3" json:"seats,omitempty"`
+	RunId         uint64                 `protobuf:"varint,4,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	Round         int32                  `protobuf:"varint,5,opt,name=round,proto3" json:"round,omitempty"`
+	Results       []*DuplexResult        `protobuf:"bytes,6,rep,name=results,proto3" json:"results,omitempty"`
+	Complete      bool                   `protobuf:"varint,7,opt,name=complete,proto3" json:"complete,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -817,6 +861,118 @@ func (x *DuplexStatusAck) GetSeats() []*DuplexStatusSeat {
 	return nil
 }
 
+func (x *DuplexStatusAck) GetRunId() uint64 {
+	if x != nil {
+		return x.RunId
+	}
+	return 0
+}
+
+func (x *DuplexStatusAck) GetRound() int32 {
+	if x != nil {
+		return x.Round
+	}
+	return 0
+}
+
+func (x *DuplexStatusAck) GetResults() []*DuplexResult {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+func (x *DuplexStatusAck) GetComplete() bool {
+	if x != nil {
+		return x.Complete
+	}
+	return false
+}
+
+type DuplexResult struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Pairing       int32                  `protobuf:"varint,1,opt,name=pairing,proto3" json:"pairing,omitempty"`
+	Side          string                 `protobuf:"bytes,2,opt,name=side,proto3" json:"side,omitempty"`
+	Board         int32                  `protobuf:"varint,3,opt,name=board,proto3" json:"board,omitempty"`
+	Version       int32                  `protobuf:"varint,4,opt,name=version,proto3" json:"version,omitempty"`
+	Scores        []int64                `protobuf:"varint,5,rep,packed,name=scores,proto3" json:"scores,omitempty"`
+	Session       string                 `protobuf:"bytes,6,opt,name=session,proto3" json:"session,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DuplexResult) Reset() {
+	*x = DuplexResult{}
+	mi := &file_duplex_remote_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DuplexResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DuplexResult) ProtoMessage() {}
+
+func (x *DuplexResult) ProtoReflect() protoreflect.Message {
+	mi := &file_duplex_remote_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DuplexResult.ProtoReflect.Descriptor instead.
+func (*DuplexResult) Descriptor() ([]byte, []int) {
+	return file_duplex_remote_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *DuplexResult) GetPairing() int32 {
+	if x != nil {
+		return x.Pairing
+	}
+	return 0
+}
+
+func (x *DuplexResult) GetSide() string {
+	if x != nil {
+		return x.Side
+	}
+	return ""
+}
+
+func (x *DuplexResult) GetBoard() int32 {
+	if x != nil {
+		return x.Board
+	}
+	return 0
+}
+
+func (x *DuplexResult) GetVersion() int32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *DuplexResult) GetScores() []int64 {
+	if x != nil {
+		return x.Scores
+	}
+	return nil
+}
+
+func (x *DuplexResult) GetSession() string {
+	if x != nil {
+		return x.Session
+	}
+	return ""
+}
+
 type DuplexLockReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	MatchId       int32                  `protobuf:"varint,1,opt,name=match_id,json=matchId,proto3" json:"match_id,omitempty"`
@@ -826,7 +982,7 @@ type DuplexLockReq struct {
 
 func (x *DuplexLockReq) Reset() {
 	*x = DuplexLockReq{}
-	mi := &file_duplex_remote_proto_msgTypes[13]
+	mi := &file_duplex_remote_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -838,7 +994,7 @@ func (x *DuplexLockReq) String() string {
 func (*DuplexLockReq) ProtoMessage() {}
 
 func (x *DuplexLockReq) ProtoReflect() protoreflect.Message {
-	mi := &file_duplex_remote_proto_msgTypes[13]
+	mi := &file_duplex_remote_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -851,7 +1007,7 @@ func (x *DuplexLockReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DuplexLockReq.ProtoReflect.Descriptor instead.
 func (*DuplexLockReq) Descriptor() ([]byte, []int) {
-	return file_duplex_remote_proto_rawDescGZIP(), []int{13}
+	return file_duplex_remote_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *DuplexLockReq) GetMatchId() int32 {
@@ -871,7 +1027,7 @@ type DuplexLockAck struct {
 
 func (x *DuplexLockAck) Reset() {
 	*x = DuplexLockAck{}
-	mi := &file_duplex_remote_proto_msgTypes[14]
+	mi := &file_duplex_remote_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -883,7 +1039,7 @@ func (x *DuplexLockAck) String() string {
 func (*DuplexLockAck) ProtoMessage() {}
 
 func (x *DuplexLockAck) ProtoReflect() protoreflect.Message {
-	mi := &file_duplex_remote_proto_msgTypes[14]
+	mi := &file_duplex_remote_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -896,7 +1052,7 @@ func (x *DuplexLockAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DuplexLockAck.ProtoReflect.Descriptor instead.
 func (*DuplexLockAck) Descriptor() ([]byte, []int) {
-	return file_duplex_remote_proto_rawDescGZIP(), []int{14}
+	return file_duplex_remote_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *DuplexLockAck) GetStatus() string {
@@ -930,7 +1086,7 @@ const file_duplex_remote_proto_rawDesc = "" +
 	"\n" +
 	"DuplexPair\x12\x15\n" +
 	"\x06team_a\x18\x01 \x01(\x05R\x05teamA\x12\x15\n" +
-	"\x06team_b\x18\x02 \x01(\x05R\x05teamB\"\xd2\x01\n" +
+	"\x06team_b\x18\x02 \x01(\x05R\x05teamB\"\x9c\x02\n" +
 	"\rDuplexLoadReq\x12\x19\n" +
 	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\x12\x1b\n" +
 	"\tgame_type\x18\x02 \x01(\tR\bgameType\x12\x16\n" +
@@ -938,7 +1094,10 @@ const file_duplex_remote_proto_rawDesc = "" +
 	"\n" +
 	"deck_count\x18\x04 \x01(\x05R\tdeckCount\x12(\n" +
 	"\x05teams\x18\x05 \x03(\v2\x12.sproto.DuplexTeamR\x05teams\x12(\n" +
-	"\x05pairs\x18\x06 \x03(\v2\x12.sproto.DuplexPairR\x05pairs\"9\n" +
+	"\x05pairs\x18\x06 \x03(\v2\x12.sproto.DuplexPairR\x05pairs\x12\x15\n" +
+	"\x06run_id\x18\a \x01(\x04R\x05runId\x12\x14\n" +
+	"\x05round\x18\b \x01(\x05R\x05round\x12\x1b\n" +
+	"\tper_table\x18\t \x01(\x05R\bperTable\"9\n" +
 	"\rDuplexLoadAck\x12\x10\n" +
 	"\x03err\x18\x01 \x01(\tR\x03err\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\"\x8b\x01\n" +
@@ -948,9 +1107,11 @@ const file_duplex_remote_proto_rawDesc = "" +
 	"\x06member\x18\x03 \x01(\v2\x14.sproto.DuplexMemberR\x06member\x12\x16\n" +
 	"\x06remove\x18\x04 \x01(\bR\x06remove\"#\n" +
 	"\x0fDuplexMemberAck\x12\x10\n" +
-	"\x03err\x18\x01 \x01(\tR\x03err\"+\n" +
+	"\x03err\x18\x01 \x01(\tR\x03err\"X\n" +
 	"\x0eDuplexStartReq\x12\x19\n" +
-	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\"g\n" +
+	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\x12\x15\n" +
+	"\x06run_id\x18\x02 \x01(\x04R\x05runId\x12\x14\n" +
+	"\x05round\x18\x03 \x01(\x05R\x05round\"g\n" +
 	"\x0fDuplexEmptySeat\x12\x18\n" +
 	"\apairing\x18\x01 \x01(\x05R\apairing\x12\x12\n" +
 	"\x04side\x18\x02 \x01(\tR\x04side\x12\x12\n" +
@@ -970,11 +1131,22 @@ const file_duplex_remote_proto_rawDesc = "" +
 	"\x06seated\x18\x05 \x01(\bR\x06seated\x12\x10\n" +
 	"\x03uid\x18\x06 \x01(\tR\x03uid\x12\x1a\n" +
 	"\bnickname\x18\a \x01(\tR\bnickname\x12\x16\n" +
-	"\x06avatar\x18\b \x01(\tR\x06avatar\"k\n" +
+	"\x06avatar\x18\b \x01(\tR\x06avatar\"\xe4\x01\n" +
 	"\x0fDuplexStatusAck\x12\x10\n" +
 	"\x03err\x18\x01 \x01(\tR\x03err\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12.\n" +
-	"\x05seats\x18\x03 \x03(\v2\x18.sproto.DuplexStatusSeatR\x05seats\"*\n" +
+	"\x05seats\x18\x03 \x03(\v2\x18.sproto.DuplexStatusSeatR\x05seats\x12\x15\n" +
+	"\x06run_id\x18\x04 \x01(\x04R\x05runId\x12\x14\n" +
+	"\x05round\x18\x05 \x01(\x05R\x05round\x12.\n" +
+	"\aresults\x18\x06 \x03(\v2\x14.sproto.DuplexResultR\aresults\x12\x1a\n" +
+	"\bcomplete\x18\a \x01(\bR\bcomplete\"\x9e\x01\n" +
+	"\fDuplexResult\x12\x18\n" +
+	"\apairing\x18\x01 \x01(\x05R\apairing\x12\x12\n" +
+	"\x04side\x18\x02 \x01(\tR\x04side\x12\x14\n" +
+	"\x05board\x18\x03 \x01(\x05R\x05board\x12\x18\n" +
+	"\aversion\x18\x04 \x01(\x05R\aversion\x12\x16\n" +
+	"\x06scores\x18\x05 \x03(\x03R\x06scores\x12\x18\n" +
+	"\asession\x18\x06 \x01(\tR\asession\"*\n" +
 	"\rDuplexLockReq\x12\x19\n" +
 	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\"H\n" +
 	"\rDuplexLockAck\x12\x16\n" +
@@ -994,7 +1166,7 @@ func file_duplex_remote_proto_rawDescGZIP() []byte {
 	return file_duplex_remote_proto_rawDescData
 }
 
-var file_duplex_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_duplex_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_duplex_remote_proto_goTypes = []any{
 	(*DuplexMember)(nil),     // 0: sproto.DuplexMember
 	(*DuplexTeam)(nil),       // 1: sproto.DuplexTeam
@@ -1009,8 +1181,9 @@ var file_duplex_remote_proto_goTypes = []any{
 	(*DuplexStatusReq)(nil),  // 10: sproto.DuplexStatusReq
 	(*DuplexStatusSeat)(nil), // 11: sproto.DuplexStatusSeat
 	(*DuplexStatusAck)(nil),  // 12: sproto.DuplexStatusAck
-	(*DuplexLockReq)(nil),    // 13: sproto.DuplexLockReq
-	(*DuplexLockAck)(nil),    // 14: sproto.DuplexLockAck
+	(*DuplexResult)(nil),     // 13: sproto.DuplexResult
+	(*DuplexLockReq)(nil),    // 14: sproto.DuplexLockReq
+	(*DuplexLockAck)(nil),    // 15: sproto.DuplexLockAck
 }
 var file_duplex_remote_proto_depIdxs = []int32{
 	0,  // 0: sproto.DuplexTeam.members:type_name -> sproto.DuplexMember
@@ -1019,11 +1192,12 @@ var file_duplex_remote_proto_depIdxs = []int32{
 	0,  // 3: sproto.DuplexMemberReq.member:type_name -> sproto.DuplexMember
 	8,  // 4: sproto.DuplexStartAck.empty:type_name -> sproto.DuplexEmptySeat
 	11, // 5: sproto.DuplexStatusAck.seats:type_name -> sproto.DuplexStatusSeat
-	6,  // [6:6] is the sub-list for method output_type
-	6,  // [6:6] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	13, // 6: sproto.DuplexStatusAck.results:type_name -> sproto.DuplexResult
+	7,  // [7:7] is the sub-list for method output_type
+	7,  // [7:7] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_duplex_remote_proto_init() }
@@ -1037,7 +1211,7 @@ func file_duplex_remote_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_duplex_remote_proto_rawDesc), len(file_duplex_remote_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   15,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

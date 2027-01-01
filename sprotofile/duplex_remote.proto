@@ -29,6 +29,9 @@ message DuplexLoadReq {
   int32 deck_count = 4;
   repeated DuplexTeam teams = 5;
   repeated DuplexPair pairs = 6;
+  uint64 run_id = 7;
+  int32 round = 8;
+  int32 per_table = 9;
 }
 
 message DuplexLoadAck {
@@ -49,6 +52,8 @@ message DuplexMemberAck {
 
 message DuplexStartReq {
   int32 match_id = 1;
+  uint64 run_id = 2;
+  int32 round = 3;
 }
 
 message DuplexEmptySeat {
@@ -83,6 +88,19 @@ message DuplexStatusAck {
   string err = 1;
   string status = 2;
   repeated DuplexStatusSeat seats = 3;
+  uint64 run_id = 4;
+  int32 round = 5;
+  repeated DuplexResult results = 6;
+  bool complete = 7;
+}
+
+message DuplexResult {
+  int32 pairing = 1;
+  string side = 2;
+  int32 board = 3;
+  int32 version = 4;
+  repeated int64 scores = 5;
+  string session = 6;
 }
 
 message DuplexLockReq { int32 match_id = 1; }
