@@ -27,6 +27,9 @@ type BonusReq struct {
 	Matchid       int32                  `protobuf:"varint,2,opt,name=matchid,proto3" json:"matchid,omitempty"`                   //比赛ID（= bonus_cfg.match_id）
 	WinScore      int64                  `protobuf:"varint,3,opt,name=win_score,json=winScore,proto3" json:"win_score,omitempty"` //赢分
 	Rank          int32                  `protobuf:"varint,4,opt,name=rank,proto3" json:"rank,omitempty"`                         //排名
+	Tax           int64                  `protobuf:"varint,5,opt,name=tax,proto3" json:"tax,omitempty"`                           // 本局税收
+	Rate          int64                  `protobuf:"varint,6,opt,name=rate,proto3" json:"rate,omitempty"`                         // 积分兑换比例
+	BonusBp       int64                  `protobuf:"varint,7,opt,name=bonus_bp,json=bonusBp,proto3" json:"bonus_bp,omitempty"`    // 装备金币加成，万分比
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -85,6 +88,27 @@ func (x *BonusReq) GetWinScore() int64 {
 func (x *BonusReq) GetRank() int32 {
 	if x != nil {
 		return x.Rank
+	}
+	return 0
+}
+
+func (x *BonusReq) GetTax() int64 {
+	if x != nil {
+		return x.Tax
+	}
+	return 0
+}
+
+func (x *BonusReq) GetRate() int64 {
+	if x != nil {
+		return x.Rate
+	}
+	return 0
+}
+
+func (x *BonusReq) GetBonusBp() int64 {
+	if x != nil {
+		return x.BonusBp
 	}
 	return 0
 }
@@ -149,6 +173,9 @@ type BonusAck struct {
 	NextCond      int32                  `protobuf:"varint,4,opt,name=next_cond,json=nextCond,proto3" json:"next_cond,omitempty"`                                                                               //下一奖励条件
 	NextBonus     map[int32]int64        `protobuf:"bytes,5,rep,name=next_bonus,json=nextBonus,proto3" json:"next_bonus,omitempty" protobuf_key:"varint,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"` //下一级奖金详情
 	BonusLevels   []*BonusLevel          `protobuf:"bytes,6,rep,name=bonus_levels,json=bonusLevels,proto3" json:"bonus_levels,omitempty"`                                                                       //定副完整档位
+	RoundId       string                 `protobuf:"bytes,7,opt,name=round_id,json=roundId,proto3" json:"round_id,omitempty"`
+	EquipCoins    int64                  `protobuf:"varint,8,opt,name=equip_coins,json=equipCoins,proto3" json:"equip_coins,omitempty"`
+	MatchCost     int64                  `protobuf:"varint,9,opt,name=match_cost,json=matchCost,proto3" json:"match_cost,omitempty"` // 由比赛承担的金币成本
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -223,6 +250,27 @@ func (x *BonusAck) GetBonusLevels() []*BonusLevel {
 		return x.BonusLevels
 	}
 	return nil
+}
+
+func (x *BonusAck) GetRoundId() string {
+	if x != nil {
+		return x.RoundId
+	}
+	return ""
+}
+
+func (x *BonusAck) GetEquipCoins() int64 {
+	if x != nil {
+		return x.EquipCoins
+	}
+	return 0
+}
+
+func (x *BonusAck) GetMatchCost() int64 {
+	if x != nil {
+		return x.MatchCost
+	}
+	return 0
 }
 
 // Admin 通知 bonus 全量重载 cfg + bind
@@ -654,12 +702,15 @@ var File_bonus_remote_proto protoreflect.FileDescriptor
 
 const file_bonus_remote_proto_rawDesc = "" +
 	"\n" +
-	"\x12bonus_remote.proto\x12\x06sproto\"g\n" +
+	"\x12bonus_remote.proto\x12\x06sproto\"\xa8\x01\n" +
 	"\bBonusReq\x12\x10\n" +
 	"\x03uid\x18\x01 \x01(\tR\x03uid\x12\x18\n" +
 	"\amatchid\x18\x02 \x01(\x05R\amatchid\x12\x1b\n" +
 	"\twin_score\x18\x03 \x01(\x03R\bwinScore\x12\x12\n" +
-	"\x04rank\x18\x04 \x01(\x05R\x04rank\"\x8f\x01\n" +
+	"\x04rank\x18\x04 \x01(\x05R\x04rank\x12\x10\n" +
+	"\x03tax\x18\x05 \x01(\x03R\x03tax\x12\x12\n" +
+	"\x04rate\x18\x06 \x01(\x03R\x04rate\x12\x19\n" +
+	"\bbonus_bp\x18\a \x01(\x03R\abonusBp\"\x8f\x01\n" +
 	"\n" +
 	"BonusLevel\x12\x12\n" +
 	"\x04cond\x18\x01 \x01(\x05R\x04cond\x123\n" +
@@ -667,7 +718,7 @@ const file_bonus_remote_proto_rawDesc = "" +
 	"\n" +
 	"BonusEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01\"\xfc\x02\n" +
+	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01\"\xd7\x03\n" +
 	"\bBonusAck\x12\x1d\n" +
 	"\n" +
 	"bonus_type\x18\x01 \x01(\tR\tbonusType\x12\x12\n" +
@@ -676,7 +727,12 @@ const file_bonus_remote_proto_rawDesc = "" +
 	"\tnext_cond\x18\x04 \x01(\x05R\bnextCond\x12>\n" +
 	"\n" +
 	"next_bonus\x18\x05 \x03(\v2\x1f.sproto.BonusAck.NextBonusEntryR\tnextBonus\x125\n" +
-	"\fbonus_levels\x18\x06 \x03(\v2\x12.sproto.BonusLevelR\vbonusLevels\x1a8\n" +
+	"\fbonus_levels\x18\x06 \x03(\v2\x12.sproto.BonusLevelR\vbonusLevels\x12\x19\n" +
+	"\bround_id\x18\a \x01(\tR\aroundId\x12\x1f\n" +
+	"\vequip_coins\x18\b \x01(\x03R\n" +
+	"equipCoins\x12\x1d\n" +
+	"\n" +
+	"match_cost\x18\t \x01(\x03R\tmatchCost\x1a8\n" +
 	"\n" +
 	"BonusEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +

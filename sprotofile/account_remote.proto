@@ -50,6 +50,7 @@ message PlayerInfoAck {
   bool live_ai = 6; // 直播 AI 号：进桌挂 bot_driver，客户端纯播放
   string city = 7; // 展示城市
   bool luck_next = 8; // 下一局运势标记，用过才清
+  int64 bonus_bp = 9; // 装备金币加成（万分比）
 }
 
 message ClearLuckNextReq {

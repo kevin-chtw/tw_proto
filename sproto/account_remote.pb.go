@@ -409,6 +409,7 @@ type PlayerInfoAck struct {
 	LiveAi        bool                   `protobuf:"varint,6,opt,name=live_ai,json=liveAi,proto3" json:"live_ai,omitempty"`                                                                  // 直播 AI 号：进桌挂 bot_driver，客户端纯播放
 	City          string                 `protobuf:"bytes,7,opt,name=city,proto3" json:"city,omitempty"`                                                                                     // 展示城市
 	LuckNext      bool                   `protobuf:"varint,8,opt,name=luck_next,json=luckNext,proto3" json:"luck_next,omitempty"`                                                            // 下一局运势标记，用过才清
+	BonusBp       int64                  `protobuf:"varint,9,opt,name=bonus_bp,json=bonusBp,proto3" json:"bonus_bp,omitempty"`                                                               // 装备金币加成（万分比）
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -497,6 +498,13 @@ func (x *PlayerInfoAck) GetLuckNext() bool {
 		return x.LuckNext
 	}
 	return false
+}
+
+func (x *PlayerInfoAck) GetBonusBp() int64 {
+	if x != nil {
+		return x.BonusBp
+	}
+	return 0
 }
 
 type ClearLuckNextReq struct {
@@ -3364,7 +3372,7 @@ const file_account_remote_proto_rawDesc = "" +
 	"GetBotsAck\x12$\n" +
 	"\x04bots\x18\x01 \x03(\v2\x10.sproto.BotLeaseR\x04bots\"!\n" +
 	"\rPlayerInfoReq\x12\x10\n" +
-	"\x03uid\x18\x01 \x01(\tR\x03uid\"\x8f\x03\n" +
+	"\x03uid\x18\x01 \x01(\tR\x03uid\"\xaa\x03\n" +
 	"\rPlayerInfoAck\x12\x10\n" +
 	"\x03uid\x18\x01 \x01(\tR\x03uid\x12\x1a\n" +
 	"\bnickname\x18\x02 \x01(\tR\bnickname\x12\x16\n" +
@@ -3373,7 +3381,8 @@ const file_account_remote_proto_rawDesc = "" +
 	"\bequipped\x18\x05 \x03(\v2#.sproto.PlayerInfoAck.EquippedEntryR\bequipped\x12\x17\n" +
 	"\alive_ai\x18\x06 \x01(\bR\x06liveAi\x12\x12\n" +
 	"\x04city\x18\a \x01(\tR\x04city\x12\x1b\n" +
-	"\tluck_next\x18\b \x01(\bR\bluckNext\x1a8\n" +
+	"\tluck_next\x18\b \x01(\bR\bluckNext\x12\x19\n" +
+	"\bbonus_bp\x18\t \x01(\x03R\abonusBp\x1a8\n" +
 	"\n" +
 	"ItemsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +

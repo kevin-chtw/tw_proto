@@ -817,6 +817,102 @@ func (x *DuplexStatusAck) GetSeats() []*DuplexStatusSeat {
 	return nil
 }
 
+type DuplexLockReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MatchId       int32                  `protobuf:"varint,1,opt,name=match_id,json=matchId,proto3" json:"match_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DuplexLockReq) Reset() {
+	*x = DuplexLockReq{}
+	mi := &file_duplex_remote_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DuplexLockReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DuplexLockReq) ProtoMessage() {}
+
+func (x *DuplexLockReq) ProtoReflect() protoreflect.Message {
+	mi := &file_duplex_remote_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DuplexLockReq.ProtoReflect.Descriptor instead.
+func (*DuplexLockReq) Descriptor() ([]byte, []int) {
+	return file_duplex_remote_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *DuplexLockReq) GetMatchId() int32 {
+	if x != nil {
+		return x.MatchId
+	}
+	return 0
+}
+
+type DuplexLockAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
+	FailedUids    []string               `protobuf:"bytes,2,rep,name=failed_uids,json=failedUids,proto3" json:"failed_uids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DuplexLockAck) Reset() {
+	*x = DuplexLockAck{}
+	mi := &file_duplex_remote_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DuplexLockAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DuplexLockAck) ProtoMessage() {}
+
+func (x *DuplexLockAck) ProtoReflect() protoreflect.Message {
+	mi := &file_duplex_remote_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DuplexLockAck.ProtoReflect.Descriptor instead.
+func (*DuplexLockAck) Descriptor() ([]byte, []int) {
+	return file_duplex_remote_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *DuplexLockAck) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *DuplexLockAck) GetFailedUids() []string {
+	if x != nil {
+		return x.FailedUids
+	}
+	return nil
+}
+
 var File_duplex_remote_proto protoreflect.FileDescriptor
 
 const file_duplex_remote_proto_rawDesc = "" +
@@ -878,7 +974,13 @@ const file_duplex_remote_proto_rawDesc = "" +
 	"\x0fDuplexStatusAck\x12\x10\n" +
 	"\x03err\x18\x01 \x01(\tR\x03err\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12.\n" +
-	"\x05seats\x18\x03 \x03(\v2\x18.sproto.DuplexStatusSeatR\x05seatsB\vZ\t../sprotob\x06proto3"
+	"\x05seats\x18\x03 \x03(\v2\x18.sproto.DuplexStatusSeatR\x05seats\"*\n" +
+	"\rDuplexLockReq\x12\x19\n" +
+	"\bmatch_id\x18\x01 \x01(\x05R\amatchId\"H\n" +
+	"\rDuplexLockAck\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status\x12\x1f\n" +
+	"\vfailed_uids\x18\x02 \x03(\tR\n" +
+	"failedUidsB\vZ\t../sprotob\x06proto3"
 
 var (
 	file_duplex_remote_proto_rawDescOnce sync.Once
@@ -892,7 +994,7 @@ func file_duplex_remote_proto_rawDescGZIP() []byte {
 	return file_duplex_remote_proto_rawDescData
 }
 
-var file_duplex_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_duplex_remote_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_duplex_remote_proto_goTypes = []any{
 	(*DuplexMember)(nil),     // 0: sproto.DuplexMember
 	(*DuplexTeam)(nil),       // 1: sproto.DuplexTeam
@@ -907,6 +1009,8 @@ var file_duplex_remote_proto_goTypes = []any{
 	(*DuplexStatusReq)(nil),  // 10: sproto.DuplexStatusReq
 	(*DuplexStatusSeat)(nil), // 11: sproto.DuplexStatusSeat
 	(*DuplexStatusAck)(nil),  // 12: sproto.DuplexStatusAck
+	(*DuplexLockReq)(nil),    // 13: sproto.DuplexLockReq
+	(*DuplexLockAck)(nil),    // 14: sproto.DuplexLockAck
 }
 var file_duplex_remote_proto_depIdxs = []int32{
 	0,  // 0: sproto.DuplexTeam.members:type_name -> sproto.DuplexMember
@@ -933,7 +1037,7 @@ func file_duplex_remote_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_duplex_remote_proto_rawDesc), len(file_duplex_remote_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   13,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

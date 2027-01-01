@@ -130,6 +130,7 @@ message BonusCfgRow {
 message BonusCfgListReq {
   uint64 dummy = 1;
   string game_type = 2;
+  bool enabled_only = 3;
 }
 
 message BonusCfgListAck {

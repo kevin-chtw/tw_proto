@@ -1261,6 +1261,7 @@ type BonusCfgListReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Dummy         uint64                 `protobuf:"varint,1,opt,name=dummy,proto3" json:"dummy,omitempty"`
 	GameType      string                 `protobuf:"bytes,2,opt,name=game_type,json=gameType,proto3" json:"game_type,omitempty"`
+	EnabledOnly   bool                   `protobuf:"varint,3,opt,name=enabled_only,json=enabledOnly,proto3" json:"enabled_only,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1307,6 +1308,13 @@ func (x *BonusCfgListReq) GetGameType() string {
 		return x.GameType
 	}
 	return ""
+}
+
+func (x *BonusCfgListReq) GetEnabledOnly() bool {
+	if x != nil {
+		return x.EnabledOnly
+	}
+	return false
 }
 
 type BonusCfgListAck struct {
@@ -4938,10 +4946,11 @@ const file_admin_remote_proto_rawDesc = "" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
 	"\acontent\x18\x03 \x01(\tR\acontent\x12\x18\n" +
 	"\aversion\x18\x04 \x01(\x04R\aversion\x12\x1b\n" +
-	"\tgame_type\x18\x05 \x01(\tR\bgameType\"D\n" +
+	"\tgame_type\x18\x05 \x01(\tR\bgameType\"g\n" +
 	"\x0fBonusCfgListReq\x12\x14\n" +
 	"\x05dummy\x18\x01 \x01(\x04R\x05dummy\x12\x1b\n" +
-	"\tgame_type\x18\x02 \x01(\tR\bgameType\":\n" +
+	"\tgame_type\x18\x02 \x01(\tR\bgameType\x12!\n" +
+	"\fenabled_only\x18\x03 \x01(\bR\venabledOnly\":\n" +
 	"\x0fBonusCfgListAck\x12'\n" +
 	"\x04rows\x18\x01 \x03(\v2\x13.sproto.BonusCfgRowR\x04rows\"+\n" +
 	"\x0eBonusCfgGetReq\x12\x19\n" +

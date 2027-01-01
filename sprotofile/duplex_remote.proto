@@ -84,3 +84,10 @@ message DuplexStatusAck {
   string status = 2;
   repeated DuplexStatusSeat seats = 3;
 }
+
+message DuplexLockReq { int32 match_id = 1; }
+
+message DuplexLockAck {
+  string status = 1;
+  repeated string failed_uids = 2;
+}

@@ -8,6 +8,9 @@ message BonusReq {
   int32 matchid = 2; //比赛ID（= bonus_cfg.match_id）
   int64 win_score = 3; //赢分
   int32 rank = 4; //排名
+  int64 tax = 5; // 本局税收
+  int64 rate = 6; // 积分兑换比例
+  int64 bonus_bp = 7; // 装备金币加成，万分比
 }
 
 message BonusLevel {
@@ -22,6 +25,9 @@ message BonusAck {
   int32 next_cond = 4; //下一奖励条件
   map<int32,int64> next_bonus = 5; //下一级奖金详情
   repeated BonusLevel bonus_levels = 6; //定副完整档位
+  string round_id = 7;
+  int64 equip_coins = 8;
+  int64 match_cost = 9; // 由比赛承担的金币成本
 }
 
 // Admin 通知 bonus 全量重载 cfg + bind
